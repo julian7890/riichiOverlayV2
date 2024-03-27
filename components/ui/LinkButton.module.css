@@ -1,0 +1,25 @@
+.backButton {
+  position: relative;
+  overflow: hidden;
+}
+
+.backButtonBar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  border: 1px solid white;
+  transform: translateX(100%);
+  transition: all 200ms;
+  opacity: 0;
+}
+
+.floatLeft {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.exitLeft {
+  transform: translateX(-100%);
+  opacity: 0;
+}

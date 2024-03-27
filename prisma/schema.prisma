@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model archive {
+  id      String   @id @default(auto()) @map("_id") @db.ObjectId
+  v       Int      @map("__v")
+  game    Int
+  logo    String
+  members String[]
+  score   Float
+  team    String
+}
+
+model finals {
+  id      String @id @default(auto()) @map("_id") @db.ObjectId
+  v       Int    @map("__v")
+  date    String
+  t1e     String
+  t1eTeam String
+  t1n     String
+  t1nTeam String
+  t1s     String
+  t1sTeam String
+  t1w     String
+  t1wTeam String
+  week    String
+}
+
+model matches {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  commentator     String?
+  date            String
+  definition      String?
+  dora            String[]
+  final           Boolean?
+  game            Int
+  honba           Int      @default(0)
+  honbaPoints     Int
+  kiriage         String
+  kyotaku         Int      @default(0)
+  matchInfoHidden Boolean  @default(false)
+  mute            Boolean  @default(false)
+  playerE         String
+  playerN         String
+  playerS         String
+  playerW         String
+  openRiichiE     Boolean  @default(false)
+  openRiichiN     Boolean  @default(false)
+  openRiichiS     Boolean  @default(false)
+  openRiichiW     Boolean  @default(false)
+  oya             String   @default("east")
+  playerHidden    Boolean  @default(false)
+  pointsE         Int
+  pointsN         Int
+  pointsS         Int
+  pointsW         Int
+  riichiE         Boolean  @default(false)
+  riichiN         Boolean  @default(false)
+  riichiS         Boolean  @default(false)
+  riichiW         Boolean  @default(false)
+  round           Int      @default(1)
+  standing        Boolean  @default(false)
+  teamE           String
+  teamN           String
+  teamS           String
+  teamW           String
+  tenpaiE         Boolean? @default(false)
+  tenpaiN         Boolean? @default(false)
+  tenpaiS         Boolean? @default(false)
+  tenpaiW         Boolean? @default(false)
+  term            String?
+  timestamp       DateTime
+  waitsE          String[]
+  waitsN          String[]
+  waitsS          String[]
+  waitsW          String[]
+  week            Int
+  wind            String   @default("east")
+  winningPlayer   String?
+}
+
+model members {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+}
+
+model players {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+}
+
+model schedules {
+  id      String @id @default(auto()) @map("_id") @db.ObjectId
+  v       Int    @map("__v")
+  date    String
+  t1e     String
+  t1eTeam String
+  t1n     String
+  t1nTeam String
+  t1s     String
+  t1sTeam String
+  t1w     String
+  t1wTeam String
+  t2e     String
+  t2eTeam String
+  t2n     String
+  t2nTeam String
+  t2s     String
+  t2sTeam String
+  t2w     String
+  t2wTeam String
+  week    String
+}
+
+model teams {
+  id      String   @id @default(auto()) @map("_id") @db.ObjectId
+  v       Int      @map("__v")
+  game    Int
+  logo    String
+  members String[]
+  score   Float
+  team    String
+}
+
+model terms {
+  id         String @id @default(auto()) @map("_id") @db.ObjectId
+  definition String
+  term       String
+}

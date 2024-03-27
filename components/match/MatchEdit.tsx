@@ -1,0 +1,1257 @@
+"use client";
+
+import { useState } from "react";
+import Button from "@/components/ui/Button";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+
+type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
+
+export default function NewMatchForm(props: any) {
+  const router = useRouter();
+
+  const [selector, setSelector] = useState(0);
+  const [formData, setFormData] = useState(props.matchData);
+  const [pointData, setPointData] = useState({
+    currentPE: props.matchData.pointsE,
+    currentPS: props.matchData.pointsS,
+    currentPW: props.matchData.pointsW,
+    currentPN: props.matchData.pointsN,
+    agari: "",
+    houju: "",
+    han: 2,
+    fu: 30,
+  });
+
+  let plE = formData.pointsE - pointData.currentPE;
+  let plS = formData.pointsS - pointData.currentPS;
+  let plW = formData.pointsW - pointData.currentPW;
+  let plN = formData.pointsN - pointData.currentPN;
+
+  const [doraData, setDoraData] = useState(["1d", "1d", "1d", "1d", "1d"]);
+
+  console.log(formData);
+
+  const total =
+    +formData.pointsE +
+    +formData.pointsS +
+    +formData.pointsW +
+    +formData.pointsN +
+    +formData.kyotaku * 1000;
+
+  const [errorMessage, setErrorMessage] = useState("");
+
+  const inputHandler = (e: any) => {
+    e.preventDefault();
+    const fieldName = e.target.name;
+    const fieldValue = e.target.value;
+
+    setFormData((prevState: any) => ({
+      ...prevState,
+      [fieldName]: fieldValue,
+    }));
+  };
+
+  const toggleHandler = (e: any) => {
+    e.preventDefault();
+    const fieldName = e.target.name;
+    if (!formData[fieldName]) {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        [fieldName]: true,
+      }));
+    } else {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        [fieldName]: false,
+      }));
+    }
+  };
+
+  const openRiichiHandler = (e: any) => {
+    e.preventDefault();
+    const fieldName = e.target.name;
+    const position = fieldName.at(-1);
+    const riichi = "riichi" + position;
+    const tenpai = "tenpai" + position;
+    if (!formData[fieldName]) {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        [fieldName]: true,
+        [riichi]: true,
+        [tenpai]: true,
+      }));
+    } else {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        [fieldName]: false,
+      }));
+    }
+  };
+
+  const updatePrisma = async (updateData: any) => {
+    try {
+      const res = await fetch("/api/match", {
+        method: "POST",
+        body: JSON.stringify({ id: formData.id, updateData }),
+      });
+      const updatedData = await res.json();
+      console.log(updatedData);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const riichiHandler = async (e: any) => {
+    e.preventDefault();
+    const fieldName = e.target.name;
+    const position = fieldName.at(-1);
+    const openRiichi = "openRiichi" + position;
+    const tenpai = "tenpai" + position;
+    const points = "points" + position;
+    const cp = "currentP" + position;
+    const currentPoints = formData[points];
+    if (!formData[fieldName]) {
+      const updateData = {
+        [fieldName]: true,
+        [tenpai]: true,
+        [points]: currentPoints - 1000,
+      };
+      setFormData((prevState: any) => ({
+        ...prevState,
+        ...updateData,
+        ["kyotaku"]: +prevState.kyotaku + 1,
+      }));
+      setPointData((prevState: any) => ({
+        ...prevState,
+        [cp]: currentPoints - 1000,
+      }));
+      updatePrisma(updateData);
+    } else {
+      const updateData = {
+        [fieldName]: false,
+        [openRiichi]: false,
+        [tenpai]: false,
+        [points]: currentPoints + 1000,
+      };
+      setFormData((prevState: any) => ({
+        ...prevState,
+        ...updateData,
+        ["kyotaku"]: Math.max(+prevState.kyotaku - 1, 0),
+      }));
+      setPointData((prevState: any) => ({
+        ...prevState,
+        [cp]: currentPoints + 1000,
+      }));
+      updatePrisma(updateData);
+    }
+    document.getElementById("waits" + position)!.focus();
+  };
+
+  const formatWaits = (tileString: any) => {
+    let chars = tileString.split("");
+    let temp = [];
+    let tiles = [];
+    while (chars.length) {
+      let char = chars.shift();
+      if ("1235468790*".includes(char)) {
+        temp.unshift(char);
+      } else if ("mpsz".includes(char)) {
+        while (temp.length) {
+          let num = temp.pop();
+          if (num === "*") {
+            let lastTile: any = tiles[tiles.length - 1];
+            if (!lastTile.includes("(f)")) {
+              tiles[tiles.length - 1] = lastTile + "(f)";
+            }
+          } else {
+            tiles.push(num + char);
+          }
+        }
+      } else {
+        char = "";
+      }
+    }
+    return tiles;
+  };
+
+  const waitsHandler = (e: any) => {
+    const fieldName = e.target.name;
+    const position = fieldName.at(-1);
+    const waitString = e.target.value;
+    const waits = formatWaits(waitString);
+    const tenpai = "tenpai" + position;
+    setFormData((prevState: any) => ({
+      ...prevState,
+      [fieldName]: waits,
+    }));
+    if (waits.length > 0) {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        [tenpai]: true,
+      }));
+    } else {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        [tenpai]: false,
+      }));
+    }
+  };
+
+  const numInputHandler = (e: any) => {
+    const fieldName = e.target.name;
+    const fieldValue = parseInt(e.target.value);
+
+    setFormData((prevState: any) => ({
+      ...prevState,
+      [fieldName]: fieldValue || "",
+    }));
+  };
+
+  const pointDataHandler = (e: any) => {
+    const fieldName = e.target.name;
+    const fieldValue = e.target.value;
+
+    setPointData((prevState: any) => ({
+      ...prevState,
+      [fieldName]: fieldValue,
+    }));
+  };
+
+  const setPointsAll = (e: any) => {
+    e.preventDefault();
+    setFormData((prevState: any) => ({
+      ...prevState,
+      pointsE: e.target.value,
+      pointsS: e.target.value,
+      pointsW: e.target.value,
+      pointsN: e.target.value,
+    }));
+  };
+
+  const formHandler = async (e: any) => {
+    e.preventDefault();
+    try {
+      const res = await fetch("/api/match", {
+        method: "POST",
+        body: JSON.stringify(formData),
+      });
+      const newMatch = await res.json();
+      const newMatchId = newMatch.id;
+      console.log(newMatch);
+      props.updateData();
+      router.push(`/edit/${newMatchId}`);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const updateHandler = (e: any) => {
+    e.preventDefault();
+    console.log("update");
+  };
+
+  const teamOptions = [];
+  for (let t of props.teamsData) {
+    {
+      teamOptions.push(
+        <option value={t.team} key={t.team}>
+          {t.team}
+        </option>
+      );
+    }
+  }
+
+  const playerSelection = (teamPosition: teamPosition) => {
+    if (formData[teamPosition]) {
+      const playerOptions = [];
+      const teamSelected = props.teamsData.find(
+        (team: any) => team.team == formData[teamPosition]
+      );
+      for (let m of teamSelected.members) {
+        playerOptions.push(
+          <option value={m} key={m}>
+            {m}
+          </option>
+        );
+      }
+      return playerOptions;
+    }
+  };
+
+  const selectorHandler = (e: any) => {
+    e.preventDefault();
+    setSelector(+e.target.value);
+  };
+
+  const tileHandler = (e: any) => {
+    e.preventDefault();
+    const newDoraArr = doraData.map((current, index) => {
+      if (index == selector) {
+        return e.target.name;
+      } else {
+        return current;
+      }
+    });
+    if (selector < 4 && e.target.name !== "1d") {
+      setSelector(selector + 1);
+    }
+    setDoraData(newDoraArr);
+    setFormData((prevState: any) => ({
+      ...prevState,
+      dora: newDoraArr.map((d) => {
+        if (d == "1d") {
+          return null;
+        } else {
+          return d;
+        }
+      }),
+    }));
+  };
+
+  const createTileSelector = (endInt: number, suit: string) => {
+    const tileSelector = [];
+    for (let i = 1; i < endInt; i++) {
+      tileSelector.push(
+        <button
+          key={i + suit}
+          onClick={tileHandler}
+          name={i + suit}
+          className="w-10"
+        >
+          <Image
+            src={`/resources/img/pai_image/${i}${suit}.png`}
+            width={50}
+            height={50}
+            alt={i + suit}
+            style={{ width: "100%", height: "auto" }}
+            className="pointer-events-none"
+          />
+        </button>
+      );
+    }
+    return tileSelector;
+  };
+
+  const player = [
+    "Tsumo",
+    formData.playerE,
+    formData.playerS,
+    formData.playerW,
+    formData.playerN,
+  ];
+
+  const houjuOptions = player.map((p) => {
+    if (p !== pointData.agari) {
+      return (
+        <option key={p} value={p}>
+          {p}
+        </option>
+      );
+    }
+  });
+
+  const applyHandler = (e: any) => {
+    e.preventDefault();
+    setErrorMessage("");
+    if (!pointData.agari) {
+      setErrorMessage("Name not selected");
+      return;
+    }
+  };
+
+  const ryukyokuHandler = (e: any) => {
+    e.preventDefault();
+  };
+
+  const resetHandler = (e: any) => {
+    e.preventDefault();
+    if (
+      confirm("Are you sure you want to reset the game? (25,000 points All)")
+    ) {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        wind: "east",
+        round: 1,
+        kyotaku: 0,
+        honba: 0,
+        oya: "east",
+        pointsE: 25000,
+        pointsS: 25000,
+        pointsW: 25000,
+        pointsN: 25000,
+        openRiichiE: false,
+        openRiichiS: false,
+        openRiichiW: false,
+        openRiichiN: false,
+        riichiE: false,
+        riichiS: false,
+        riichiW: false,
+        riichiN: false,
+        waitsE: "",
+        waitsS: "",
+        waitsW: "",
+        waitsN: "",
+      }));
+    }
+  };
+
+  return (
+    <form className="flex flex-col justify-around items-center">
+      <div className="flex flex-wrap justify-around" id="matchDetails">
+        <div className="text-2xl basis-full py-4 font-bold text-center">
+          Match Details
+        </div>
+
+        <div className="flex flex-col justify-center items-center mx-4 gap-4">
+          <div className="flex gap-4">
+            <div className="flex gap-4" id="wind">
+              <button
+                className={`text-2xl border border-white p-2 rounded-lg ${
+                  formData.wind == "east" ? "bg-yellow-600" : ""
+                } `}
+                name="wind"
+                value={"east"}
+                onClick={inputHandler}
+              >
+                EAST
+              </button>
+              <button
+                className={`text-2xl border border-white p-2 rounded-lg ${
+                  formData.wind == "south" ? "bg-yellow-600" : ""
+                } `}
+                name="wind"
+                value={"south"}
+                onClick={inputHandler}
+              >
+                SOUTH
+              </button>
+            </div>
+            <div className="flex gap-4 text-2xl p-2">
+              <div>Round</div>
+              <input
+                className="text-black text-center pl-2"
+                type="number"
+                name="round"
+                min={1}
+                max={4}
+                value={formData.round}
+                onChange={inputHandler}
+              />
+            </div>
+          </div>
+
+          <div className="flex gap-4 text-2xl p-2">
+            <div className="flex gap-4">
+              <div>Kyotaku</div>
+              <input
+                className="text-black text-center pl-4 w-14"
+                name="kyotaku"
+                type="number"
+                min={0}
+                value={formData.kyotaku}
+                onChange={inputHandler}
+              />
+            </div>
+            <div className="flex gap-4">
+              <div>Honba</div>
+              <input
+                className="text-black text-center pl-4 w-14"
+                name="honba"
+                type="number"
+                min={0}
+                value={formData.honba}
+                onChange={inputHandler}
+              />
+            </div>
+          </div>
+        </div>
+
+        <div className="flex flex-col mx-4">
+          <div className="flex space-x-6">
+            <div className="w-28">Timestamp</div>
+            <div>
+              {formData.timestamp.toLocaleDateString("en-US", {
+                weekday: "short",
+                year: "numeric",
+                month: "numeric",
+                day: "numeric",
+                hour: "numeric",
+                minute: "numeric",
+              })}
+            </div>
+          </div>
+          <div className="flex space-x-6 py-1">
+            <label htmlFor="honbaPoints" className="w-28">
+              Honba Points
+            </label>
+            <select
+              className="text-black"
+              id="honbaPoints"
+              name="honbaPoints"
+              value={formData.honbaPoints}
+              onChange={inputHandler}
+            >
+              <option value={300}>Regular 300</option>
+              <option value={1500}>Big Honba 1500</option>
+            </select>
+          </div>
+          <div className="flex space-x-6 py-1">
+            <label htmlFor="kiriage" className="w-28">
+              Kiriage
+            </label>
+            <select
+              id="kiriage"
+              name="kiriage"
+              className="text-black"
+              value={formData.kiriage}
+              onChange={inputHandler}
+            >
+              <option value="true">On</option>
+              <option value="false">Off</option>
+            </select>
+          </div>
+          <div className="flex space-x-6 py-1">
+            <label htmlFor="week" className="w-28">
+              Week
+            </label>
+            <input
+              className="text-black px-2"
+              type="number"
+              id="week"
+              name="week"
+              min="1"
+              value={formData.week}
+              onChange={inputHandler}
+            />
+          </div>
+          <div className="flex space-x-6 py-1">
+            <label htmlFor="game" className="w-28">
+              Game
+            </label>
+            <input
+              className="text-black px-2"
+              type="number"
+              id="game"
+              name="game"
+              min="1"
+              value={formData.game}
+              onChange={numInputHandler}
+            />
+          </div>
+          <div className="flex space-x-6 py-1">
+            <label htmlFor="date" className="w-28">
+              Date
+            </label>
+            <input
+              className="text-black px-2"
+              type="text"
+              id="date"
+              name="date"
+              value={formData.date}
+              onChange={inputHandler}
+            />
+          </div>
+          <div className="flex space-x-6 py-1">
+            <label htmlFor="commentator" className="w-28">
+              Commentator
+            </label>
+            <input
+              className="text-black px-2"
+              type="text"
+              id="commentator"
+              name="commentator"
+              value={formData.commentator}
+              onChange={inputHandler}
+            />
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4">
+          <div className="flex gap-4">
+            <div>ID</div>
+            <div>{formData.id}</div>
+          </div>
+          <button
+            className={`${
+              formData.matchInfoHidden
+                ? "bg-red-700 text-white hover:bg-red-600"
+                : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+            }`}
+            onClick={toggleHandler}
+            name="matchInfoHidden"
+          >
+            {formData.matchInfoHidden ? "Match Info Hidden" : "Hide Match Info"}
+          </button>
+          <button
+            className={`${
+              formData.playerInfoHidden
+                ? "bg-red-700 text-white hover:bg-red-600"
+                : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+            }`}
+            onClick={toggleHandler}
+            name="playerInfoHidden"
+          >
+            {formData.playerInfoHidden
+              ? "Player Info Hidden"
+              : "Hide Player Info"}
+          </button>
+          <button
+            className={`${
+              formData.mute
+                ? "bg-red-700 text-white hover:bg-red-600"
+                : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+            }`}
+            onClick={toggleHandler}
+            name="mute"
+          >
+            {formData.mute ? "Muted" : "Mute"}
+          </button>
+          <button
+            className="bg-gray-700 text-gray-400 hover:bg-gray-600"
+            onClick={resetHandler}
+            name="reset"
+          >
+            Reset All
+          </button>
+        </div>
+      </div>
+
+      <div className="flex flex-col" id="playerInfo">
+        <div className="text-2xl font-bold py-4 text-center">Player Info</div>
+
+        <div className="flex">
+          <div className="flex flex-col gap-1">
+            <div className="flex justify-around text-center">
+              <div className="w-14 mr-12">Oya</div>
+              <div className="w-[197px]">Team</div>
+              <div className="w-[120px]">Player</div>
+              <div className="w-[112px]">Current Points</div>
+              <div className="w-[112px]">P/L</div>
+              <div className="w-[112px]">Points to Set</div>
+              <div className="w-14">Open</div>
+              <div className="w-14">Riichi</div>
+              <div className="w-14">Tenpai</div>
+              <div className="w-28">Waits</div>
+            </div>
+            <div>
+              <div className="flex gap-1">
+                <button
+                  className="w-10 mx-2 bg-white text-red-700 text-center font-bold"
+                  value={"east"}
+                  name="oya"
+                  onClick={inputHandler}
+                >
+                  {formData.oya == "east" ? "Oya" : ""}
+                </button>
+                <div className="w-12">East</div>
+                <select
+                  className="text-black"
+                  name="teamE"
+                  id="teamE"
+                  value={formData.teamE}
+                  onChange={inputHandler}
+                >
+                  <option value="teamE" hidden>
+                    Select Team
+                  </option>
+                  {teamOptions}
+                </select>
+                <select
+                  className="text-black"
+                  name="playerE"
+                  id="playerE"
+                  value={formData.playerE}
+                  onChange={inputHandler}
+                >
+                  <option value="playerE" hidden>
+                    Select Player
+                  </option>
+                  {playerSelection("teamE")}
+                </select>
+                <div className="bg-blue-50 text-black w-28 text-center pointer-events-none">
+                  {pointData.currentPE}
+                </div>
+                <div
+                  className={`bg-white w-28 text-center ${
+                    plE < 0 ? "text-red-800" : plE > 0 ? "text-green-600" : ""
+                  }`}
+                  id="plE"
+                >
+                  {plE}
+                </div>
+                <input
+                  type="number"
+                  className="text-black w-28 pl-4 text-center"
+                  name="pointsE"
+                  id="pointsE"
+                  step={100}
+                  value={formData.pointsE}
+                  onChange={numInputHandler}
+                />
+
+                <button
+                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
+                  name="openRiichiE"
+                  onClick={openRiichiHandler}
+                >
+                  {formData.openRiichiE ? (
+                    <span className="pointer-events-none">&#10003;</span>
+                  ) : (
+                    ""
+                  )}
+                </button>
+                <button
+                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
+                  name="riichiE"
+                  onClick={riichiHandler}
+                >
+                  {formData.riichiE ? (
+                    <span className="pointer-events-none">&#10003;</span>
+                  ) : (
+                    ""
+                  )}
+                </button>
+                <button
+                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
+                  name="tenpaiE"
+                  onClick={toggleHandler}
+                >
+                  {formData.tenpaiE ? (
+                    <span className="pointer-events-none">&#10003;</span>
+                  ) : (
+                    ""
+                  )}
+                </button>
+                <input
+                  type="text"
+                  className="w-24 mx-2 bg-white text-black pl-1"
+                  name="waitsE"
+                  id="waitsE"
+                  autoComplete="off"
+                  onChange={waitsHandler}
+                />
+              </div>
+            </div>
+
+            <div>
+              <div className="flex gap-1">
+                <button
+                  className="w-10 mx-2 bg-white text-red-700 text-center font-bold"
+                  value={"south"}
+                  name="oya"
+                  onClick={inputHandler}
+                >
+                  {formData.oya == "south" ? "Oya" : ""}
+                </button>
+                <div className="w-12">South</div>
+                <select
+                  className="text-black"
+                  name="teamS"
+                  id="teamS"
+                  value={formData.teamS}
+                  onChange={inputHandler}
+                >
+                  <option value="teamS" hidden>
+                    Select Team
+                  </option>
+                  {teamOptions}
+                </select>
+                <select
+                  className="text-black"
+                  name="playerS"
+                  id="playerS"
+                  value={formData.playerS}
+                  onChange={inputHandler}
+                >
+                  <option value="playerS" hidden>
+                    Select Player
+                  </option>
+                  {playerSelection("teamS")}
+                </select>
+                <div className="bg-blue-50 text-black w-28 text-center pointer-events-none">
+                  {pointData.currentPS}
+                </div>
+                <div
+                  className={`bg-white w-28 text-center ${
+                    plS < 0 ? "text-red-800" : plS > 0 ? "text-green-600" : ""
+                  }`}
+                  id="plS"
+                >
+                  {plS}
+                </div>
+                <input
+                  type="number"
+                  className="text-black w-28 pl-4 text-center"
+                  name="pointsS"
+                  id="pointsS"
+                  step={100}
+                  value={formData.pointsS}
+                  onChange={numInputHandler}
+                />
+
+                <button
+                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
+                  name="openRiichiS"
+                  onClick={openRiichiHandler}
+                >
+                  {formData.openRiichiS ? (
+                    <span className="pointer-events-none">&#10003;</span>
+                  ) : (
+                    ""
+                  )}
+                </button>
+                <button
+                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
+                  name="riichiS"
+                  onClick={riichiHandler}
+                >
+                  {formData.riichiS ? (
+                    <span className="pointer-events-none">&#10003;</span>
+                  ) : (
+                    ""
+                  )}
+                </button>
+                <button
+                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
+                  name="tenpaiS"
+                  onClick={toggleHandler}
+                >
+                  {formData.tenpaiS ? (
+                    <span className="pointer-events-none">&#10003;</span>
+                  ) : (
+                    ""
+                  )}
+                </button>
+                <input
+                  type="text"
+                  className="w-24 mx-2 bg-white text-black pl-1"
+                  name="waitsS"
+                  id="waitsS"
+                  autoComplete="off"
+                  onChange={waitsHandler}
+                />
+              </div>
+            </div>
+
+            <div>
+              <div className="flex gap-1">
+                <button
+                  className="w-10 mx-2 bg-white text-red-700 text-center font-bold"
+                  value={"west"}
+                  name="oya"
+                  onClick={inputHandler}
+                >
+                  {formData.oya == "west" ? "Oya" : ""}
+                </button>
+                <div className="w-12">West</div>
+                <select
+                  className="text-black"
+                  name="teamW"
+                  id="teamW"
+                  value={formData.teamW}
+                  onChange={inputHandler}
+                >
+                  <option value="teamW" hidden>
+                    Select Team
+                  </option>
+                  {teamOptions}
+                </select>
+                <select
+                  className="text-black"
+                  name="playerW"
+                  id="playerW"
+                  value={formData.playerW}
+                  onChange={inputHandler}
+                >
+                  <option value="playerW" hidden>
+                    Select Player
+                  </option>
+                  {playerSelection("teamW")}
+                </select>
+
+                <div className="bg-blue-50 text-black w-28 text-center pointer-events-none">
+                  {pointData.currentPW}
+                </div>
+                <div
+                  className={`bg-white w-28 text-center ${
+                    plW < 0 ? "text-red-800" : plW > 0 ? "text-green-600" : ""
+                  }`}
+                  id="plW"
+                >
+                  {plW}
+                </div>
+                <input
+                  type="number"
+                  className="text-black w-28 pl-4 text-center"
+                  name="pointsW"
+                  id="pointsW"
+                  step={100}
+                  value={formData.pointsW}
+                  onChange={numInputHandler}
+                />
+
+                <button
+                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
+                  name="openRiichiW"
+                  onClick={openRiichiHandler}
+                >
+                  {formData.openRiichiW ? (
+                    <span className="pointer-events-none">&#10003;</span>
+                  ) : (
+                    ""
+                  )}
+                </button>
+                <button
+                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
+                  name="riichiW"
+                  onClick={riichiHandler}
+                >
+                  {formData.riichiW ? (
+                    <span className="pointer-events-none">&#10003;</span>
+                  ) : (
+                    ""
+                  )}
+                </button>
+                <button
+                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
+                  name="tenpaiW"
+                  onClick={toggleHandler}
+                >
+                  {formData.tenpaiW ? (
+                    <span className="pointer-events-none">&#10003;</span>
+                  ) : (
+                    ""
+                  )}
+                </button>
+                <input
+                  type="text"
+                  className="w-24 mx-2 bg-white text-black pl-1"
+                  name="waitsW"
+                  id="waitsW"
+                  autoComplete="off"
+                  onChange={waitsHandler}
+                />
+              </div>
+            </div>
+
+            <div>
+              <div className="flex gap-1">
+                <button
+                  className="w-10 mx-2 bg-white text-red-700 text-center font-bold"
+                  value={"north"}
+                  name="oya"
+                  onClick={inputHandler}
+                >
+                  {formData.oya == "north" ? "Oya" : ""}
+                </button>
+                <div className="w-12">North</div>
+                <select
+                  className="text-black"
+                  name="teamN"
+                  id="teamN"
+                  value={formData.teamN}
+                  onChange={inputHandler}
+                >
+                  <option value="teamN" hidden>
+                    Select Team
+                  </option>
+                  {teamOptions}
+                </select>
+                <select
+                  className="text-black"
+                  name="playerN"
+                  id="playerN"
+                  value={formData.playerN}
+                  onChange={inputHandler}
+                >
+                  <option value="playerN" hidden>
+                    Select Player
+                  </option>
+                  {playerSelection("teamN")}
+                </select>
+                <div className="bg-blue-50 text-black w-28 text-center pointer-events-none">
+                  {pointData.currentPN}
+                </div>
+                <div
+                  className={`bg-white w-28 text-center ${
+                    plN < 0 ? "text-red-800" : plN > 0 ? "text-green-600" : ""
+                  }`}
+                  id="plN"
+                >
+                  {plN}
+                </div>
+                <input
+                  type="number"
+                  className="text-black w-28 pl-4 text-center"
+                  name="pointsN"
+                  id="pointsN"
+                  step={100}
+                  value={formData.pointsN}
+                  onChange={numInputHandler}
+                />
+
+                <button
+                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
+                  name="openRiichiN"
+                  onClick={openRiichiHandler}
+                >
+                  {formData.openRiichiN ? (
+                    <span className="pointer-events-none">&#10003;</span>
+                  ) : (
+                    ""
+                  )}
+                </button>
+                <button
+                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
+                  name="riichiN"
+                  onClick={riichiHandler}
+                >
+                  {formData.riichiN ? (
+                    <span className="pointer-events-none">&#10003;</span>
+                  ) : (
+                    ""
+                  )}
+                </button>
+                <button
+                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
+                  name="tenpaiN"
+                  onClick={toggleHandler}
+                >
+                  {formData.tenpaiN ? (
+                    <span className="pointer-events-none">&#10003;</span>
+                  ) : (
+                    ""
+                  )}
+                </button>
+                <input
+                  type="text"
+                  className="w-24 mx-2 bg-white text-black pl-1"
+                  name="waitsN"
+                  id="waitsN"
+                  autoComplete="off"
+                  onChange={waitsHandler}
+                />
+              </div>
+            </div>
+          </div>
+          <div className="flex pl-8 pt-8 items-center">
+            <Button onClick={updateHandler} text={"Update"} />
+          </div>
+        </div>
+
+        <div className="w-3/4 flex justify-end text-2xl py-4 pr-10">
+          Total Points: {total.toLocaleString()}
+        </div>
+        {/* <div className="flex justify-around">
+            <Button value={25000} onClick={setPointsAll} />
+            <Button value={30000} onClick={setPointsAll} />
+            <Button value={35000} onClick={setPointsAll} />
+          </div> */}
+      </div>
+      <div className="w-1/2 flex justify-around">
+        <div id="doraSetting" className="px-2">
+          <div className="text-2xl font-bold text-center p-4">Dora Setting</div>
+          <div className="flex gap-2 justify-center">
+            <button
+              className={`w-12 flex flex-col justify-center items-center rounded-sm ${
+                selector == 0 ? "outline outline-white outline-offset-2" : ""
+              }`}
+              name="dora"
+              value={0}
+              onClick={selectorHandler}
+            >
+              <div className="pointer-events-none">Dora</div>
+              <Image
+                src={`/resources/img/pai_image/${doraData[0]}.png`}
+                width={50}
+                height={50}
+                alt="dora"
+                style={{ width: "100%", height: "auto" }}
+                className="pointer-events-none"
+              />
+            </button>
+            <button
+              className={`w-12 flex flex-col justify-center items-center rounded-sm ${
+                selector == 1 ? "outline outline-white outline-offset-2" : ""
+              }`}
+              name="kan1"
+              value={1}
+              onClick={selectorHandler}
+            >
+              <div className="pointer-events-none">Kan 1</div>
+              <Image
+                src={`/resources/img/pai_image/${doraData[1]}.png`}
+                width={50}
+                height={50}
+                alt="dora"
+                style={{ width: "100%", height: "auto" }}
+                className="pointer-events-none"
+              />
+            </button>
+            <button
+              className={`w-12 flex flex-col justify-center items-center rounded-sm ${
+                selector == 2 ? "outline outline-white outline-offset-2" : ""
+              }`}
+              name="kan2"
+              value={2}
+              onClick={selectorHandler}
+            >
+              <div className="pointer-events-none">Kan 2</div>
+              <Image
+                src={`/resources/img/pai_image/${doraData[2]}.png`}
+                width={50}
+                height={50}
+                alt="dora"
+                style={{ width: "100%", height: "auto" }}
+                className="pointer-events-none"
+              />
+            </button>
+            <button
+              className={`w-12 flex flex-col justify-center items-center rounded-sm ${
+                selector == 3 ? "outline outline-white outline-offset-2" : ""
+              }`}
+              name="kan3"
+              value={3}
+              onClick={selectorHandler}
+            >
+              <div className="pointer-events-none">Kan 3</div>
+              <Image
+                src={`/resources/img/pai_image/${doraData[3]}.png`}
+                width={50}
+                height={50}
+                alt="dora"
+                style={{ width: "100%", height: "auto" }}
+                className="pointer-events-none"
+              />
+            </button>
+            <button
+              className={`w-12 flex flex-col justify-center items-center rounded-sm ${
+                selector == 4 ? "outline outline-white outline-offset-2" : ""
+              }`}
+              name="kan4"
+              value={4}
+              onClick={selectorHandler}
+            >
+              <div className="pointer-events-none">Kan 4</div>
+              <Image
+                src={`/resources/img/pai_image/${doraData[4]}.png`}
+                width={50}
+                height={50}
+                alt="dora"
+                style={{ width: "100%", height: "auto" }}
+                className="pointer-events-none"
+              />
+            </button>
+          </div>
+          <div className="flex flex-col py-8" id="tileSelector">
+            <div className="flex">{createTileSelector(10, "m")}</div>
+            <div className="flex">{createTileSelector(10, "p")}</div>
+            <div className="flex">{createTileSelector(10, "s")}</div>
+            <div className="flex">
+              {createTileSelector(8, "z")}
+              {createTileSelector(2, "d")}
+            </div>
+          </div>
+        </div>
+
+        <div id="ronTsumo" className="px-2">
+          <div className="text-2xl font-bold text-center p-4 mb-4">
+            Ron/Tsumo
+          </div>
+          <div className="flex flex-col gap-4 items-center">
+            <div className="flex gap-2">
+              <select
+                name="agari"
+                id="agari"
+                className="text-black text-2xl text-center px-1"
+                value={pointData.agari}
+                onChange={pointDataHandler}
+              >
+                <option value="" disabled hidden>
+                  Select Name
+                </option>
+                <option value={formData.playerE}>{formData.playerE}</option>
+                <option value={formData.playerS}>{formData.playerS}</option>
+                <option value={formData.playerW}>{formData.playerW}</option>
+                <option value={formData.playerN}>{formData.playerN}</option>
+              </select>
+              <div className="text-2xl font-extrabold">&larr;</div>
+              <select
+                name="houju"
+                id="houju"
+                className="text-black text-2xl text-center"
+                value={pointData.houju}
+                onChange={pointDataHandler}
+              >
+                {houjuOptions}
+              </select>
+            </div>
+            <div className="flex justify-center text-2xl gap-2">
+              <div className="flex gap-2">
+                <div>Han</div>
+                <select
+                  name="han"
+                  id="han"
+                  className="text-black pl-2"
+                  defaultValue={2}
+                >
+                  <option value={1}>1</option>
+                  <option value={2}>2</option>
+                  <option value={3}>3</option>
+                  <option value={4}>4</option>
+                  <option value={5}>5</option>
+                  <option value={6}>6</option>
+                  <option value={7}>7</option>
+                  <option value={8}>8</option>
+                  <option value={9}>9</option>
+                  <option value={10}>10</option>
+                  <option value={11}>11</option>
+                  <option value={12}>12</option>
+                  <option value={13}>13</option>
+                </select>
+              </div>
+              <div className="flex gap-2">
+                <div>Fu</div>
+                <select
+                  name="fu"
+                  id="fu"
+                  className="text-black pl-2"
+                  defaultValue={30}
+                >
+                  <option value={20}>20</option>
+                  <option value={25}>25</option>
+                  <option value={30}>30</option>
+                  <option value={40}>40</option>
+                  <option value={50}>50</option>
+                  <option value={60}>60</option>
+                  <option value={70}>70</option>
+                  <option value={80}>80</option>
+                  <option value={90}>90</option>
+                  <option value={100}>100</option>
+                  <option value={110}>110</option>
+                </select>
+              </div>
+            </div>
+            <div className="flex flex-col gap-6 w-3/4 justify-center">
+              <div className="h-inherit text-center pt-2 text-red-400">
+                {errorMessage} &#8203;
+              </div>
+              <Button onClick={applyHandler} text="Apply" />
+              <Button onClick={ryukyokuHandler} text="Ryukyoku" />
+            </div>
+          </div>
+        </div>
+      </div>
+      {/* <div className="flex flex-col justify-around items-center p-20 space-y-20">
+        <button
+        onClick={formHandler}
+        className="text-2xl border-white border-2 p-4 rounded-md hover:bg-white/50 duration-300 cursor-pointer"
+        >
+        Create Match
+        </button>
+        <LinkButton className="text-xl" text={"Go Back"} />
+      </div> */}
+    </form>
+  );
+}

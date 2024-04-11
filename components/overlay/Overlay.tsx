@@ -1,0 +1,266 @@
+"use client";
+// import { pusherClient } from "@/lib/pusher";
+import { useEffect, useState } from "react";
+import * as Realm from "realm-web";
+import Image from "next/image";
+import kyotaku from "@/public/resources/img/577959-1k.png";
+import honba from "@/public/resources/img/577959-100.png";
+import PlayerCard from "./PlayerCard";
+
+const {
+  BSON: { ObjectId },
+} = Realm;
+
+export default function Overlay(props: any) {
+  // const channel = pusherClient.subscribe("nLeague");
+  // channel.bind("matchUpdate", function (matchData: any) {
+  //   console.log(matchData);
+  // });
+
+  const [overlayData, setOverlayData] = useState(props.matchData);
+
+  const app = new Realm.App({
+    id: process.env.NEXT_PUBLIC_REALM_APP_ID as string,
+  });
+
+  const doraImg = [];
+  for (let i = 0; i < overlayData.dora.length; i++) {
+    if (overlayData.dora[i] !== "1d") {
+      doraImg.push(
+        <div className="fadein opacity-0 w-14" key={"dora" + i}>
+          <Image
+            src={`/resources/img/pai_image/${overlayData.dora[i]}.png`}
+            width={100}
+            height={100}
+            style={{ width: "100%", height: "auto" }}
+            alt={"dora" + i}
+          />
+        </div>
+      );
+    }
+  }
+
+  useEffect(() => {
+    const login = async () => {
+      await app.logIn(
+        Realm.Credentials.apiKey(process.env.NEXT_PUBLIC_MONGODB_API as string)
+      );
+
+      const mongodb = app?.currentUser?.mongoClient("Cluster0");
+      const collection: any = mongodb?.db("nLeagueV2").collection("matches");
+      for await (const change of collection.watch({
+        ids: [new ObjectId(props.matchData.id)],
+      })) {
+        switch (change.operationType) {
+          case "insert": {
+            const { documentKey, fullDocument } = change;
+            console.log(`new document: ${documentKey}`, fullDocument);
+            break;
+          }
+          case "update": {
+            const changeData = change.updateDescription.updatedFields;
+
+            console.log(changeData);
+
+            // setOverlayData((prevState: any) => ({
+            //   ...prevState,
+            //   ...changeData,
+            // }));
+
+            setOverlayData(change.fullDocument);
+            break;
+          }
+          case "replace": {
+            const { documentKey, fullDocument } = change;
+            console.log(`replaced document: ${documentKey}`, fullDocument);
+            break;
+          }
+          case "delete": {
+            const { documentKey } = change;
+            console.log(`deleted document: ${documentKey}`);
+            break;
+          }
+        }
+      }
+    };
+    try {
+      login();
+    } catch (error) {
+      console.log(error);
+    }
+  }, []);
+
+  return (
+    <div className="h-full overflow-hidden flex flex-col justify-between text-white">
+      <div
+        id="upperContainer"
+        className={`flex justify-between w-full transition-all duration-700 ${
+          overlayData.matchInfoHidden ? "fadeup" : ""
+        }`}
+      >
+        <div
+          id="matchinfo"
+          className="h-fit flex items-center p-5 rounded-lg bg-gradient-to-b from-[rgba(147,22,107,0.7)] to-[rgba(56,0,59,0.7)]"
+        >
+          <div id="winds" className="flex items-center gap-2 text-6xl">
+            <div className="p-1">
+              {overlayData.final
+                ? "FINAL SCORE"
+                : overlayData.wind.toUpperCase()}
+            </div>
+            <div
+              id="round"
+              className={`${overlayData.final ? "invisible" : ""} p-1`}
+            >
+              {overlayData.round}
+            </div>
+          </div>
+          <div className="bonus">
+            <div id="kyotaku" className="flex items-center p-1">
+              <div className="w-56">
+                <Image src={kyotaku} width={300} height={300} alt={"Kyotaku"} />
+              </div>
+              <div className="text-4xl" id="kyotaku">
+                {overlayData.kyotaku}
+              </div>
+            </div>
+            <div id="honba" className="flex items-center p-1">
+              <div className="w-56">
+                <Image src={honba} width={300} height={300} alt={"Honba"} />
+              </div>
+              <div className="text-4xl" id="honba">
+                {overlayData.honba}
+              </div>
+            </div>
+          </div>
+          <div
+            className={`${
+              overlayData.final ? "hide" : ""
+            } pl-5 flex items-center gap-2`}
+          >
+            {doraImg}
+          </div>
+          <div
+            className={`${
+              overlayData.final ? "hide" : ""
+            } flex text-4xl items-center pl-5`}
+          >
+            Dora
+          </div>
+        </div>
+        <div className="dateinfo flex flex-col items-center px-3 py-5 rounded-lg bg-gradient-to-b to-[rgba(56,0,59,0.7)] from-[rgba(147,22,107,0.7)]">
+          <div className="session flex">
+            <div className="flex flex-col">
+              <div id="date" className="flex justify-center items-center gap-4">
+                <div className="flex items-center">
+                  <div className="nLeagueLogo-container">
+                    <Image
+                      src="/resources/img/N-league.png"
+                      width={100}
+                      height={100}
+                      alt="nLeague logo"
+                      className="w-28 h-auto"
+                      priority
+                    />
+                  </div>
+                </div>
+                <div className="pb-3">
+                  <div className="text-5xl tracking-wide text-center pr-5">
+                    {overlayData.date}
+                  </div>
+                  {overlayData.week ? (
+                    <div className="flex text-3xl gap-2">
+                      <div className="flex items-center">
+                        <div>Week</div>
+                        <div id="week" className="text-3xl text-center px-2">
+                          {overlayData.week}
+                        </div>
+                      </div>
+                      <div className="flex items-center">
+                        <div>Game</div>
+                        <div id="game" className="text-3xl text-center px-2">
+                          {overlayData.game}
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    ""
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+          {overlayData.commentator ? (
+            <div>
+              <div className="commentator-container flex items-center gap-2 text-3xl">
+                <div className="mic"></div>
+                <div id="commentator" className="commentator">
+                  {overlayData.commentator}
+                </div>
+              </div>
+            </div>
+          ) : (
+            ""
+          )}
+        </div>
+      </div>
+      <div
+        id="lowercontainer"
+        className={` transition-all duration-700 ${
+          overlayData.playerHidden ? "fadedown" : ""
+        }`}
+      >
+        <div className="playerinfo flex justify-around">
+          <PlayerCard
+            team={overlayData.teamE}
+            name={overlayData.playerE}
+            riichi={overlayData.riichiE}
+            points={overlayData.pointsE}
+            waits={overlayData.waitsE}
+            standing={overlayData.standing}
+            honba={overlayData.honba}
+            honbaPoints={overlayData.honbaPoints}
+            kyotaku={overlayData.kyotaku}
+            oya={overlayData.oya == "east" ? true : false}
+          />
+          <PlayerCard
+            team={overlayData.teamS}
+            name={overlayData.playerS}
+            riichi={overlayData.riichiS}
+            points={overlayData.pointsS}
+            waits={overlayData.waitsS}
+            standing={overlayData.standing}
+            honba={overlayData.honba}
+            honbaPoints={overlayData.honbaPoints}
+            kyotaku={overlayData.kyotaku}
+            oya={overlayData.oya == "south" ? true : false}
+          />
+          <PlayerCard
+            team={overlayData.teamW}
+            name={overlayData.playerW}
+            riichi={overlayData.riichiW}
+            points={overlayData.pointsW}
+            waits={overlayData.waitsW}
+            standing={overlayData.standing}
+            honba={overlayData.honba}
+            honbaPoints={overlayData.honbaPoints}
+            kyotaku={overlayData.kyotaku}
+            oya={overlayData.oya == "west" ? true : false}
+          />
+          <PlayerCard
+            team={overlayData.teamN}
+            name={overlayData.playerN}
+            riichi={overlayData.riichiN}
+            points={overlayData.pointsN}
+            waits={overlayData.waitsN}
+            standing={overlayData.standing}
+            honba={overlayData.honba}
+            honbaPoints={overlayData.honbaPoints}
+            kyotaku={overlayData.kyotaku}
+            oya={overlayData.oya == "north" ? true : false}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}

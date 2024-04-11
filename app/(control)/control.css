@@ -1,0 +1,11 @@
+html {
+  background: radial-gradient(
+    ellipse at bottom,
+    rgb(86, 0, 90) 0%,
+    rgb(17, 0, 18) 100%
+  );
+}
+
+body{
+  color: white;
+}

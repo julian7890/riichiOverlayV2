@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Button from "@/components/ui/Button";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import next from "next";
 
 type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
 
@@ -947,7 +946,7 @@ export default function NewMatchForm(props: any) {
                 min={1}
                 max={4}
                 value={formData.round}
-                onChange={inputHandler}
+                onChange={numInputHandler}
               />
             </div>
           </div>
@@ -1112,9 +1111,9 @@ export default function NewMatchForm(props: any) {
                 : "bg-gray-700 text-gray-400 hover:bg-gray-600"
             }`}
             onClick={toggleHandler}
-            name="mute"
+            name="standing"
           >
-            {formData.mute ? "Muted" : "Mute"}
+            {formData.standing ? "Muted" : "Mute"}
           </button>
           <button
             className="bg-gray-700 text-gray-400 hover:bg-gray-600"
@@ -1122,6 +1121,16 @@ export default function NewMatchForm(props: any) {
             name="reset"
           >
             Reset All
+          </button>
+          <button
+            className="bg-[#4900ae] text-white hover:bg-[#4900ff]"
+            name="openOverlay"
+            onClick={(e) => {
+              e.preventDefault();
+              window.open(`/overlay/${formData.id}`, "_blank");
+            }}
+          >
+            Open Overlay
           </button>
         </div>
       </div>

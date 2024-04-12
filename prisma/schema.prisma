@@ -34,6 +34,7 @@ model finals {
 
 model matches {
   id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  agari           String?
   commentator     String?
   date            String
   definition      String?
@@ -60,6 +61,7 @@ model matches {
   pointsN         Int
   pointsS         Int
   pointsW         Int
+  bonus           Int[]    @default([0, 0, 0, 0])
   riichiE         Boolean  @default(false)
   riichiN         Boolean  @default(false)
   riichiS         Boolean  @default(false)
@@ -82,7 +84,6 @@ model matches {
   waitsW          String[]
   week            Int
   wind            String   @default("east")
-  winningPlayer   String?
 }
 
 model members {

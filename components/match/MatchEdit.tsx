@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Button from "@/components/ui/Button";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
+import Standings from "./Standings";
 
 type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
 
@@ -21,6 +22,10 @@ export default function NewMatchForm(props: any) {
     manualPS: props.matchData.pointsS,
     manualPW: props.matchData.pointsW,
     manualPN: props.matchData.pointsN,
+    bonusPE: props.matchData.bonus[0],
+    bonusPS: props.matchData.bonus[1],
+    bonusPW: props.matchData.bonus[2],
+    bonusPN: props.matchData.bonus[3],
     agari: "",
     houju: "Tsumo",
     han: 2,
@@ -34,13 +39,11 @@ export default function NewMatchForm(props: any) {
 
   const [doraData, setDoraData] = useState(["1d", "1d", "1d", "1d", "1d"]);
 
-  // console.log(formData);
-
   const total =
-    +pointData.manualPE +
-    +pointData.manualPS +
-    +pointData.manualPW +
-    +pointData.manualPN +
+    +pointData.currentPE +
+    +pointData.currentPS +
+    +pointData.currentPW +
+    +pointData.currentPN +
     +formData.kyotaku * 1000;
 
   const [errorMessage, setErrorMessage] = useState("");
@@ -123,6 +126,7 @@ export default function NewMatchForm(props: any) {
         [fieldName]: true,
         [tenpai]: true,
         [points]: currentPoints - 1000,
+        agari: "",
       };
       setFormData((prevState: any) => ({
         ...prevState,
@@ -141,6 +145,7 @@ export default function NewMatchForm(props: any) {
         [openRiichi]: false,
         [tenpai]: false,
         [points]: currentPoints + 1000,
+        agari: "",
       };
       setFormData((prevState: any) => ({
         ...prevState,
@@ -245,6 +250,8 @@ export default function NewMatchForm(props: any) {
   ) => {
     if (!agari) {
       return;
+    } else if (formData.final) {
+      return;
     } else {
       setErrorMessage("");
     }
@@ -265,7 +272,7 @@ export default function NewMatchForm(props: any) {
       setErrorMessage("Points Invalid");
     } else if (han <= 5) {
       payment = Math.min(fu * 2 ** (han + 2), 2000);
-      if (formData.kiriage && payment >= 1920) {
+      if (formData.kiriage == true && payment >= 1920) {
         payment = 2000;
       }
     } else if (han == 6 || han == 7) {
@@ -296,21 +303,31 @@ export default function NewMatchForm(props: any) {
           formData.honba * formData.honbaPoints +
           formData.kyotaku * 1000;
 
-        const lossTotal = Math.ceil((payment * 2) / 100) * 100;
+        const lossTotal =
+          Math.ceil((payment * 2) / 100) * 100 +
+          (formData.honba * formData.honbaPoints) / 3;
+
+        setPointMessage(`${Math.ceil((payment * 2) / 100) * 100} all`);
 
         playerList.forEach((player: any) => {
           const playerPosition = position[playerList.indexOf(player)];
           const playerMP = "manualP" + playerPosition;
           const playerCP = "currentP" + playerPosition;
+          const playerBP = "bonusP" + playerPosition;
+          const bonus =
+            formData.kyotaku * 1000 + formData.honba * formData.honbaPoints;
+          const honbaPayment = formData.honba * formData.honbaPoints;
           if (player == pointData.agari) {
             setPointData((prevState: any) => ({
               ...prevState,
               [playerMP]: pointData[playerCP] + earnTotal,
+              [playerBP]: bonus,
             }));
           } else {
             setPointData((prevState: any) => ({
               ...prevState,
               [playerMP]: pointData[playerCP] - lossTotal,
+              [playerBP]: -honbaPayment / 3,
             }));
           }
         });
@@ -320,26 +337,37 @@ export default function NewMatchForm(props: any) {
           formData.honba * formData.honbaPoints +
           formData.kyotaku * 1000;
 
-        const lossTotal = Math.ceil((payment * 6) / 100) * 100;
+        const lossTotal =
+          Math.ceil((payment * 6) / 100) * 100 +
+          formData.honba * formData.honbaPoints;
+
+        setPointMessage(`${Math.ceil((payment * 6) / 100) * 100}`);
 
         playerList.forEach((player: any) => {
           const playerPosition = position[playerList.indexOf(player)];
           const playerMP = "manualP" + playerPosition;
           const playerCP = "currentP" + playerPosition;
+          const playerBP = "bonusP" + playerPosition;
+          const bonus =
+            formData.kyotaku * 1000 + formData.honba * formData.honbaPoints;
+          const honbaPayment = formData.honba * formData.honbaPoints;
           if (player == pointData.agari) {
             setPointData((prevState: any) => ({
               ...prevState,
               [playerMP]: pointData[playerCP] + earnTotal,
+              [playerBP]: bonus,
             }));
           } else if (player == pointData.houju) {
             setPointData((prevState: any) => ({
               ...prevState,
               [playerMP]: pointData[playerCP] - lossTotal,
+              [playerBP]: -honbaPayment,
             }));
           } else {
             setPointData((prevState: any) => ({
               ...prevState,
               [playerMP]: pointData[playerCP],
+              [playerBP]: 0,
             }));
           }
         });
@@ -352,27 +380,38 @@ export default function NewMatchForm(props: any) {
           formData.honba * formData.honbaPoints +
           formData.kyotaku * 1000;
 
-        const koLossTotal = Math.ceil(payment / 100) * 100;
-        const oyaLossTotal = Math.ceil((payment * 2) / 100) * 100;
+        const koLossTotal =
+          Math.ceil(payment / 100) * 100 +
+          (formData.honba * formData.honbaPoints) / 3;
+        const oyaLossTotal =
+          Math.ceil((payment * 2) / 100) * 100 +
+          (formData.honba * formData.honbaPoints) / 3;
 
         playerList.forEach((player: any) => {
           const playerPosition = position[playerList.indexOf(player)];
           const playerMP = "manualP" + playerPosition;
           const playerCP = "currentP" + playerPosition;
+          const playerBP = "bonusP" + playerPosition;
+          const bonus =
+            formData.kyotaku * 1000 + formData.honba * formData.honbaPoints;
+          const honbaPayment = formData.honba * formData.honbaPoints;
           if (player == pointData.agari) {
             setPointData((prevState: any) => ({
               ...prevState,
               [playerMP]: pointData[playerCP] + earnTotal,
+              [playerBP]: bonus,
             }));
           } else if (player == oyaPlayer) {
             setPointData((prevState: any) => ({
               ...prevState,
               [playerMP]: pointData[playerCP] - oyaLossTotal,
+              [playerBP]: -honbaPayment / 3,
             }));
           } else {
             setPointData((prevState: any) => ({
               ...prevState,
               [playerMP]: pointData[playerCP] - koLossTotal,
+              [playerBP]: -honbaPayment / 3,
             }));
           }
         });
@@ -382,26 +421,35 @@ export default function NewMatchForm(props: any) {
           formData.honba * formData.honbaPoints +
           formData.kyotaku * 1000;
 
-        const lossTotal = Math.ceil((payment * 4) / 100) * 100;
+        const lossTotal =
+          Math.ceil((payment * 4) / 100) * 100 +
+          formData.honba * formData.honbaPoints;
 
         playerList.forEach((player: any) => {
           const playerPosition = position[playerList.indexOf(player)];
           const playerMP = "manualP" + playerPosition;
           const playerCP = "currentP" + playerPosition;
+          const playerBP = "bonusP" + playerPosition;
+          const bonus =
+            formData.kyotaku * 1000 + formData.honba * formData.honbaPoints;
+          const honbaPayment = formData.honba * formData.honbaPoints;
           if (player == pointData.agari) {
             setPointData((prevState: any) => ({
               ...prevState,
               [playerMP]: pointData[playerCP] + earnTotal,
+              [playerBP]: bonus,
             }));
           } else if (player == pointData.houju) {
             setPointData((prevState: any) => ({
               ...prevState,
               [playerMP]: pointData[playerCP] - lossTotal,
+              [playerBP]: -honbaPayment,
             }));
           } else {
             setPointData((prevState: any) => ({
               ...prevState,
               [playerMP]: pointData[playerCP],
+              [playerBP]: 0,
             }));
           }
         });
@@ -446,6 +494,13 @@ export default function NewMatchForm(props: any) {
       pointsS: pointData.manualPS,
       pointsW: pointData.manualPW,
       pointsN: pointData.manualPN,
+      bonus: [
+        pointData.bonusPE,
+        pointData.bonusPS,
+        pointData.bonusPW,
+        pointData.bonusPN,
+      ],
+      agari: pointData.agari,
     }));
     setPointData((prevState: any) => ({
       ...prevState,
@@ -559,10 +614,14 @@ export default function NewMatchForm(props: any) {
 
   const applyHandler = (e: any) => {
     e.preventDefault();
-    setErrorMessage("");
-    if (!pointData.agari) {
+    if (formData.final) {
+      setErrorMessage("Match Finalized");
+      return;
+    } else if (!pointData.agari) {
       setErrorMessage("Name not selected");
       return;
+    } else {
+      setErrorMessage("");
     }
 
     const position = ["east", "south", "west", "north"];
@@ -595,7 +654,10 @@ export default function NewMatchForm(props: any) {
         }));
       } else if (pointData.agari !== oyaPlayer) {
         if (formData.round == 4 && formData.wind == "south") {
-          return;
+          setFormData((prevState: any) => ({
+            ...prevState,
+            final: true,
+          }));
         } else {
           setFormData((prevState: any) => ({
             ...prevState,
@@ -751,6 +813,11 @@ export default function NewMatchForm(props: any) {
         break;
     }
 
+    setFormData((prevState: any) => ({
+      ...prevState,
+      agari: "",
+    }));
+
     if (formData.round == 4 && formData.wind == "east") {
       if (!oyaTenpai) {
         setFormData((prevState: any) => ({
@@ -772,8 +839,14 @@ export default function NewMatchForm(props: any) {
           ...prevState,
           honba: prevState.honba + 1,
         }));
+        setErrorMessage("");
       } else if (!oyaTenpai) {
         if (formData.round == 4 && formData.wind == "south") {
+          setFormData((prevState: any) => ({
+            ...prevState,
+            final: true,
+          }));
+          setErrorMessage("Match Finalized");
           return;
         } else {
           setFormData((prevState: any) => ({
@@ -814,6 +887,10 @@ export default function NewMatchForm(props: any) {
     }));
     setPointData((prevState: any) => ({
       ...prevState,
+      bonusPE: 0,
+      bonusPS: 0,
+      bonusPW: 0,
+      bonusPN: 0,
       agari: "",
       houju: "Tsumo",
       han: 2,
@@ -832,9 +909,10 @@ export default function NewMatchForm(props: any) {
   const resetHandler = (e: any) => {
     e.preventDefault();
     if (
-      confirm("Are you sure you want to reset the game? (25,000 points All)")
+      confirm("Are you sure you want to reset the match? (25,000 points All)")
     ) {
       const resetData = {
+        final: false,
         wind: "east",
         round: 1,
         kyotaku: 0,
@@ -861,6 +939,7 @@ export default function NewMatchForm(props: any) {
         waitsS: [],
         waitsW: [],
         waitsN: [],
+        bonus: [0, 0, 0, 0],
       };
       setFormData((prevState: any) => ({
         ...prevState,
@@ -875,6 +954,10 @@ export default function NewMatchForm(props: any) {
         manualPS: 25000,
         manualPW: 25000,
         manualPN: 25000,
+        bonusPE: 0,
+        bonusPS: 0,
+        bonusPW: 0,
+        bonusPN: 0,
         agari: "",
         houju: "Tsumo",
         han: 2,
@@ -882,6 +965,8 @@ export default function NewMatchForm(props: any) {
       });
       setDoraData(["1d", "1d", "1d", "1d", "1d"]);
       setSelector(0);
+      setErrorMessage("");
+      setPointMessage("");
       updatePrisma(resetData);
       const waits = document.querySelectorAll(
         "#waitsE, #waitsS, #waitsW, #waitsN"
@@ -1120,7 +1205,7 @@ export default function NewMatchForm(props: any) {
             onClick={resetHandler}
             name="reset"
           >
-            Reset All
+            Reset Match
           </button>
           <button
             className="bg-[#4900ae] text-white hover:bg-[#4900ff]"
@@ -1554,11 +1639,11 @@ export default function NewMatchForm(props: any) {
             </div>
           </div>
           <div className="flex pl-8 pt-8 items-center">
-            <Button onClick={updateHandler} text={"Update"} />
+            <Button onClick={updateHandler} text={"Manual Update"} />
           </div>
         </div>
 
-        <div className="w-2/3 flex justify-end text-2xl py-4 pr-10">
+        <div className="w-1/2 flex justify-end text-2xl py-4 pr-28">
           Total Points: {total.toLocaleString()}
         </div>
         {/* <div className="flex justify-around">
@@ -1755,14 +1840,20 @@ export default function NewMatchForm(props: any) {
             </div>
             <div className="flex flex-col gap-6 w-3/4 justify-center">
               <div className="h-inherit text-center pt-2">
-                <span className="text-red-400">{errorMessage} &#8203;</span>
-                <span className="text-white">{pointMessage} &#8203;</span>
+                <span className="text-red-400 text-2xl">
+                  {errorMessage} &#8203;
+                </span>
+                <span className="text-white text-2xl">
+                  {pointMessage} &#8203;
+                </span>
               </div>
               <Button onClick={applyHandler} text="Apply" />
               <Button onClick={ryukyokuHandler} text="Ryukyoku" />
             </div>
           </div>
         </div>
+
+        <Standings />
       </div>
       {/* <div className="flex flex-col justify-around items-center p-20 space-y-20">
         <button

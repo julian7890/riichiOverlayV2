@@ -3,10 +3,13 @@ import { useEffect, useRef, useState } from "react";
 
 export default function PlayerCard(props: any) {
   const [points, setPoints] = useState(props.points);
+  // const [bonus, setBonus] = useState(0);
   const [pL, setPL] = useState(0);
 
   const pLRef = useRef<HTMLDivElement>(null);
   const bonusRef = useRef<HTMLDivElement>(null);
+  const bonus = useRef(props.bonus);
+  const agari = useRef(false);
   const pageRender = useRef(false);
 
   const waits: any = [];
@@ -39,23 +42,40 @@ export default function PlayerCard(props: any) {
   };
 
   useEffect(() => {
-    setPL(props.points - points);
+    agari.current = props.agari;
+    if (agari.current) {
+      bonus.current = props.bonus;
+      setPL(props.points - points - Math.abs(bonus.current));
+    } else {
+      setPL(props.points - points);
+    }
+
     if (pageRender.current) {
-      setTimeout(() => {
-        pLRef.current?.classList.remove("fadeleft");
-        bonusRef.current?.classList.remove("fadeleft");
-      }, 1000);
+      if (!waits.length) {
+        setTimeout(() => {
+          pLRef.current?.classList.remove("fadeleft");
+          setTimeout(() => {
+            bonusRef.current?.classList.remove("fadeleft");
+          }, 500);
+        }, 1000);
+      }
       setTimeout(() => {
         pLRef.current?.classList.add("fadedown");
+        bonusRef.current?.classList.add("fadedown");
         setTimeout(() => {
           numAnimation(points, props.points, 1000);
         }, 100);
-      }, 3000);
+      }, 4500);
       setTimeout(() => {
         pLRef.current?.classList.add("fadeleft");
         pLRef.current?.classList.remove("fadedown");
-      }, 7000);
+        bonusRef.current?.classList.add("fadeleft");
+        bonusRef.current?.classList.remove("fadedown");
+        bonus.current = 0;
+        agari.current = false;
+      }, 4700);
     }
+
     pageRender.current = true;
   }, [props.points]);
 
@@ -73,7 +93,7 @@ export default function PlayerCard(props: any) {
           props.oya ? "outline outline-4 outline-red-600 rounded-lg" : ""
         }`}
       >
-        <div className="pic overflow-hidden flex relative justify-center items-center bg-white w-40 h-52 rounded-xl translate-x-3">
+        <div className="pic z-10 overflow-hidden flex relative justify-center items-center bg-white w-40 h-52 rounded-xl translate-x-3">
           <img
             className={`bgpic z-0 transition-all duration-700 ${
               props.standing ? "!opacity-20" : ""
@@ -105,15 +125,22 @@ export default function PlayerCard(props: any) {
             >
               <div className="absolute -bottom-32 w-full h-72 ml-4 overflow-hidden">
                 <div
-                  className={`w-full h-20 flex justify-end items-center text-[3.5rem] pr-16 tracking-wider transition duration-300 fadeleft
-                    text-green-500 
-                  `}
+                  className={`w-full h-20 flex justify-end items-center text-[3.5rem] pr-16 tracking-wider transition duration-300 fadeleft ${
+                    bonus.current > 0 ? "text-green-500" : "text-red-700"
+                  } ${bonus.current == 0 ? "opacity-0" : ""}`}
                   ref={bonusRef}
                 >
-                  {props.kyotaku * 1000}
+                  {bonus.current > 0 ? (
+                    <div className="flex">
+                      <div className="-translate-y-1">+</div>
+                      <div>{bonus.current}</div>
+                    </div>
+                  ) : (
+                    <div>{bonus.current}</div>
+                  )}
                 </div>
                 <div
-                  className={`w-full h-20 flex justify-end items-center text-[3.5rem] pr-16 tracking-wider transition duration-300 fadeleft ${
+                  className={`w-full h-20 flex justify-end items-center text-[3.5rem] pr-16 pb-2 tracking-wider transition duration-300 fadeleft ${
                     pL > 0 ? "text-green-500" : "text-red-700"
                   }`}
                   ref={pLRef}
@@ -155,7 +182,7 @@ export default function PlayerCard(props: any) {
               }`}
             >
               <div
-                className={`transition duration-150 ${
+                className={`transition duration-200 ${
                   props.standing ? "fadedown" : ""
                 }`}
               >

@@ -194,7 +194,7 @@ export default function Overlay(props: any) {
             <div>
               <div className="commentator-container flex items-center gap-2 text-3xl">
                 <div className="mic"></div>
-                <div id="commentator" className="commentator">
+                <div id="commentator" className="commentator pt-2">
                   {overlayData.commentator}
                 </div>
               </div>
@@ -218,10 +218,9 @@ export default function Overlay(props: any) {
             points={overlayData.pointsE}
             waits={overlayData.waitsE}
             standing={overlayData.standing}
-            honba={overlayData.honba}
-            honbaPoints={overlayData.honbaPoints}
-            kyotaku={overlayData.kyotaku}
+            bonus={overlayData.bonus[0]}
             oya={overlayData.oya == "east" ? true : false}
+            agari={overlayData.agari ? true : false}
           />
           <PlayerCard
             team={overlayData.teamS}
@@ -230,10 +229,9 @@ export default function Overlay(props: any) {
             points={overlayData.pointsS}
             waits={overlayData.waitsS}
             standing={overlayData.standing}
-            honba={overlayData.honba}
-            honbaPoints={overlayData.honbaPoints}
-            kyotaku={overlayData.kyotaku}
+            bonus={overlayData.bonus[1]}
             oya={overlayData.oya == "south" ? true : false}
+            agari={overlayData.agari ? true : false}
           />
           <PlayerCard
             team={overlayData.teamW}
@@ -242,10 +240,9 @@ export default function Overlay(props: any) {
             points={overlayData.pointsW}
             waits={overlayData.waitsW}
             standing={overlayData.standing}
-            honba={overlayData.honba}
-            honbaPoints={overlayData.honbaPoints}
-            kyotaku={overlayData.kyotaku}
+            bonus={overlayData.bonus[2]}
             oya={overlayData.oya == "west" ? true : false}
+            agari={overlayData.agari ? true : false}
           />
           <PlayerCard
             team={overlayData.teamN}
@@ -254,10 +251,9 @@ export default function Overlay(props: any) {
             points={overlayData.pointsN}
             waits={overlayData.waitsN}
             standing={overlayData.standing}
-            honba={overlayData.honba}
-            honbaPoints={overlayData.honbaPoints}
-            kyotaku={overlayData.kyotaku}
+            bonus={overlayData.bonus[3]}
             oya={overlayData.oya == "north" ? true : false}
+            agari={overlayData.agari ? true : false}
           />
         </div>
       </div>

@@ -14,8 +14,8 @@
   cursor: pointer;
 }
 
-.button:hover{
-    background-color: #6a00ff
+.button:hover {
+  background-color: #6a00ff;
 }
 
 .ripple {

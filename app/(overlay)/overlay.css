@@ -23,6 +23,11 @@ section {
   opacity: 0;
 }
 
+.fadedownxl{
+  transform: translateY(200%);
+  opacity: 0;
+}
+
 .fadeleft {
   transform: translateX(-100%);
   opacity: 0;

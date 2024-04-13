@@ -23,6 +23,22 @@ export default function Overlay(props: any) {
     id: process.env.NEXT_PUBLIC_REALM_APP_ID as string,
   });
 
+  const result = props.teamsData;
+  const ranks = result.sort((a: { score: number }, b: { score: number }) => {
+    return b.score - a.score;
+  });
+
+  ranks[0].rank = "1st";
+  ranks[1].rank = "2nd";
+  ranks[2].rank = "3rd";
+  ranks[3].rank = "4th";
+  ranks[4].rank = "5th";
+  ranks[5].rank = "6th";
+  ranks[6].rank = "7th";
+  ranks[7].rank = "8th";
+
+  console.log();
+
   const doraImg = [];
   for (let i = 0; i < overlayData.dora.length; i++) {
     if (overlayData.dora[i] !== "1d") {
@@ -221,6 +237,9 @@ export default function Overlay(props: any) {
             bonus={overlayData.bonus[0]}
             oya={overlayData.oya == "east" ? true : false}
             agari={overlayData.agari ? true : false}
+            rankData={ranks.find(
+              (team: { team: any }) => team.team == overlayData.teamE
+            )}
           />
           <PlayerCard
             team={overlayData.teamS}
@@ -232,6 +251,9 @@ export default function Overlay(props: any) {
             bonus={overlayData.bonus[1]}
             oya={overlayData.oya == "south" ? true : false}
             agari={overlayData.agari ? true : false}
+            rankData={ranks.find(
+              (team: { team: any }) => team.team == overlayData.teamS
+            )}
           />
           <PlayerCard
             team={overlayData.teamW}
@@ -243,6 +265,9 @@ export default function Overlay(props: any) {
             bonus={overlayData.bonus[2]}
             oya={overlayData.oya == "west" ? true : false}
             agari={overlayData.agari ? true : false}
+            rankData={ranks.find(
+              (team: { team: any }) => team.team == overlayData.teamW
+            )}
           />
           <PlayerCard
             team={overlayData.teamN}
@@ -254,6 +279,9 @@ export default function Overlay(props: any) {
             bonus={overlayData.bonus[3]}
             oya={overlayData.oya == "north" ? true : false}
             agari={overlayData.agari ? true : false}
+            rankData={ranks.find(
+              (team: { team: any }) => team.team == overlayData.teamN
+            )}
           />
         </div>
       </div>

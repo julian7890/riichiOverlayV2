@@ -1,5 +1,10 @@
-.standings th,
-.standings td {
+.standings th
+ {
   padding: 0.5rem;
   border: 1px solid white;
+}
+
+.standings td{
+    padding: 0.5rem;
+    border: 1px solid silver;
 }

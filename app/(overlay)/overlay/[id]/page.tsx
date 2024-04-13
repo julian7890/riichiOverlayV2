@@ -11,6 +11,7 @@ export default async function OverlayPage({ params }: params) {
   const matchData = await prisma.matches.findUnique({
     where: { id: params.id },
   });
-
-  return <Overlay matchData={matchData} />;
+  const teamsData = await prisma.teams.findMany({});
+  teamsData.sort((a, b) => a.team.localeCompare(b.team));
+  return <Overlay matchData={matchData} teamsData={teamsData} />;
 }

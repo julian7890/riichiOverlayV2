@@ -43,9 +43,10 @@ export default function PlayerCard(props: any) {
 
   useEffect(() => {
     agari.current = props.agari;
+
     if (agari.current) {
       bonus.current = props.bonus;
-      setPL(props.points - points - Math.abs(bonus.current));
+      setPL(props.points - points - bonus.current);
     } else {
       setPL(props.points - points);
     }
@@ -61,7 +62,7 @@ export default function PlayerCard(props: any) {
       }
       setTimeout(() => {
         pLRef.current?.classList.add("fadedown");
-        bonusRef.current?.classList.add("fadedown");
+        bonusRef.current?.classList.add("fadedownxl");
         setTimeout(() => {
           numAnimation(points, props.points, 1000);
         }, 100);
@@ -70,9 +71,10 @@ export default function PlayerCard(props: any) {
         pLRef.current?.classList.add("fadeleft");
         pLRef.current?.classList.remove("fadedown");
         bonusRef.current?.classList.add("fadeleft");
-        bonusRef.current?.classList.remove("fadedown");
+        bonusRef.current?.classList.remove("fadedownxl");
         bonus.current = 0;
         agari.current = false;
+        setPL(0);
       }, 4700);
     }
 
@@ -119,7 +121,7 @@ export default function PlayerCard(props: any) {
           />
         </div>
         <div className="infoContainer">
-          <div className={`info flex flex-col w-[19rem]`}>
+          <div className={`info relative flex flex-col w-[19rem]`}>
             <div
               className={`waitsPL relative ${props.standing ? "fadedown" : ""}`}
             >
@@ -182,7 +184,7 @@ export default function PlayerCard(props: any) {
               }`}
             >
               <div
-                className={`transition duration-200 ${
+                className={`transition duration-300 ${
                   props.standing ? "fadedown" : ""
                 }`}
               >
@@ -201,15 +203,15 @@ export default function PlayerCard(props: any) {
                 </div>
               </div>
             </div>
-          </div>
-          <div className={`standing ${props.standing ? "" : "opacity-0"}`}>
-            <div className="rank">
-              {/* <%= rankData ? rankData.find(item => item.team ===
-                    teamE.team).rank : '' %> */}
-            </div>
-            <div className="rankPoints">
-              {/* <%= rankData ? rankData.find(item => item.team ===
-                    teamE.team).points : '' %> */}
+            <div
+              className={`standing ${
+                props.standing ? "" : "fadedown"
+              } w-full flex flex-col gap-14 justify-center items-center absolute bottom-10 transition duration-300`}
+            >
+              <div className="rank text-5xl">{props.rankData.rank}</div>
+              <div className="rankPoints text-5xl">
+                {props.rankData.score.toFixed(1)}
+              </div>
             </div>
           </div>
         </div>

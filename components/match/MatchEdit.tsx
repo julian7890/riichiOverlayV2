@@ -236,10 +236,18 @@ export default function NewMatchForm(props: any) {
     const fieldName = e.target.name;
     const fieldValue = e.target.value;
 
-    setPointData((prevState: any) => ({
-      ...prevState,
-      [fieldName]: fieldValue,
-    }));
+    if (fieldName == "agari" && fieldValue == pointData.houju) {
+      setPointData((prevState: any) => ({
+        ...prevState,
+        [fieldName]: fieldValue,
+        houju: "Tsumo",
+      }));
+    } else {
+      setPointData((prevState: any) => ({
+        ...prevState,
+        [fieldName]: fieldValue,
+      }));
+    }
   };
 
   const calcBasePoint = (
@@ -267,22 +275,30 @@ export default function NewMatchForm(props: any) {
     const oyaPosition = formData.oya.at(0).toUpperCase();
     const oyaPlayer = formData["player" + oyaPosition];
 
+    let limit = "";
     let payment = 0;
     if (han == 1 && fu <= 25) {
       setErrorMessage("Points Invalid");
     } else if (han <= 5) {
       payment = Math.min(fu * 2 ** (han + 2), 2000);
-      if (formData.kiriage == true && payment >= 1920) {
+      if (formData.kiriage == "true" && payment >= 1920) {
         payment = 2000;
+      }
+      if (payment == 2000) {
+        limit = "Mangan";
       }
     } else if (han == 6 || han == 7) {
       payment = 3000;
+      limit = "Haneman";
     } else if (han >= 8 && han <= 10) {
       payment = 4000;
+      limit = "Baiman";
     } else if (han == 11 || han == 12) {
       payment = 6000;
+      limit = "Sanbaiman";
     } else if (han >= 13) {
       payment = 8000;
+      limit = "Yakuman";
     }
 
     const playerList = [
@@ -307,7 +323,7 @@ export default function NewMatchForm(props: any) {
           Math.ceil((payment * 2) / 100) * 100 +
           (formData.honba * formData.honbaPoints) / 3;
 
-        setPointMessage(`${Math.ceil((payment * 2) / 100) * 100} all`);
+        setPointMessage(`${limit} ${Math.ceil((payment * 2) / 100) * 100} all`);
 
         playerList.forEach((player: any) => {
           const playerPosition = position[playerList.indexOf(player)];
@@ -341,7 +357,7 @@ export default function NewMatchForm(props: any) {
           Math.ceil((payment * 6) / 100) * 100 +
           formData.honba * formData.honbaPoints;
 
-        setPointMessage(`${Math.ceil((payment * 6) / 100) * 100}`);
+        setPointMessage(`${limit} ${Math.ceil((payment * 6) / 100) * 100}`);
 
         playerList.forEach((player: any) => {
           const playerPosition = position[playerList.indexOf(player)];
@@ -387,6 +403,12 @@ export default function NewMatchForm(props: any) {
           Math.ceil((payment * 2) / 100) * 100 +
           (formData.honba * formData.honbaPoints) / 3;
 
+        setPointMessage(
+          `${limit} ${Math.ceil(payment / 100) * 100} / ${
+            Math.ceil((payment * 2) / 100) * 100
+          }`
+        );
+
         playerList.forEach((player: any) => {
           const playerPosition = position[playerList.indexOf(player)];
           const playerMP = "manualP" + playerPosition;
@@ -424,6 +446,8 @@ export default function NewMatchForm(props: any) {
         const lossTotal =
           Math.ceil((payment * 4) / 100) * 100 +
           formData.honba * formData.honbaPoints;
+
+        setPointMessage(`${limit} ${Math.ceil((payment * 4) / 100) * 100}`);
 
         playerList.forEach((player: any) => {
           const playerPosition = position[playerList.indexOf(player)];
@@ -898,6 +922,7 @@ export default function NewMatchForm(props: any) {
     }));
     setDoraData(["1d", "1d", "1d", "1d", "1d"]);
     setSelector(0);
+    setPointMessage("");
     const waits = document.querySelectorAll(
       "#waitsE, #waitsS, #waitsW, #waitsN"
     );
@@ -1652,7 +1677,7 @@ export default function NewMatchForm(props: any) {
             <Button value={35000} onClick={setPointsAll} />
           </div> */}
       </div>
-      <div className="w-1/2 flex justify-around">
+      <div className="flex justify-around">
         <div id="doraSetting" className="px-2">
           <div className="text-2xl font-bold text-center p-4">Dora Setting</div>
           <div className="flex gap-2 justify-center">
@@ -1838,8 +1863,8 @@ export default function NewMatchForm(props: any) {
                 </select>
               </div>
             </div>
-            <div className="flex flex-col gap-6 w-3/4 justify-center">
-              <div className="h-inherit text-center pt-2">
+            <div className="flex flex-col gap-6 w-3/4 justify-center items-center">
+              <div className="h-inherit text-center pt-2 text-nowrap">
                 <span className="text-red-400 text-2xl">
                   {errorMessage} &#8203;
                 </span>
@@ -1847,13 +1872,15 @@ export default function NewMatchForm(props: any) {
                   {pointMessage} &#8203;
                 </span>
               </div>
-              <Button onClick={applyHandler} text="Apply" />
-              <Button onClick={ryukyokuHandler} text="Ryukyoku" />
+              <div className="flex w-full flex-col gap-6">
+                <Button onClick={applyHandler} text="Apply" />
+                <Button onClick={ryukyokuHandler} text="Ryukyoku" />
+              </div>
             </div>
           </div>
         </div>
 
-        <Standings />
+        <Standings teamsData={props.teamsData} formData={formData} />
       </div>
       {/* <div className="flex flex-col justify-around items-center p-20 space-y-20">
         <button

@@ -122,9 +122,7 @@ export default function PlayerCard(props: any) {
         </div>
         <div className="infoContainer">
           <div className={`info relative flex flex-col w-[19rem]`}>
-            <div
-              className={`waitsPL relative ${props.standing ? "fadedown" : ""}`}
-            >
+            <div className={`waitsPL relative`}>
               <div className="absolute -bottom-32 w-full h-72 ml-4 overflow-hidden">
                 <div
                   className={`w-full h-20 flex justify-end items-center text-[3.5rem] pr-16 tracking-wider transition duration-300 fadeleft ${
@@ -158,7 +156,9 @@ export default function PlayerCard(props: any) {
                 </div>
               </div>
               <div
-                className={`h-20 flex items-center gap-4 pl-6 pr-1 ${
+                className={`h-20 flex items-center gap-4 pl-6 pr-1 transition duration=300 ${
+                  props.standing ? "fadeleft" : ""
+                } ${
                   props.waits[0]
                     ? "bg-gradient-to-r from-gray-800 to-transparent"
                     : "opacity-0"
@@ -209,7 +209,7 @@ export default function PlayerCard(props: any) {
               } w-full flex flex-col gap-14 justify-center items-center absolute bottom-10 transition duration-300`}
             >
               <div className="rank text-5xl">{props.rankData.rank}</div>
-              <div className="rankPoints text-5xl">
+              <div className="rankPoints text-5xl tracking-wider">
                 {props.rankData.score.toFixed(1)}
               </div>
             </div>

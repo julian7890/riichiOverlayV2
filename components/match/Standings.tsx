@@ -1,3 +1,5 @@
+"use client";
+
 import classes from "./Standings.module.css";
 
 export default function Standings(props: any) {
@@ -6,14 +8,32 @@ export default function Standings(props: any) {
     return b.score - a.score;
   });
 
-  ranks[0].rank = "1st";
-  ranks[1].rank = "2nd";
-  ranks[2].rank = "3rd";
-  ranks[3].rank = "4th";
-  ranks[4].rank = "5th";
-  ranks[5].rank = "6th";
-  ranks[6].rank = "7th";
-  ranks[7].rank = "8th";
+  const standings = ranks.map((e: { score: any }) => e.score);
+
+  for (let i = 0; i < ranks.length; i++) {
+    ranks[i].rank = standings.indexOf(ranks[i].score);
+  }
+
+  const ranksConverter = (index: number) => {
+    switch (index) {
+      case 0:
+        return "1st";
+      case 1:
+        return "2nd";
+      case 2:
+        return "3rd";
+      case 3:
+        return "4th";
+      case 4:
+        return "5th";
+      case 5:
+        return "6th";
+      case 6:
+        return "7th";
+      case 7:
+        return "8th";
+    }
+  };
 
   const calcScore = (team: string) => {
     const arr = [
@@ -36,13 +56,13 @@ export default function Standings(props: any) {
     const pointsConvert = (placement: number, points: number) => {
       switch (placement) {
         case 1:
-          return Math.round((points / 1000 + 50) * 10) / 10;
+          return Math.round(((points - 30000) / 1000 + 50) * 10) / 10;
         case 2:
-          return Math.round((points / 1000 + 10) * 10) / 10;
+          return Math.round(((points - 30000) / 1000 + 10) * 10) / 10;
         case 3:
-          return Math.round((points / 1000 - 10) * 10) / 10;
+          return Math.round(((points - 30000) / 1000 - 10) * 10) / 10;
         case 4:
-          return Math.round((points / 1000 - 30) * 10) / 10;
+          return Math.round(((points - 30000) / 1000 - 30) * 10) / 10;
       }
     };
 
@@ -65,32 +85,91 @@ export default function Standings(props: any) {
     }
   };
 
+  for (let t of ranks) {
+    const score = calcScore(t.team);
+    t.gain = score;
+    t.post = t.score + score;
+  }
+
+  const newRankArr = [...ranks].sort(
+    (a: { post: number }, b: { post: number }) => {
+      return b.post - a.post;
+    }
+  );
+
+  const newStandings = newRankArr.map((e: { post: any }) => e.post);
+
+  for (let t of ranks) {
+    t.newRank = newStandings.indexOf(t.post);
+  }
+
   const teamsList = [];
+
   for (let i = 0; i < ranks.length; i++) {
     const margin = Math.abs(ranks[i].score - ranks[Math.max(i - 1, 0)].score);
-    const score = calcScore(ranks[i].team);
+    const rankChange = ranks[i].rank - ranks[i].newRank;
+
     teamsList.push(
       <tr key={ranks[i].team}>
-        <td>{ranks[i].rank}</td>
+        <td>{ranksConverter(ranks[i].rank)}</td>
         <td>{ranks[i].team}</td>
         <td>{ranks[i].score}</td>
         <td>{margin == 0 ? "-" : margin.toFixed(1)}</td>
         <td
-          className={`${(score as number) > 0 ? "text-green-700" : ""} ${
-            (score as number) < 0 ? " text-red-700" : ""
-          }`}
+          className={`${
+            (ranks[i].gain as number) > 0 ? "text-green-700" : ""
+          } ${(ranks[i].gain as number) < 0 ? " text-red-700" : ""}`}
         >
           {props.formData.final
             ? `${
-                score == 0
+                ranks[i].gain == 0
                   ? "-"
-                  : `${(score as number) > 0 ? `${"+" + score}` : score}`
+                  : `${
+                      (ranks[i].gain as number) > 0
+                        ? `${"+" + ranks[i].gain}`
+                        : ranks[i].gain
+                    }`
               }`
             : ""}
         </td>
-        <td>{ranks[i].score + score}</td>
+        <td>{props.formData.final ? ranks[i].post : ""}</td>
+        <td>
+          <div className="w-5/6 flex justify-between pl-5">
+            {props.formData.final ? ranksConverter(ranks[i].newRank) : ""}
+            {props.formData.final ? (
+              rankChange < 0 ? (
+                <div className="text-red-700">&#9660;</div>
+              ) : rankChange > 0 ? (
+                <div className="text-green-700">&#9650;</div>
+              ) : (
+                ""
+              )
+            ) : (
+              ""
+            )}
+          </div>
+        </td>
       </tr>
     );
+  }
+
+  const updatePrisma = async (team: any) => {
+    try {
+      const res = await fetch("/api/team", {
+        method: "POST",
+        body: JSON.stringify(team),
+      });
+      const updatedData = await res.json();
+      console.log({ "Team updated": updatedData });
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  if (props.formData.final) {
+    for (let team of ranks) {
+      updatePrisma(team);
+    }
   }
 
   return (
@@ -107,10 +186,22 @@ export default function Standings(props: any) {
             <th>Margin</th>
             <th>+/-</th>
             <th>Post</th>
+            <th>New Rank</th>
           </tr>
         </thead>
         <tbody className="bg-slate-100 text-black">{teamsList}</tbody>
       </table>
+      <button
+        className={` p-4 text-xl rounded-md ${
+          props.formData.standing
+            ? "bg-red-700 text-white hover:bg-red-600"
+            : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+        }`}
+        onClick={props.onToggleHandler}
+        name="standing"
+      >
+        {props.formData.standing ? "Hide Standings" : "Show Standings"}
+      </button>
     </div>
   );
 }

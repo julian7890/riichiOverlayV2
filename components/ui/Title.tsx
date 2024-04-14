@@ -16,7 +16,7 @@ export default function Title() {
           <div className="h-28 w-28 relative">
             <Image fill src={logoImg} alt="nLeague Logo" sizes="33vw" />
           </div>
-          <div className={`${anton.className} text-4xl`}>NLeague Overlay</div>
+          <div className={`${anton.className} text-4xl`}>NLeague Overlay v2.0</div>
         </div>
       </Link>
     </div>

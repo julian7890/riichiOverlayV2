@@ -681,6 +681,8 @@ export default function NewMatchForm(props: any) {
           setFormData((prevState: any) => ({
             ...prevState,
             final: true,
+            kyotaku: 0,
+            honba: 0,
           }));
         } else {
           setFormData((prevState: any) => ({
@@ -1221,9 +1223,9 @@ export default function NewMatchForm(props: any) {
                 : "bg-gray-700 text-gray-400 hover:bg-gray-600"
             }`}
             onClick={toggleHandler}
-            name="standing"
+            name="mute"
           >
-            {formData.standing ? "Muted" : "Mute"}
+            {formData.mute ? "Muted" : "Mute"}
           </button>
           <button
             className="bg-gray-700 text-gray-400 hover:bg-gray-600"
@@ -1880,7 +1882,11 @@ export default function NewMatchForm(props: any) {
           </div>
         </div>
 
-        <Standings teamsData={props.teamsData} formData={formData} />
+        <Standings
+          teamsData={props.teamsData}
+          formData={formData}
+          onToggleHandler={toggleHandler}
+        />
       </div>
       {/* <div className="flex flex-col justify-around items-center p-20 space-y-20">
         <button

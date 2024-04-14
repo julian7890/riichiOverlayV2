@@ -120,11 +120,15 @@ model schedules {
 model teams {
   id      String   @id @default(auto()) @map("_id") @db.ObjectId
   v       Int      @map("__v")
-  game    Int
+  game    Int?
   logo    String
   members String[]
-  score   Float
+  score   Float?
+  post    Float?
+  rank    Int?
+  newRank Int?
   team    String
+  gain    Float?
 }
 
 model terms {

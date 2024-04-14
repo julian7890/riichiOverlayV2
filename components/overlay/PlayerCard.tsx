@@ -42,6 +42,7 @@ export default function PlayerCard(props: any) {
   };
 
   useEffect(() => {
+    bonus.current = 0;
     agari.current = props.agari;
 
     if (agari.current) {
@@ -155,25 +156,29 @@ export default function PlayerCard(props: any) {
                   )}
                 </div>
               </div>
-              <div
-                className={`h-20 flex items-center gap-4 pl-6 pr-1 transition duration=300 ${
-                  props.standing ? "fadeleft" : ""
-                } ${
-                  props.waits[0]
-                    ? "bg-gradient-to-r from-gray-800 to-transparent"
-                    : "opacity-0"
-                }`}
-              >
-                <div className={`${props.waits[0] ? "" : "opacity-0"} text-xl`}>
-                  Waits
-                </div>
-                <div className="marqueeContainer overflow-hidden">
+              <div className="overflow-hidden">
+                <div
+                  className={`h-20 flex items-center gap-4 pl-6 pr-1 transition duration=300 ${
+                    props.standing ? "fadeleft" : ""
+                  } ${
+                    props.waits[0]
+                      ? "bg-gradient-to-r from-gray-800 to-transparent"
+                      : "opacity-0"
+                  }`}
+                >
                   <div
-                    className={`waitsContainer min-w-max flex gap-2 ${
-                      props.waits.length > 4 ? "marquee" : ""
-                    }`}
+                    className={`${props.waits[0] ? "" : "opacity-0"} text-xl`}
                   >
-                    {waits}
+                    Waits
+                  </div>
+                  <div className="marqueeContainer overflow-hidden">
+                    <div
+                      className={`waitsContainer min-w-max flex gap-2 ${
+                        props.waits.length > 4 ? "marquee" : ""
+                      }`}
+                    >
+                      {waits}
+                    </div>
                   </div>
                 </div>
               </div>

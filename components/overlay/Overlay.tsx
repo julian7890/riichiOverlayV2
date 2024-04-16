@@ -37,8 +37,6 @@ export default function Overlay(props: any) {
   ranks[6].rank = "7th";
   ranks[7].rank = "8th";
 
-  console.log();
-
   const doraImg = [];
   for (let i = 0; i < overlayData.dora.length; i++) {
     if (overlayData.dora[i] !== "1d") {
@@ -180,7 +178,7 @@ export default function Overlay(props: any) {
                     />
                   </div>
                 </div>
-                <div className="pb-3">
+                <div>
                   <div className="text-5xl tracking-wide text-center pr-5">
                     {overlayData.date}
                   </div>

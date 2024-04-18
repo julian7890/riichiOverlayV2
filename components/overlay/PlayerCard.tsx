@@ -6,6 +6,8 @@ export default function PlayerCard(props: any) {
   // const [bonus, setBonus] = useState(0);
   const [pL, setPL] = useState(0);
 
+  // console.log(props.rankData);
+
   const pLRef = useRef<HTMLDivElement>(null);
   const bonusRef = useRef<HTMLDivElement>(null);
   const bonus = useRef(props.bonus);
@@ -41,6 +43,27 @@ export default function PlayerCard(props: any) {
     window.cancelAnimationFrame;
   };
 
+  const ranksConverter = (index: number) => {
+    switch (index) {
+      case 0:
+        return "1st";
+      case 1:
+        return "2nd";
+      case 2:
+        return "3rd";
+      case 3:
+        return "4th";
+      case 4:
+        return "5th";
+      case 5:
+        return "6th";
+      case 6:
+        return "7th";
+      case 7:
+        return "8th";
+    }
+  };
+
   useEffect(() => {
     bonus.current = 0;
     agari.current = props.agari;
@@ -59,7 +82,7 @@ export default function PlayerCard(props: any) {
           setTimeout(() => {
             bonusRef.current?.classList.remove("fadeleft");
           }, 500);
-        }, 1000);
+        }, 500);
       }
       setTimeout(() => {
         pLRef.current?.classList.add("fadedown");
@@ -67,7 +90,7 @@ export default function PlayerCard(props: any) {
         setTimeout(() => {
           numAnimation(points, props.points, 1000);
         }, 100);
-      }, 4500);
+      }, 4000);
       setTimeout(() => {
         pLRef.current?.classList.add("fadeleft");
         pLRef.current?.classList.remove("fadedown");
@@ -76,7 +99,7 @@ export default function PlayerCard(props: any) {
         bonus.current = 0;
         agari.current = false;
         setPL(0);
-      }, 4700);
+      }, 4200);
     }
 
     pageRender.current = true;
@@ -89,7 +112,14 @@ export default function PlayerCard(props: any) {
           props.riichi ? "" : "riichi"
         } transition-all duration-200`}
       >
-        <img src="/resources/img/577959-1k.png" alt="riichi" />
+        <Image
+          src="/resources/img/577959-1k.png"
+          width={300}
+          height={200}
+          alt="riichi"
+          className="w-80 h-auto"
+          priority
+        />
       </div>
       <div
         className={`w-fit flex justify-start items-end oyaBorder py-1 ${
@@ -97,11 +127,14 @@ export default function PlayerCard(props: any) {
         }`}
       >
         <div className="pic z-10 overflow-hidden flex relative justify-center items-center bg-white w-40 h-52 rounded-xl translate-x-3">
-          <img
-            className={`bgpic z-0 transition-all duration-700 ${
+          <Image
+            width={208}
+            height={208}
+            className={`bgpic w-auto h-auto z-0 transition-all duration-700 ${
               props.standing ? "!opacity-20" : ""
             } ${props.team.replaceAll(" ", "").toLowerCase()}`}
             src={`/resources/img/team_logo/${props.team}.webp`}
+            alt={`${props.team}bg`}
           />
           <Image
             src={`/resources/img/team_photo/${props.name}.png`}
@@ -113,9 +146,11 @@ export default function PlayerCard(props: any) {
             alt={props.name}
             priority
           />
-          <img
+          <Image
             src={`/resources/img/team_logo/${props.team}.webp`}
-            className={`teampic transition-all duration-700 ${
+            width={260}
+            height={260}
+            className={`teampic h-auto w-auto transition-all duration-700 ${
               props.standing ? "" : "faderight"
             }`}
             alt={props.team + "logo"}
@@ -143,7 +178,7 @@ export default function PlayerCard(props: any) {
                 <div
                   className={`w-full h-20 flex justify-end items-center text-[3.5rem] pr-16 pb-2 tracking-wider transition duration-300 fadeleft ${
                     pL > 0 ? "text-green-500" : "text-red-700"
-                  }`}
+                  } ${pL == 0 ? "opacity-0" : ""}`}
                   ref={pLRef}
                 >
                   {pL > 0 ? (
@@ -209,13 +244,52 @@ export default function PlayerCard(props: any) {
               </div>
             </div>
             <div
-              className={`standing ${
-                props.standing ? "" : "fadedown"
-              } w-full flex flex-col gap-14 justify-center items-center absolute bottom-10 transition duration-300`}
+              className={`standing  w-full flex flex-col gap-5 justify-center items-center absolute overflow-hidden`}
             >
-              <div className="rank text-5xl">{props.rankData.rank}</div>
-              <div className="rankPoints text-5xl tracking-wider">
-                {props.rankData.score.toFixed(1)}
+              <div
+                className={`rank flex justify-center text-5xl w-full py-4 bg-gradient-to-r from-gray-800 to-transparent transition duration-300 ${
+                  props.standing ? "" : "fadeleft"
+                }`}
+              >
+                {ranksConverter(props.rankData.rank)}
+                {props.rankData.rank - props.rankData.newRank < 0 ? (
+                  <div className="text-red-700">&#9660;</div>
+                ) : props.rankData.rank - props.rankData.newRank > 0 ? (
+                  <div className="text-green-700">&#9650;</div>
+                ) : (
+                  ""
+                )}
+              </div>
+              <div
+                className={`rankPoints tracking-wider text-center transition duration-300 ${
+                  props.standing ? "" : "fadedown"
+                }`}
+              >
+                <div
+                  className={`gain text-4xl flex justify-center ${
+                    props.rankData.gain ? "delay-100" : "fadeup"
+                  } ${
+                    props.rankData.gain > 0
+                      ? "text-green-700"
+                      : props.rankData.gain < 0
+                      ? "text-red-700"
+                      : ""
+                  }`}
+                >
+                  {props.rankData.gain > 0 ? (
+                    <div className="-translate-y-1">+</div>
+                  ) : (
+                    ""
+                  )}
+                  {props.rankData.gain}
+                </div>
+                <div
+                  className={`text-5xl transition  ${
+                    props.rankData.gain ? "translate-x-0" : "-translate-y-5"
+                  } `}
+                >
+                  {props.rankData.score.toFixed(1)}
+                </div>
               </div>
             </div>
           </div>

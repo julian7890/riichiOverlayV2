@@ -9,6 +9,10 @@ section {
   min-height: 100%;
 }
 
+.gain {
+  filter: drop-shadow(-3px 3px 6px black);
+}
+
 .fadein {
   animation: fadein 0.3s linear forwards;
 }
@@ -23,7 +27,7 @@ section {
   opacity: 0;
 }
 
-.fadedownxl{
+.fadedownxl {
   transform: translateY(200%);
   opacity: 0;
 }

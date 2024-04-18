@@ -939,6 +939,7 @@ export default function NewMatchForm(props: any) {
       confirm("Are you sure you want to reset the match? (25,000 points All)")
     ) {
       const resetData = {
+        applied: false,
         final: false,
         wind: "east",
         round: 1,
@@ -1002,6 +1003,26 @@ export default function NewMatchForm(props: any) {
         w.value = "";
       });
     }
+  };
+
+  const applyResult = async () => {
+    try {
+      const res = await fetch("/api/match", {
+        method: "POST",
+        body: JSON.stringify({
+          id: formData.id,
+          updateData: { applied: true },
+        }),
+      });
+      const updatedData = await res.json();
+      // console.log({ "Prisma database updated": updatedData });
+    } catch (error) {
+      console.log(error);
+    }
+    setFormData((prevState: any) => ({
+      ...prevState,
+      applied: true,
+    }));
   };
 
   useEffect(() => {
@@ -1886,6 +1907,7 @@ export default function NewMatchForm(props: any) {
           teamsData={props.teamsData}
           formData={formData}
           onToggleHandler={toggleHandler}
+          onApplyResult={applyResult}
         />
       </div>
       {/* <div className="flex flex-col justify-around items-center p-20 space-y-20">

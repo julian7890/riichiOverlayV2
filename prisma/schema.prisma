@@ -34,10 +34,10 @@ model finals {
 
 model matches {
   id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  applied         Boolean  @default(false)
   agari           String?
   commentator     String?
   date            String
-  definition      String?
   dora            String[]
   final           Boolean?
   game            Int
@@ -76,7 +76,6 @@ model matches {
   tenpaiN         Boolean? @default(false)
   tenpaiS         Boolean? @default(false)
   tenpaiW         Boolean? @default(false)
-  term            String?
   timestamp       DateTime
   waitsE          String[]
   waitsN          String[]

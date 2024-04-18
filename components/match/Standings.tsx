@@ -1,9 +1,10 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import classes from "./Standings.module.css";
 
 export default function Standings(props: any) {
-  const result = props.teamsData;
+  const [result, setResult] = useState(props.teamsData);
   const ranks = result.sort((a: { score: number }, b: { score: number }) => {
     return b.score - a.score;
   });
@@ -85,10 +86,12 @@ export default function Standings(props: any) {
     }
   };
 
-  for (let t of ranks) {
-    const score = calcScore(t.team);
-    t.gain = score;
-    t.post = t.score + score;
+  if (!props.formData.applied) {
+    for (let t of ranks) {
+      const score = calcScore(t.team);
+      t.gain = score;
+      t.post = t.score + score;
+    }
   }
 
   const newRankArr = [...ranks].sort(
@@ -153,24 +156,46 @@ export default function Standings(props: any) {
     );
   }
 
-  const updatePrisma = async (team: any) => {
-    try {
-      const res = await fetch("/api/team", {
-        method: "POST",
-        body: JSON.stringify(team),
-      });
-      const updatedData = await res.json();
-      console.log({ "Team updated": updatedData });
-    } catch (error) {
-      console.log(error);
+  const updateTeamCurrent = async (ranks: any) => {
+    for await (let team of ranks) {
+      team.gain = 0;
+      team.rank = team.newRank;
+      team.score = team.post;
+    }
+    setResult(ranks);
+
+    for await (let team of ranks) {
+      try {
+        const res = await fetch("/api/team", {
+          method: "POST",
+          body: JSON.stringify(team),
+        });
+        const updatedData = await res.json();
+        // console.log({ "Result Reflected": updatedData });
+      } catch (error) {
+        console.log(error);
+      }
     }
   };
 
-  if (props.formData.final) {
-    for (let team of ranks) {
-      updatePrisma(team);
+  const updateTeam = async (ranks: any) => {
+    for await (let team of ranks) {
+      try {
+        const res = await fetch("/api/team", {
+          method: "POST",
+          body: JSON.stringify(team),
+        });
+        const updatedData = await res.json();
+        // console.log({ "Result Reflected": updatedData });
+      } catch (error) {
+        console.log(error);
+      }
     }
-  }
+  };
+
+  useEffect(() => {
+    if (props.formData.final && !props.formData.applied) updateTeam(ranks);
+  }, [props.formData.final]);
 
   return (
     <div className="pl-16">
@@ -191,17 +216,43 @@ export default function Standings(props: any) {
         </thead>
         <tbody className="bg-slate-100 text-black">{teamsList}</tbody>
       </table>
-      <button
-        className={` p-4 text-xl rounded-md ${
-          props.formData.standing
-            ? "bg-red-700 text-white hover:bg-red-600"
-            : "bg-gray-700 text-gray-400 hover:bg-gray-600"
-        }`}
-        onClick={props.onToggleHandler}
-        name="standing"
-      >
-        {props.formData.standing ? "Hide Standings" : "Show Standings"}
-      </button>
+      <div className="flex justify-between">
+        <button
+          className={` p-4 text-xl rounded-md ${
+            props.formData.standing
+              ? "bg-red-700 text-white hover:bg-red-600"
+              : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+          }`}
+          onClick={props.onToggleHandler}
+          name="standing"
+        >
+          {props.formData.standing ? "Hide Standings" : "Show Standings"}
+        </button>
+        <button
+          disabled={props.formData.applied}
+          className={` p-4 text-xl rounded-md ${
+            props.formData.final ? "" : "hidden"
+          } ${
+            props.formData.applied
+              ? "bg-red-700/50 text-white/50"
+              : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+          }`}
+          onClick={(e) => {
+            e.preventDefault();
+            if (
+              confirm(
+                "Score and new ranks resulting from this match will be reflected."
+              )
+            ) {
+              updateTeamCurrent(ranks);
+              props.onApplyResult();
+            }
+          }}
+          name="applyResults"
+        >
+          {props.formData.applied ? "Results Saved" : "Save Results"}
+        </button>
+      </div>
     </div>
   );
 }

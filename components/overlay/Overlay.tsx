@@ -18,24 +18,23 @@ export default function Overlay(props: any) {
   // });
 
   const [overlayData, setOverlayData] = useState(props.matchData);
+  const [result, setResult] = useState(props.teamsData);
 
   const app = new Realm.App({
     id: process.env.NEXT_PUBLIC_REALM_APP_ID as string,
   });
 
-  const result = props.teamsData;
+  // const result = props.teamsData;
   const ranks = result.sort((a: { score: number }, b: { score: number }) => {
     return b.score - a.score;
   });
+  // console.log(result);
 
-  ranks[0].rank = "1st";
-  ranks[1].rank = "2nd";
-  ranks[2].rank = "3rd";
-  ranks[3].rank = "4th";
-  ranks[4].rank = "5th";
-  ranks[5].rank = "6th";
-  ranks[6].rank = "7th";
-  ranks[7].rank = "8th";
+  const standings = ranks.map((e: { score: any }) => e.score);
+
+  for (let i = 0; i < ranks.length; i++) {
+    ranks[i].rank = standings.indexOf(ranks[i].score);
+  }
 
   const doraImg = [];
   for (let i = 0; i < overlayData.dora.length; i++) {
@@ -61,6 +60,12 @@ export default function Overlay(props: any) {
       );
 
       const mongodb = app?.currentUser?.mongoClient("Cluster0");
+
+      // const teams: any = mongodb?.db("nLeagueV2").collection("teams");
+      // for await (const change of teams.watch()) {
+      //   console.log("changestream", change);
+      // }
+
       const collection: any = mongodb?.db("nLeagueV2").collection("matches");
       for await (const change of collection.watch({
         ids: [new ObjectId(props.matchData.id)],
@@ -82,6 +87,21 @@ export default function Overlay(props: any) {
             // }));
 
             setOverlayData(change.fullDocument);
+            setTimeout(async () => {
+              if (changeData.final == true || changeData.applied == true) {
+                try {
+                  const res = await fetch("/api/team", {
+                    method: "GET",
+                  });
+                  const updatedData = await res.json();
+                  // console.log(updatedData);
+
+                  setResult(updatedData);
+                } catch (error) {
+                  console.log(error);
+                }
+              }
+            }, 2000);
             break;
           }
           case "replace": {
@@ -97,10 +117,12 @@ export default function Overlay(props: any) {
         }
       }
     };
+
     try {
       login();
     } catch (error) {
       console.log(error);
+      login();
     }
   }, []);
 

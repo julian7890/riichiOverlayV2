@@ -135,6 +135,7 @@ export default function PlayerCard(props: any) {
             } ${props.team.replaceAll(" ", "").toLowerCase()}`}
             src={`/resources/img/team_logo/${props.team}.webp`}
             alt={`${props.team}bg`}
+            priority
           />
           <Image
             src={`/resources/img/team_photo/${props.name}.png`}

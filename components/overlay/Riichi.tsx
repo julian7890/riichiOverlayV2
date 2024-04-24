@@ -13,6 +13,7 @@ export default function Riichi({ overlayData, changeData }: any) {
   const riichiRef = useRef<Player>(null);
 
   const sound = new Howl({ src: ["/resources/se/riichiSE3.mp3"] });
+  const openRiichi = new Howl({ src: ["/resources/se/openRiichiSE.wav"] });
 
   const resetHandler = (e: PlayerEvent) => {
     if (e == "complete") {
@@ -30,15 +31,27 @@ export default function Riichi({ overlayData, changeData }: any) {
     if (changeData?.riichiE) {
       setRiichiTeam(overlayData.teamE);
       animate();
+      if (changeData?.openRiichiE) {
+        openRiichi.play();
+      }
     } else if (changeData?.riichiS) {
       setRiichiTeam(overlayData.teamS);
       animate();
+      if (changeData?.openRiichiS) {
+        openRiichi.play();
+      }
     } else if (changeData?.riichiW) {
       setRiichiTeam(overlayData.teamW);
       animate();
+      if (changeData?.openRiichiW) {
+        openRiichi.play();
+      }
     } else if (changeData?.riichiN) {
       setRiichiTeam(overlayData.teamN);
       animate();
+      if (changeData?.openRiichiN) {
+        openRiichi.play();
+      }
     }
   }, [
     overlayData.riichiE,
@@ -48,7 +61,7 @@ export default function Riichi({ overlayData, changeData }: any) {
   ]);
 
   return (
-    <div className="flex justify-center h-1/2">
+    <div className="flex justify-center h-1/2 -translate-y-12">
       {riichiTeam ? (
         <Image
           src={`/resources/img/team_logo/${riichiTeam}.webp`}

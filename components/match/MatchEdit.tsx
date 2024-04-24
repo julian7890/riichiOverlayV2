@@ -49,6 +49,15 @@ export default function NewMatchForm(props: any) {
   const [errorMessage, setErrorMessage] = useState("");
   const [pointMessage, setPointMessage] = useState("");
 
+  const [popup, setPopup] = useState(false);
+
+  const popupHandler = () => {
+    setPopup(!popup);
+    setTimeout(() => {
+      setPopup(false);
+    }, 3100);
+  };
+
   const inputHandler = (e: any) => {
     e.preventDefault();
     const fieldName = e.target.name;
@@ -901,10 +910,10 @@ export default function NewMatchForm(props: any) {
       riichiS: false,
       riichiW: false,
       riichiN: false,
-      waitsE: '',
-      waitsS: '',
-      waitsW: '',
-      waitsN: '',
+      waitsE: "",
+      waitsS: "",
+      waitsW: "",
+      waitsN: "",
     };
     setFormData((prevState: any) => ({
       ...prevState,
@@ -962,10 +971,10 @@ export default function NewMatchForm(props: any) {
         riichiS: false,
         riichiW: false,
         riichiN: false,
-        waitsE: '',
-        waitsS: '',
-        waitsW: '',
-        waitsN: '',
+        waitsE: "",
+        waitsS: "",
+        waitsW: "",
+        waitsN: "",
         bonus: [0, 0, 0, 0],
       };
       setFormData((prevState: any) => ({
@@ -1254,16 +1263,39 @@ export default function NewMatchForm(props: any) {
           >
             Reset Match
           </button>
-          <button
-            className="bg-[#4900ae] text-white hover:bg-[#4900ff]"
-            name="openOverlay"
-            onClick={(e) => {
-              e.preventDefault();
-              window.open(`/overlay/${formData.id}`, "_blank");
-            }}
-          >
-            Open Overlay
-          </button>
+          <div className="flex gap-2">
+            <button
+              className="grow bg-[#4900ae] text-white hover:bg-[#4900ff]"
+              name="openOverlay"
+              onClick={(e) => {
+                e.preventDefault();
+                window.open(`/overlay/${formData.id}`, "_blank");
+              }}
+            >
+              Open Overlay
+            </button>
+
+            <button
+              className="grow relative bg-[#4900ae] text-white hover:bg-[#4900ff]"
+              name="copyURL"
+              onClick={(e) => {
+                e.preventDefault();
+                popupHandler();
+                navigator.clipboard.writeText(
+                  location.href.replace("edit", "overlay")
+                );
+              }}
+            >
+              Copy Url
+              <span
+                className={` w-40 font-white text-center rounded-md px-2 absolute z-10 bg-slate-800 bottom-4 invisible ${
+                  popup ? "fadein" : ""
+                }`}
+              >
+                Overlay URL copied
+              </span>
+            </button>
+          </div>
         </div>
       </div>
 

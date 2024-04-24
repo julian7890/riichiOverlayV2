@@ -121,6 +121,7 @@ export default function Overlay(props: any) {
     } catch (error) {
       console.log(error);
     }
+    
   }, []);
 
   return (

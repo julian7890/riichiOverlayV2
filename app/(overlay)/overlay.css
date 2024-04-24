@@ -187,6 +187,10 @@ section {
   transition: all 0.7s ease;
 }
 
+.waits {
+  opacity: 0;
+  animation: fadein 1s ease 0.5s forwards;
+}
 .marquee {
   animation: marquee 7s ease-in-out infinite alternate;
 }

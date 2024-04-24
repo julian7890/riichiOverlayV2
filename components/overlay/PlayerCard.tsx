@@ -16,14 +16,44 @@ export default function PlayerCard(props: any) {
 
   const waits: any = [];
 
-  for (let w of props.waits) {
+  const formatWaits = (tileString: any) => {
+    if (!tileString) return [];
+    let chars = tileString.split("");
+    let temp = [];
+    let tiles = [];
+    while (chars.length) {
+      let char = chars.shift();
+      if ("1235468790*".includes(char)) {
+        temp.unshift(char);
+      } else if ("mpsz".includes(char)) {
+        while (temp.length) {
+          let num = temp.pop();
+          if (num === "*") {
+            let lastTile: any = tiles[tiles.length - 1];
+            if (!lastTile.includes("(f)")) {
+              tiles[tiles.length - 1] = lastTile + "(f)";
+            }
+          } else {
+            tiles.push(num + char);
+          }
+        }
+      } else {
+        char = "";
+      }
+    }
+    return tiles;
+  };
+
+  const waitsData = formatWaits(props.waits);
+
+  for (let w of waitsData) {
     waits.push(
       <Image
         src={`/resources/img/pai_image/${w}.png`}
         width={50}
         height={50}
         alt={`${w}`}
-        className="w-10 h-auto"
+        className="w-10 h-auto waits"
         key={`waitsE + ${w}`}
       />
     );
@@ -197,20 +227,18 @@ export default function PlayerCard(props: any) {
                   className={`h-20 flex items-center gap-4 pl-6 pr-1 transition duration=300 ${
                     props.standing ? "fadeleft" : ""
                   } ${
-                    props.waits[0]
+                    waitsData[0]
                       ? "bg-gradient-to-r from-gray-800 to-transparent"
-                      : "opacity-0"
+                      : "fadeleft"
                   }`}
                 >
-                  <div
-                    className={`${props.waits[0] ? "" : "opacity-0"} text-xl`}
-                  >
+                  <div className={`${waitsData[0] ? "opacity-100" : "opacity-0"} transition duration-300 text-xl`}>
                     Waits
                   </div>
                   <div className="marqueeContainer overflow-hidden">
                     <div
                       className={`waitsContainer min-w-max flex gap-2 ${
-                        props.waits.length > 4 ? "marquee" : ""
+                        waitsData.length > 4 ? "marquee" : ""
                       }`}
                     >
                       {waits}

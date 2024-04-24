@@ -77,10 +77,10 @@ model matches {
   tenpaiS         Boolean? @default(false)
   tenpaiW         Boolean? @default(false)
   timestamp       DateTime
-  waitsE          String[]
-  waitsN          String[]
-  waitsS          String[]
-  waitsW          String[]
+  waitsE          String?
+  waitsN          String?
+  waitsS          String?
+  waitsW          String?
   week            Int
   wind            String   @default("east")
 }

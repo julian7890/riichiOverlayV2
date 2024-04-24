@@ -6,6 +6,9 @@ import Image from "next/image";
 import kyotaku from "@/public/resources/img/577959-1k.png";
 import honba from "@/public/resources/img/577959-100.png";
 import PlayerCard from "./PlayerCard";
+import Riichi from "./Riichi";
+
+import referenceImg from "@/public/resources/img/reference2.png";
 
 const {
   BSON: { ObjectId },
@@ -18,6 +21,7 @@ export default function Overlay(props: any) {
   // });
 
   const [overlayData, setOverlayData] = useState(props.matchData);
+  const [changeData, setChangeData] = useState(null);
   const [result, setResult] = useState(props.teamsData);
 
   const app = new Realm.App({
@@ -60,16 +64,13 @@ export default function Overlay(props: any) {
       );
 
       const mongodb = app?.currentUser?.mongoClient("Cluster0");
-
-      // const teams: any = mongodb?.db("nLeagueV2").collection("teams");
-      // for await (const change of teams.watch()) {
-      //   console.log("changestream", change);
-      // }
-
       const collection: any = mongodb?.db("nLeagueV2").collection("matches");
-      for await (const change of collection.watch({
+
+      const watch: any = await collection.watch({
         ids: [new ObjectId(props.matchData.id)],
-      })) {
+      });
+
+      for await (const change of watch) {
         switch (change.operationType) {
           case "insert": {
             const { documentKey, fullDocument } = change;
@@ -81,12 +82,9 @@ export default function Overlay(props: any) {
 
             console.log(changeData);
 
-            // setOverlayData((prevState: any) => ({
-            //   ...prevState,
-            //   ...changeData,
-            // }));
-
+            setChangeData(changeData);
             setOverlayData(change.fullDocument);
+
             setTimeout(async () => {
               if (changeData.final == true || changeData.applied == true) {
                 try {
@@ -122,12 +120,16 @@ export default function Overlay(props: any) {
       login();
     } catch (error) {
       console.log(error);
-      login();
     }
   }, []);
 
   return (
     <div className="h-full overflow-hidden flex flex-col justify-between text-white">
+      <Image
+        src={referenceImg}
+        className="-z-10 absolute opacity-0"
+        alt="reference"
+      />
       <div
         id="upperContainer"
         className={`flex justify-between w-full transition-all duration-700 ${
@@ -240,6 +242,9 @@ export default function Overlay(props: any) {
           )}
         </div>
       </div>
+
+      <Riichi overlayData={overlayData} changeData={changeData} />
+
       <div
         id="lowercontainer"
         className={` transition-all duration-700 ${

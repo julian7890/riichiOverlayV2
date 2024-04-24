@@ -1,0 +1,35 @@
+.riichiAnimation {
+  filter: drop-shadow(5px 5px 5px rgba(147, 22, 107, 1))
+    drop-shadow(5px 5px 5px rgba(147, 22, 107, 1));
+}
+
+.logo {
+  animation: logoGrow 3.8s forwards ease;
+}
+
+@keyframes logoGrow {
+  0% {
+    opacity: 0;
+    scale: 0;
+  }
+
+  25% {
+    opacity: 0;
+    scale: 0.4;
+  }
+
+  35% {
+    opacity: 1;
+    scale: 0.7;
+  }
+
+  90% {
+    opacity: 1;
+    scale: 0.7;
+  }
+
+  100% {
+    opacity: 0;
+    scale: 0;
+  }
+}

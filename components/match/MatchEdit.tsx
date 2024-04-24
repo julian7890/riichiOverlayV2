@@ -192,22 +192,21 @@ export default function NewMatchForm(props: any) {
   const waitsHandler = (e: any) => {
     const fieldName = e.target.name;
     const position = fieldName.at(-1);
-    const waitString = e.target.value;
-    const waits = formatWaits(waitString);
+    // const waitString = e.target.value;
+    const waits = e.target.value;
+    // const waits = formatWaits(waitString);
     const tenpai = "tenpai" + position;
-    setFormData((prevState: any) => ({
-      ...prevState,
-      [fieldName]: waits,
-    }));
     if (waits.length > 0) {
       setFormData((prevState: any) => ({
         ...prevState,
         [tenpai]: true,
+        [fieldName]: waits,
       }));
     } else {
       setFormData((prevState: any) => ({
         ...prevState,
         [tenpai]: false,
+        [fieldName]: waits,
       }));
     }
   };
@@ -902,10 +901,10 @@ export default function NewMatchForm(props: any) {
       riichiS: false,
       riichiW: false,
       riichiN: false,
-      waitsE: [],
-      waitsS: [],
-      waitsW: [],
-      waitsN: [],
+      waitsE: '',
+      waitsS: '',
+      waitsW: '',
+      waitsN: '',
     };
     setFormData((prevState: any) => ({
       ...prevState,
@@ -963,10 +962,10 @@ export default function NewMatchForm(props: any) {
         riichiS: false,
         riichiW: false,
         riichiN: false,
-        waitsE: [],
-        waitsS: [],
-        waitsW: [],
-        waitsN: [],
+        waitsE: '',
+        waitsS: '',
+        waitsW: '',
+        waitsN: '',
         bonus: [0, 0, 0, 0],
       };
       setFormData((prevState: any) => ({
@@ -1380,6 +1379,7 @@ export default function NewMatchForm(props: any) {
                   name="waitsE"
                   id="waitsE"
                   autoComplete="off"
+                  value={formData.waitsE}
                   onChange={waitsHandler}
                 />
               </div>
@@ -1480,6 +1480,7 @@ export default function NewMatchForm(props: any) {
                   name="waitsS"
                   id="waitsS"
                   autoComplete="off"
+                  value={formData.waitsS}
                   onChange={waitsHandler}
                 />
               </div>
@@ -1581,6 +1582,7 @@ export default function NewMatchForm(props: any) {
                   name="waitsW"
                   id="waitsW"
                   autoComplete="off"
+                  value={formData.waitsW}
                   onChange={waitsHandler}
                 />
               </div>
@@ -1681,6 +1683,7 @@ export default function NewMatchForm(props: any) {
                   name="waitsN"
                   id="waitsN"
                   autoComplete="off"
+                  value={formData.waitsN}
                   onChange={waitsHandler}
                 />
               </div>

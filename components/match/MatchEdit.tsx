@@ -5,10 +5,11 @@ import Button from "@/components/ui/Button";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Standings from "./Standings";
+import SideTab from "./SideTab";
 
 type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
 
-export default function NewMatchForm(props: any) {
+export default function MatchEdit(props: any) {
   const router = useRouter();
 
   const [selector, setSelector] = useState(0);
@@ -90,24 +91,31 @@ export default function NewMatchForm(props: any) {
     riichiHandler(e);
     const fieldName = e.target.name;
     const position = fieldName.at(-1);
-    const riichi = "riichi" + position;
+
+    const indexArr = ["E", "S", "W", "N"];
+    const index = indexArr.indexOf(position);
+    const riichi = [...formData.riichi];
+
     const tenpai = "tenpai" + position;
     if (!formData[fieldName]) {
+      riichi[index] = true;
       setFormData((prevState: any) => ({
         ...prevState,
         [fieldName]: true,
-        [riichi]: true,
+        riichi: riichi,
       }));
     } else {
+      riichi[index] = false;
       setFormData((prevState: any) => ({
         ...prevState,
         [fieldName]: false,
-        [riichi]: false,
+        riichi: riichi,
       }));
     }
   };
 
   const updatePrisma = async (updateData: any) => {
+    updateData.t2Data = undefined;
     try {
       const res = await fetch("/api/match", {
         method: "POST",
@@ -124,15 +132,21 @@ export default function NewMatchForm(props: any) {
     e.preventDefault();
     const fieldName = e.target.name;
     const position = fieldName.at(-1);
+    const indexArr = ["E", "S", "W", "N"];
+    const index = indexArr.indexOf(position);
+    const riichi = [...formData.riichi];
+
     const openRiichi = "openRiichi" + position;
     const tenpai = "tenpai" + position;
     const points = "points" + position;
     const cp = "currentP" + position;
     const mp = "manualP" + position;
     const currentPoints = formData[points];
-    if (!formData[fieldName]) {
+
+    if (!formData.riichi[index]) {
+      riichi[index] = true;
       const updateData = {
-        [fieldName]: true,
+        riichi: riichi,
         [tenpai]: true,
         [points]: currentPoints - 1000,
         agari: "",
@@ -149,8 +163,9 @@ export default function NewMatchForm(props: any) {
       }));
       // updatePrisma(updateData);
     } else {
+      riichi[index] = false;
       const updateData = {
-        [fieldName]: false,
+        riichi: riichi,
         [openRiichi]: false,
         [tenpai]: false,
         [points]: currentPoints + 1000,
@@ -906,10 +921,7 @@ export default function NewMatchForm(props: any) {
       tenpaiS: false,
       tenpaiW: false,
       tenpaiN: false,
-      riichiE: false,
-      riichiS: false,
-      riichiW: false,
-      riichiN: false,
+      riichi: [false, false, false, false],
       waitsE: "",
       waitsS: "",
       waitsW: "",
@@ -967,10 +979,7 @@ export default function NewMatchForm(props: any) {
         tenpaiS: false,
         tenpaiW: false,
         tenpaiN: false,
-        riichiE: false,
-        riichiS: false,
-        riichiW: false,
-        riichiN: false,
+        riichi: [false, false, false, false],
         waitsE: "",
         waitsS: "",
         waitsW: "",
@@ -1033,6 +1042,20 @@ export default function NewMatchForm(props: any) {
     }));
   };
 
+  const termHandler = (term: any) => {
+    // console.log(term);
+    setFormData((prevState: any) => ({
+      ...prevState,
+      term,
+    }));
+    setTimeout(() => {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        term: { term: "", definition: "" },
+      }));
+    }, 10700);
+  };
+
   useEffect(() => {
     const updateData = {
       ...formData,
@@ -1049,6 +1072,12 @@ export default function NewMatchForm(props: any) {
 
   return (
     <form className="flex flex-col justify-around items-center">
+      <SideTab
+        termsData={props.termsData}
+        matchId={formData.id}
+        onTermHandler={termHandler}
+      />
+
       <div className="flex flex-wrap justify-around" id="matchDetails">
         <div className="text-2xl basis-full py-4 font-bold text-center">
           Match Details
@@ -1286,7 +1315,7 @@ export default function NewMatchForm(props: any) {
                 );
               }}
             >
-              Copy Url
+              Copy URL
               <span
                 className={` w-40 font-white text-center rounded-md px-2 absolute z-10 bg-slate-800 bottom-4 invisible ${
                   popup ? "fadein" : ""
@@ -1388,7 +1417,7 @@ export default function NewMatchForm(props: any) {
                   name="riichiE"
                   onClick={riichiHandler}
                 >
-                  {formData.riichiE ? (
+                  {formData.riichi[0] ? (
                     <span className="pointer-events-none">&#10003;</span>
                   ) : (
                     ""
@@ -1489,7 +1518,7 @@ export default function NewMatchForm(props: any) {
                   name="riichiS"
                   onClick={riichiHandler}
                 >
-                  {formData.riichiS ? (
+                  {formData.riichi[1] ? (
                     <span className="pointer-events-none">&#10003;</span>
                   ) : (
                     ""
@@ -1591,7 +1620,7 @@ export default function NewMatchForm(props: any) {
                   name="riichiW"
                   onClick={riichiHandler}
                 >
-                  {formData.riichiW ? (
+                  {formData.riichi[2] ? (
                     <span className="pointer-events-none">&#10003;</span>
                   ) : (
                     ""
@@ -1692,7 +1721,7 @@ export default function NewMatchForm(props: any) {
                   name="riichiN"
                   onClick={riichiHandler}
                 >
-                  {formData.riichiN ? (
+                  {formData.riichi[3] ? (
                     <span className="pointer-events-none">&#10003;</span>
                   ) : (
                     ""
@@ -1945,15 +1974,6 @@ export default function NewMatchForm(props: any) {
           onApplyResult={applyResult}
         />
       </div>
-      {/* <div className="flex flex-col justify-around items-center p-20 space-y-20">
-        <button
-        onClick={formHandler}
-        className="text-2xl border-white border-2 p-4 rounded-md hover:bg-white/50 duration-300 cursor-pointer"
-        >
-        Create Match
-        </button>
-        <LinkButton className="text-xl" text={"Go Back"} />
-      </div> */}
     </form>
   );
 }

@@ -7,7 +7,7 @@ import { Howl } from "howler";
 import RiichiAnimation from "@/public/resources/vid/RiichiAnimation2.json";
 
 export default function Riichi({ overlayData, changeData }: any) {
-  console.log(changeData);
+  // console.log(changeData);
   const [riichiAnimation, setRiichiAnimation] = useState(false);
   const [riichiTeam, setRiichiTeam] = useState(null);
   const riichiRef = useRef<Player>(null);
@@ -28,37 +28,32 @@ export default function Riichi({ overlayData, changeData }: any) {
   };
 
   useEffect(() => {
-    if (changeData?.riichiE) {
+    if (changeData?.[`riichi.0`]) {
       setRiichiTeam(overlayData.teamE);
       animate();
       if (changeData?.openRiichiE) {
         openRiichi.play();
       }
-    } else if (changeData?.riichiS) {
+    } else if (changeData?.[`riichi.1`]) {
       setRiichiTeam(overlayData.teamS);
       animate();
       if (changeData?.openRiichiS) {
         openRiichi.play();
       }
-    } else if (changeData?.riichiW) {
+    } else if (changeData?.[`riichi.2`]) {
       setRiichiTeam(overlayData.teamW);
       animate();
       if (changeData?.openRiichiW) {
         openRiichi.play();
       }
-    } else if (changeData?.riichiN) {
+    } else if (changeData?.[`riichi.3`]) {
       setRiichiTeam(overlayData.teamN);
       animate();
       if (changeData?.openRiichiN) {
         openRiichi.play();
       }
     }
-  }, [
-    overlayData.riichiE,
-    overlayData.riichiS,
-    overlayData.riichiW,
-    overlayData.riichiN,
-  ]);
+  }, [overlayData.riichi]);
 
   return (
     <div className="flex justify-center h-1/2 -translate-y-12">

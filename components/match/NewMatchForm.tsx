@@ -38,6 +38,15 @@ export default function NewMatchForm(props: any) {
     teamN: "",
     playerN: "",
     pointsN: 25000,
+    t2Data: {
+      wind: "east",
+      round: 1,
+      showInfo: false,
+      pointsE: 25000,
+      pointsS: 25000,
+      pointsW: 25000,
+      pointsN: 25000,
+    },
   });
 
   const total =
@@ -74,6 +83,13 @@ export default function NewMatchForm(props: any) {
       pointsS: +e.target.value,
       pointsW: +e.target.value,
       pointsN: +e.target.value,
+      t2Data: {
+        ...prevState.t2Data,
+        pointsE: +e.target.value,
+        pointsS: +e.target.value,
+        pointsW: +e.target.value,
+        pointsN: +e.target.value,
+      },
     }));
   };
 

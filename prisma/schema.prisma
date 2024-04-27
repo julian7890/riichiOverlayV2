@@ -33,56 +33,59 @@ model finals {
 }
 
 model matches {
-  id              String   @id @default(auto()) @map("_id") @db.ObjectId
-  applied         Boolean  @default(false)
+  id              String    @id @default(auto()) @map("_id") @db.ObjectId
+  applied         Boolean   @default(false)
   agari           String?
   commentator     String?
   date            String
   dora            String[]
   final           Boolean?
   game            Int
-  honba           Int      @default(0)
+  honba           Int       @default(0)
   honbaPoints     Int
   kiriage         String
-  kyotaku         Int      @default(0)
-  matchInfoHidden Boolean  @default(false)
-  mute            Boolean  @default(false)
+  kyotaku         Int       @default(0)
+  matchInfoHidden Boolean   @default(false)
+  mute            Boolean   @default(false)
   playerE         String
   playerN         String
   playerS         String
   playerW         String
-  openRiichiE     Boolean  @default(false)
-  openRiichiN     Boolean  @default(false)
-  openRiichiS     Boolean  @default(false)
-  openRiichiW     Boolean  @default(false)
-  oya             String   @default("east")
-  playerHidden    Boolean  @default(false)
+  openRiichiE     Boolean   @default(false)
+  openRiichiN     Boolean   @default(false)
+  openRiichiS     Boolean   @default(false)
+  openRiichiW     Boolean   @default(false)
+  oya             String    @default("east")
+  playerHidden    Boolean   @default(false)
   pointsE         Int
   pointsN         Int
   pointsS         Int
   pointsW         Int
-  bonus           Int[]    @default([0, 0, 0, 0])
-  riichiE         Boolean  @default(false)
-  riichiN         Boolean  @default(false)
-  riichiS         Boolean  @default(false)
-  riichiW         Boolean  @default(false)
-  round           Int      @default(1)
-  standing        Boolean  @default(false)
+  bonus           Int[]     @default([0, 0, 0, 0])
+  riichi          Boolean[] @default([false, false, false, false])
+  // riichiE         Boolean   @default(false)
+  // riichiN         Boolean   @default(false)
+  // riichiS         Boolean   @default(false)
+  // riichiW         Boolean   @default(false)
+  round           Int       @default(1)
+  standing        Boolean   @default(false)
   teamE           String
   teamN           String
   teamS           String
   teamW           String
-  tenpaiE         Boolean? @default(false)
-  tenpaiN         Boolean? @default(false)
-  tenpaiS         Boolean? @default(false)
-  tenpaiW         Boolean? @default(false)
+  tenpaiE         Boolean?  @default(false)
+  tenpaiN         Boolean?  @default(false)
+  tenpaiS         Boolean?  @default(false)
+  tenpaiW         Boolean?  @default(false)
   timestamp       DateTime
   waitsE          String?
   waitsN          String?
   waitsS          String?
   waitsW          String?
   week            Int
-  wind            String   @default("east")
+  wind            String    @default("east")
+  term            Json?
+  t2Data          Json?     @default("{}")
 }
 
 model members {

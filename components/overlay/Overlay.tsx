@@ -9,6 +9,7 @@ import PlayerCard from "./PlayerCard";
 import Riichi from "./Riichi";
 
 import referenceImg from "@/public/resources/img/reference2.png";
+import SubContainer from "./SubContainer";
 
 const {
   BSON: { ObjectId },
@@ -70,49 +71,53 @@ export default function Overlay(props: any) {
         ids: [new ObjectId(props.matchData.id)],
       });
 
-      for await (const change of watch) {
-        switch (change.operationType) {
-          case "insert": {
-            const { documentKey, fullDocument } = change;
-            console.log(`new document: ${documentKey}`, fullDocument);
-            break;
-          }
-          case "update": {
-            const changeData = change.updateDescription.updatedFields;
+      try {
+        for await (const change of watch) {
+          switch (change.operationType) {
+            case "insert": {
+              const { documentKey, fullDocument } = change;
+              console.log(`new document: ${documentKey}`, fullDocument);
+              break;
+            }
+            case "update": {
+              const changeData = change.updateDescription.updatedFields;
 
-            console.log(changeData);
+              console.log(changeData);
 
-            setChangeData(changeData);
-            setOverlayData(change.fullDocument);
+              setChangeData(changeData);
+              setOverlayData(change.fullDocument);
 
-            setTimeout(async () => {
-              if (changeData.final == true || changeData.applied == true) {
-                try {
-                  const res = await fetch("/api/team", {
-                    method: "GET",
-                  });
-                  const updatedData = await res.json();
-                  // console.log(updatedData);
+              setTimeout(async () => {
+                if (changeData.final == true || changeData.applied == true) {
+                  try {
+                    const res = await fetch("/api/team", {
+                      method: "GET",
+                    });
+                    const updatedData = await res.json();
+                    // console.log(updatedData);
 
-                  setResult(updatedData);
-                } catch (error) {
-                  console.log(error);
+                    setResult(updatedData);
+                  } catch (error) {
+                    console.log(error);
+                  }
                 }
-              }
-            }, 2000);
-            break;
-          }
-          case "replace": {
-            const { documentKey, fullDocument } = change;
-            console.log(`replaced document: ${documentKey}`, fullDocument);
-            break;
-          }
-          case "delete": {
-            const { documentKey } = change;
-            console.log(`deleted document: ${documentKey}`);
-            break;
+              }, 2000);
+              break;
+            }
+            case "replace": {
+              const { documentKey, fullDocument } = change;
+              console.log(`replaced document: ${documentKey}`, fullDocument);
+              break;
+            }
+            case "delete": {
+              const { documentKey } = change;
+              console.log(`deleted document: ${documentKey}`);
+              break;
+            }
           }
         }
+      } catch (error) {
+        console.log(error);
       }
     };
 
@@ -121,7 +126,6 @@ export default function Overlay(props: any) {
     } catch (error) {
       console.log(error);
     }
-    
   }, []);
 
   return (
@@ -187,18 +191,27 @@ export default function Overlay(props: any) {
             Dora
           </div>
         </div>
-        <div className="dateinfo flex flex-col items-center px-3 py-5 rounded-lg bg-gradient-to-b to-[rgba(56,0,59,0.7)] from-[rgba(147,22,107,0.7)]">
+
+        <div className="relative w-full flex justify-center">
+          <SubContainer
+            term={overlayData.term?.term}
+            definition={overlayData.term?.definition}
+            t2Data={overlayData.t2Data}
+          />
+        </div>
+
+        <div className="dateinfo h-fit flex flex-col items-center px-3 py-5 rounded-lg bg-gradient-to-b to-[rgba(56,0,59,0.7)] from-[rgba(147,22,107,0.7)]">
           <div className="session flex">
             <div className="flex flex-col">
               <div id="date" className="flex justify-center items-center gap-4">
                 <div className="flex items-center">
-                  <div className="nLeagueLogo-container">
+                  <div className="nLeagueLogo-container w-28">
                     <Image
                       src="/resources/img/N-league.png"
                       width={100}
                       height={100}
                       alt="nLeague logo"
-                      className="w-28 h-auto"
+                      className="w-auto h-auto"
                       priority
                     />
                   </div>
@@ -256,7 +269,7 @@ export default function Overlay(props: any) {
           <PlayerCard
             team={overlayData.teamE}
             name={overlayData.playerE}
-            riichi={overlayData.riichiE}
+            riichi={overlayData.riichi[0]}
             points={overlayData.pointsE}
             waits={overlayData.waitsE}
             standing={overlayData.standing}
@@ -270,7 +283,7 @@ export default function Overlay(props: any) {
           <PlayerCard
             team={overlayData.teamS}
             name={overlayData.playerS}
-            riichi={overlayData.riichiS}
+            riichi={overlayData.riichi[1]}
             points={overlayData.pointsS}
             waits={overlayData.waitsS}
             standing={overlayData.standing}
@@ -284,7 +297,7 @@ export default function Overlay(props: any) {
           <PlayerCard
             team={overlayData.teamW}
             name={overlayData.playerW}
-            riichi={overlayData.riichiW}
+            riichi={overlayData.riichi[2]}
             points={overlayData.pointsW}
             waits={overlayData.waitsW}
             standing={overlayData.standing}
@@ -298,7 +311,7 @@ export default function Overlay(props: any) {
           <PlayerCard
             team={overlayData.teamN}
             name={overlayData.playerN}
-            riichi={overlayData.riichiN}
+            riichi={overlayData.riichi[3]}
             points={overlayData.pointsN}
             waits={overlayData.waitsN}
             standing={overlayData.standing}

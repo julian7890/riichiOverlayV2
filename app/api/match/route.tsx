@@ -9,6 +9,7 @@ export async function GET(request: any) {
 
 export async function POST(request: any) {
   const res = await request.json();
+  // console.log(res)
   if (!res.id) {
     const result = await prisma.matches.create({ data: res });
     return NextResponse.json(result);

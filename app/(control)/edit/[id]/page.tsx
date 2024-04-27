@@ -13,5 +13,12 @@ export default async function editPage({ params }: params) {
   });
   const teamsData = await prisma.teams.findMany({});
   teamsData.sort((a, b) => a.team.localeCompare(b.team));
-  return <MatchEdit teamsData={teamsData} matchData={matchData} />;
+  const termsData = await prisma.terms.findMany({});
+  return (
+    <MatchEdit
+      teamsData={teamsData}
+      matchData={matchData}
+      termsData={termsData}
+    />
+  );
 }

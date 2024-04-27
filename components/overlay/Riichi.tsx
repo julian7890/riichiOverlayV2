@@ -56,14 +56,14 @@ export default function Riichi({ overlayData, changeData }: any) {
   }, [overlayData.riichi]);
 
   return (
-    <div className="flex justify-center h-1/2 -translate-y-12">
+    <div className="flex justify-center items-center h-1/2">
       {riichiTeam ? (
         <Image
           src={`/resources/img/team_logo/${riichiTeam}.webp`}
           width={400}
           height={400}
           alt="riichiTeam"
-          className={`absolute w-1/4 h-auto pt-3 pr-2 ${
+          className={`absolute w-1/4 h-auto pr-2 -translate-y-12 ${
             riichiAnimation ? classes.logo : "opacity-0"
           }`}
         />

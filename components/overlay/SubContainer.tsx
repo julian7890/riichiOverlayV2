@@ -29,7 +29,7 @@ export default function SubContainer({ term, definition, t2Data }: any) {
             </div>
           </div>
           <div className="t2Points flex justify-between gap-8 text-3xl text-center text-nowrap">
-            <div>
+            <div className="flex flex-col justify-center items-center">
               <div className="w-24">
                 <Image
                   src={`/resources/img/team_logo/${t2Data.teamE}.webp`}
@@ -44,7 +44,7 @@ export default function SubContainer({ term, definition, t2Data }: any) {
               </div>
               <div id="t2pointsE">{t2Data.pointsE.toLocaleString()}</div>
             </div>
-            <div>
+            <div className="flex flex-col justify-center items-center">
               <div className="w-24">
                 <Image
                   src={`/resources/img/team_logo/${t2Data.teamS}.webp`}
@@ -59,7 +59,7 @@ export default function SubContainer({ term, definition, t2Data }: any) {
               </div>
               <div id="t2pointsS">{t2Data.pointsS.toLocaleString()}</div>
             </div>
-            <div>
+            <div className="flex flex-col justify-center items-center">
               <div className="w-24">
                 <Image
                   src={`/resources/img/team_logo/${t2Data.teamW}.webp`}
@@ -74,7 +74,7 @@ export default function SubContainer({ term, definition, t2Data }: any) {
               </div>
               <div id="t2pointsW">{t2Data.pointsW.toLocaleString()}</div>
             </div>
-            <div>
+            <div className="flex flex-col justify-center items-center">
               <div className="w-24">
                 <Image
                   src={`/resources/img/team_logo/${t2Data.teamN}.webp`}

@@ -101,7 +101,7 @@ export default function Overlay(props: any) {
                     console.log(error);
                   }
                 }
-              }, 3000);
+              }, 4000);
               break;
             }
             case "replace": {

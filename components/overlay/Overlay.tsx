@@ -101,7 +101,7 @@ export default function Overlay(props: any) {
                     console.log(error);
                   }
                 }
-              }, 4000);
+              }, 2000);
               break;
             }
             case "replace": {
@@ -146,7 +146,7 @@ export default function Overlay(props: any) {
           className="h-fit flex items-center p-5 rounded-lg bg-gradient-to-b from-[rgba(147,22,107,0.7)] to-[rgba(56,0,59,0.7)]"
         >
           <div id="winds" className="flex items-center gap-2 text-6xl">
-            <div className="p-1">
+            <div className={`p-1 ${overlayData.final ? "pl-8" : ""}`}>
               {overlayData.final
                 ? "FINAL SCORE"
                 : overlayData.wind.toUpperCase()}

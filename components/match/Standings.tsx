@@ -163,6 +163,9 @@ export default function Standings(props: any) {
       team.score = team.post;
     }
     setResult(ranks);
+    setTimeout(() => {
+      props.onApplyResult();
+    }, 1000);
 
     for await (let team of ranks) {
       try {
@@ -245,7 +248,6 @@ export default function Standings(props: any) {
               )
             ) {
               updateTeamCurrent(ranks);
-              props.onApplyResult();
             }
           }}
           name="applyResults"

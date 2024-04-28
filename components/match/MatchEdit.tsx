@@ -1023,19 +1023,19 @@ export default function MatchEdit(props: any) {
   };
 
   const applyResult = async () => {
-    try {
-      const res = await fetch("/api/match", {
-        method: "POST",
-        body: JSON.stringify({
-          id: formData.id,
-          updateData: { applied: true },
-        }),
-      });
-      const updatedData = await res.json();
-      // console.log({ "Prisma database updated": updatedData });
-    } catch (error) {
-      console.log(error);
-    }
+    // try {
+    //   const res = await fetch("/api/match", {
+    //     method: "POST",
+    //     body: JSON.stringify({
+    //       id: formData.id,
+    //       updateData: { applied: true },
+    //     }),
+    //   });
+    //   const updatedData = await res.json();
+    //   // console.log({ "Prisma database updated": updatedData });
+    // } catch (error) {
+    //   console.log(error);
+    // }
     setFormData((prevState: any) => ({
       ...prevState,
       applied: true,

@@ -1935,7 +1935,7 @@ export default function MatchEdit(props: any) {
             </div>
           </div>
 
-          <div className="w-full flex justify-center items-center">
+          <div className="w-full flex justify-center items-center lg:pl-4 lg:pt-8">
             <Button onClick={updateHandler} text={"Manual Update"} />
           </div>
 

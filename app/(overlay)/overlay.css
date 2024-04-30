@@ -48,8 +48,8 @@ section {
 }
 
 .mic {
-  width: 2rem;
-  height: 2rem;
+  /* width: 2rem;
+  height: 2rem; */
   background-color: white;
   mask-image: url("/resources/img/mic.png");
   -webkit-mask-image: url("/resources/img/mic.png");
@@ -229,5 +229,16 @@ section {
   100% {
     opacity: 1;
     transform: translateX(0);
+  }
+}
+
+@media screen and (min-width: 768px) {
+  html {
+    height: 100dvh;
+  }
+  body,
+  section {
+    height: 100%;
+    min-height: 100%;
   }
 }

@@ -18,21 +18,21 @@
   25% {
     opacity: 0;
     /* transform: scale(0.4); */
-    width: 10%;
+    width: 20%;
     height: auto
   }
 
   30% {
     opacity: 1;
     /* transform: scale(0.7); */
-    width: 18%;
+    width: 30%;
     height: auto
   }
 
   90% {
     opacity: 1;
     /* transform: scale(0.7); */
-    width: 18%;
+    width: 30%;
     height: auto
   }
 

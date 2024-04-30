@@ -56,28 +56,29 @@ export default function Riichi({ overlayData, changeData }: any) {
   }, [overlayData.riichi]);
 
   return (
-    <div className="flex justify-center items-center h-1/2">
-      {riichiTeam ? (
-        <Image
-          src={`/resources/img/team_logo/${riichiTeam}.webp`}
-          width={400}
-          height={400}
-          alt="riichiTeam"
-          className={`absolute w-1/4 h-auto pr-2 -translate-y-12 ${
-            riichiAnimation ? classes.logo : "opacity-0"
-          }`}
-        />
-      ) : (
-        ""
-      )}
+    <div className="flex justify-center items-center h-1/5 lg:h-1/2">
+      <div className="w-3/5 relative flex justify-center items-center">
+        {riichiTeam ? (
+          <Image
+            src={`/resources/img/team_logo/${riichiTeam}.webp`}
+            width={400}
+            height={400}
+            alt="riichiTeam"
+            className={`absolute -translate-y-16 lg:-translate-y-24 ${
+              riichiAnimation ? classes.logo : "opacity-0"
+            }`}
+          />
+        ) : (
+          ""
+        )}
 
-      <Player
-        src={RiichiAnimation}
-        style={{ width: 1500, height: 600 }}
-        className={classes.riichiAnimation}
-        ref={riichiRef}
-        onEvent={resetHandler}
-      />
+        <Player
+          src={RiichiAnimation}
+          className={`-translate-y-10 lg:-translate-0 ${classes.riichiAnimation}`}
+          ref={riichiRef}
+          onEvent={resetHandler}
+        />
+      </div>
     </div>
   );
 }

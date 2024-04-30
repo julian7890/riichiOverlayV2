@@ -136,9 +136,9 @@ export default function PlayerCard(props: any) {
   }, [props.points]);
 
   return (
-    <div className="card flex flex-col items-center p-2">
+    <div className="card flex flex-col items-center p-1 lg:p-2">
       <div
-        className={`riichiMarker w-80 ${
+        className={`riichiMarker w-28 lg:w-80 ${
           props.riichi ? "" : "riichi"
         } transition-all duration-200`}
       >
@@ -147,16 +147,16 @@ export default function PlayerCard(props: any) {
           width={300}
           height={200}
           alt="riichi"
-          className="w-80 h-auto"
+          className="w-40 lg:w-80 h-auto"
           priority
         />
       </div>
       <div
         className={`w-fit flex justify-start items-end oyaBorder py-1 ${
-          props.oya ? "outline outline-4 outline-red-600 rounded-lg" : ""
+          props.oya ? "outline outline-1 lg:outline-4 outline-red-600 rounded-lg" : ""
         }`}
       >
-        <div className="pic z-10 overflow-hidden flex relative justify-center items-center bg-white w-40 h-52 rounded-xl translate-x-3">
+        <div className="pic z-10 overflow-hidden flex relative justify-center items-center bg-white w-15 lg:w-40 h-20 lg:h-52 rounded-xl translate-x-3">
           <Image
             width={208}
             height={208}
@@ -188,11 +188,11 @@ export default function PlayerCard(props: any) {
           />
         </div>
         <div className="infoContainer">
-          <div className={`info relative flex flex-col w-[19rem]`}>
+          <div className={`info relative flex flex-col w-36 lg:w-[19rem]`}>
             <div className={`waitsPL relative`}>
-              <div className="absolute -bottom-32 w-full h-72 ml-4 overflow-hidden">
+              <div className="absolute -bottom-16 lg:-bottom-32 w-full h-36 lg:h-72 ml-4 overflow-hidden">
                 <div
-                  className={`w-full h-20 flex justify-end items-center text-[3.5rem] pr-16 tracking-wider transition duration-300 fadeleft ${
+                  className={`w-full h-10 lg:h-20 flex justify-end items-center text-xl lg:text-[3.5rem] pr-8 lg:pr-16 tracking-wider transition duration-300 fadeleft ${
                     bonus.current > 0 ? "text-green-500" : "text-red-700"
                   } ${bonus.current == 0 ? "opacity-0" : ""}`}
                   ref={bonusRef}
@@ -207,7 +207,7 @@ export default function PlayerCard(props: any) {
                   )}
                 </div>
                 <div
-                  className={`w-full h-20 flex justify-end items-center text-[3.5rem] pr-16 pb-2 tracking-wider transition duration-300 fadeleft ${
+                  className={`w-full h-10 lg:h-20 flex justify-end items-center text-xl lg:text-[3.5rem] pr-8 lg:pr-16 pb-2 tracking-wider transition duration-300 fadeleft ${
                     pL > 0 ? "text-green-500" : "text-red-700"
                   } ${pL == 0 ? "opacity-0" : ""}`}
                   ref={pLRef}
@@ -224,7 +224,7 @@ export default function PlayerCard(props: any) {
               </div>
               <div className="overflow-hidden">
                 <div
-                  className={`h-20 flex items-center gap-4 pl-6 pr-1 transition duration=300 ${
+                  className={`h-10 lg:h-20 flex items-center gap-4 pl-6 pr-1 transition duration=300 ${
                     props.standing ? "fadeleft" : ""
                   } ${
                     waitsData[0]
@@ -258,13 +258,13 @@ export default function PlayerCard(props: any) {
                 }`}
               >
                 <div className={`nameContainer flex justify-center`}>
-                  <div className="playername text-5xl px-8 pl-12 pt-2 text-nowrap">
+                  <div className="playername text-2xl lg:text-5xl px-8 pl-12 lg:pt-2 text-nowrap">
                     {props.name}
                   </div>
                 </div>
                 <div className={`pointContainer transition`}>
                   <div
-                    className={`points text-[3.5rem] leading-tight tracking-wider flex justify-center px-8 pl-12`}
+                    className={`points text-lg lg:text-[3.5rem] leading-tight tracking-wider flex justify-center px-8 pl-12`}
                   >
                     {/* {props.points.toLocaleString()} */}
                     {points.toLocaleString()}
@@ -273,10 +273,10 @@ export default function PlayerCard(props: any) {
               </div>
             </div>
             <div
-              className={`standing  w-full flex flex-col gap-5 justify-center items-center absolute overflow-hidden`}
+              className={`standing  w-full flex flex-col lg:gap-5 justify-center items-center absolute bottom-0 lg:bottom-auto overflow-hidden`}
             >
               <div
-                className={`rank flex justify-center text-5xl w-full py-4 bg-gradient-to-r from-gray-800 to-transparent transition duration-300 ${
+                className={`rank flex justify-center text-xl lg:text-5xl w-full lg:py-4 bg-gradient-to-r from-gray-800 to-transparent transition duration-300 ${
                   props.standing ? "" : "fadeleft"
                 }`}
               >
@@ -295,7 +295,7 @@ export default function PlayerCard(props: any) {
                 }`}
               >
                 <div
-                  className={`gain text-4xl flex justify-center ${
+                  className={`gain text-lg lg:text-4xl flex justify-center ${
                     props.rankData.gain ? "delay-100" : "fadeup"
                   } ${
                     props.rankData.gain > 0
@@ -313,7 +313,7 @@ export default function PlayerCard(props: any) {
                   {props.rankData.gain}
                 </div>
                 <div
-                  className={`text-5xl transition  ${
+                  className={`text-xl lg:text-5xl transition  ${
                     props.rankData.gain ? "translate-x-0" : "-translate-y-5"
                   } `}
                 >

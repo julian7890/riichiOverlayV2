@@ -45,7 +45,7 @@ export default function Overlay(props: any) {
   for (let i = 0; i < overlayData.dora.length; i++) {
     if (overlayData.dora[i] !== "1d") {
       doraImg.push(
-        <div className="fadein opacity-0 w-14" key={"dora" + i}>
+        <div className="fadein opacity-0 w-7 lg:w-14" key={"dora" + i}>
           <Image
             src={`/resources/img/pai_image/${overlayData.dora[i]}.png`}
             width={100}
@@ -130,11 +130,11 @@ export default function Overlay(props: any) {
 
   return (
     <div className="h-full overflow-hidden flex flex-col justify-between text-white">
-      <Image
+      {/* <Image
         src={referenceImg}
         className="-z-10 absolute opacity-0"
         alt="reference"
-      />
+      /> */}
       <div
         id="upperContainer"
         className={`flex justify-between w-full transition-all duration-700 ${
@@ -143,9 +143,9 @@ export default function Overlay(props: any) {
       >
         <div
           id="matchinfo"
-          className="h-fit flex items-center p-5 rounded-lg bg-gradient-to-b from-[rgba(147,22,107,0.7)] to-[rgba(56,0,59,0.7)]"
+          className="h-fit flex items-center p-2 lg:p-5 rounded-lg bg-gradient-to-b from-[rgba(147,22,107,0.7)] to-[rgba(56,0,59,0.7)]"
         >
-          <div id="winds" className="flex items-center gap-2 text-6xl">
+          <div id="winds" className="flex items-center gap-0 lg:gap-2 text-xl lg:text-6xl">
             <div className={`p-1 ${overlayData.final ? "pl-8" : ""}`}>
               {overlayData.final
                 ? "FINAL SCORE"
@@ -160,18 +160,18 @@ export default function Overlay(props: any) {
           </div>
           <div className="bonus">
             <div id="kyotaku" className="flex items-center p-1">
-              <div className="w-56">
+              <div className="w-28 lg:w-56">
                 <Image src={kyotaku} width={300} height={300} alt={"Kyotaku"} />
               </div>
-              <div className="text-4xl" id="kyotaku">
+              <div className="text-xl lg:text-4xl" id="kyotaku">
                 {overlayData.kyotaku}
               </div>
             </div>
             <div id="honba" className="flex items-center p-1">
-              <div className="w-56">
+              <div className="w-28 lg:w-56">
                 <Image src={honba} width={300} height={300} alt={"Honba"} />
               </div>
-              <div className="text-4xl" id="honba">
+              <div className="text-xl lg:text-4xl" id="honba">
                 {overlayData.honba}
               </div>
             </div>
@@ -179,14 +179,14 @@ export default function Overlay(props: any) {
           <div
             className={`${
               overlayData.final ? "hide" : ""
-            } pl-5 flex items-center gap-2`}
+            } pl-2 lg:pl-5 flex items-center gap-2`}
           >
             {doraImg}
           </div>
           <div
             className={`${
               overlayData.final ? "hide" : ""
-            } flex text-4xl items-center pl-5`}
+            } flex text-xl lg:text-4xl items-center pl-2 lg:pl-5`}
           >
             Dora
           </div>
@@ -200,12 +200,12 @@ export default function Overlay(props: any) {
           />
         </div>
 
-        <div className="dateinfo h-fit flex flex-col items-center px-3 py-5 rounded-lg bg-gradient-to-b to-[rgba(56,0,59,0.7)] from-[rgba(147,22,107,0.7)]">
+        <div className="dateinfo h-fit flex flex-col items-center px-1 lg:px-3 py-3 lg:py-5 rounded-lg bg-gradient-to-b to-[rgba(56,0,59,0.7)] from-[rgba(147,22,107,0.7)]">
           <div className="session flex">
             <div className="flex flex-col">
               <div id="date" className="flex justify-center items-center gap-4">
                 <div className="flex items-center">
-                  <div className="nLeagueLogo-container w-28">
+                  <div className="nLeagueLogo-container w-14 lg:w-28">
                     <Image
                       src="/resources/img/N-league.png"
                       width={100}
@@ -217,20 +217,20 @@ export default function Overlay(props: any) {
                   </div>
                 </div>
                 <div>
-                  <div className="text-5xl tracking-wide text-center pr-5">
+                  <div className="text-2xl lg:text-5xl tracking-wide text-center pr-5">
                     {overlayData.date}
                   </div>
                   {overlayData.week ? (
-                    <div className="flex text-3xl gap-2">
+                    <div className="flex text-lg lg:text-3xl gap-2">
                       <div className="flex items-center">
                         <div>Week</div>
-                        <div id="week" className="text-3xl text-center px-2">
+                        <div id="week" className="text-lg lg:text-3xl text-center px-2">
                           {overlayData.week}
                         </div>
                       </div>
                       <div className="flex items-center">
                         <div>Game</div>
-                        <div id="game" className="text-3xl text-center px-2">
+                        <div id="game" className="text-lg lg:text-3xl text-center px-2">
                           {overlayData.game}
                         </div>
                       </div>
@@ -244,9 +244,9 @@ export default function Overlay(props: any) {
           </div>
           {overlayData.commentator ? (
             <div>
-              <div className="commentator-container flex items-center gap-2 text-3xl">
-                <div className="mic"></div>
-                <div id="commentator" className="commentator pt-2">
+              <div className="commentator-container flex items-baseline gap-2 text-lg lg:text-3xl pt-2">
+                <div className="mic w-4 lg:w-8 h-4 lg:h-8"></div>
+                <div id="commentator" className="commentator">
                   {overlayData.commentator}
                 </div>
               </div>

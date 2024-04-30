@@ -13,10 +13,17 @@ export default function Title() {
     <div className="flex justify-center items-center">
       <Link href={"/"} prefetch={false} className="no-underline text-white">
         <div className="flex items-center p-4">
-          <div className="h-28 w-28 relative">
-            <Image fill src={logoImg} alt="nLeague Logo" sizes="33vw" priority/>
+          <div className="h-auto w-28 flex justify-center relative">
+            <Image
+              src={logoImg}
+              className="w-auto h-auto"
+              alt="nLeague Logo"
+              priority
+            />
           </div>
-          <div className={`${anton.className} text-4xl`}>NLeague Overlay v2.0</div>
+          <div className={`${anton.className} text-4xl`}>
+            NLeague Overlay v2.0
+          </div>
         </div>
       </Link>
     </div>

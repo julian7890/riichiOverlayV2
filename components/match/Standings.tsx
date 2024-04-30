@@ -117,7 +117,7 @@ export default function Standings(props: any) {
         <td>{ranksConverter(ranks[i].rank)}</td>
         <td>{ranks[i].team}</td>
         <td>{ranks[i].score}</td>
-        <td>{margin == 0 ? "-" : margin.toFixed(1)}</td>
+        <td className="hidden md:table-cell">{margin == 0 ? "-" : margin.toFixed(1)}</td>
         <td
           className={`${
             (ranks[i].gain as number) > 0 ? "text-green-700" : ""
@@ -135,8 +135,8 @@ export default function Standings(props: any) {
               }`
             : ""}
         </td>
-        <td>{props.formData.final ? ranks[i].post : ""}</td>
-        <td>
+        <td className="hidden md:table-cell">{props.formData.final ? ranks[i].post : ""}</td>
+        <td className="hidden md:table-cell">
           <div className="w-5/6 flex justify-between pl-5">
             {props.formData.final ? ranksConverter(ranks[i].newRank) : ""}
             {props.formData.final ? (
@@ -201,7 +201,7 @@ export default function Standings(props: any) {
   }, [props.formData.final]);
 
   return (
-    <div className="pl-16">
+    <div className="md:pl-16 flex flex-col justify-center">
       <div className="text-2xl font-bold text-center p-4 mb-2">Standings</div>
       <table
         className={`${classes.standings} border border-white  table-auto text-nowrap text-center mb-4`}
@@ -211,17 +211,17 @@ export default function Standings(props: any) {
             <th>Rank</th>
             <th>Team</th>
             <th>Score</th>
-            <th>Margin</th>
+            <th className="hidden md:table-cell">Margin</th>
             <th>+/-</th>
-            <th>Post</th>
-            <th>New Rank</th>
+            <th className="hidden md:table-cell">Post</th>
+            <th className="hidden md:table-cell">New Rank</th>
           </tr>
         </thead>
         <tbody className="bg-slate-100 text-black">{teamsList}</tbody>
       </table>
-      <div className="flex justify-between">
+      <div className="flex justify-between py-4">
         <button
-          className={` p-4 text-xl rounded-md ${
+          className={` p-4 text-lg md:text-xl  rounded-md ${
             props.formData.standing
               ? "bg-red-700 text-white hover:bg-red-600"
               : "bg-gray-700 text-gray-400 hover:bg-gray-600"
@@ -233,7 +233,7 @@ export default function Standings(props: any) {
         </button>
         <button
           disabled={props.formData.applied}
-          className={` p-4 text-xl rounded-md ${
+          className={` p-4 text-lg md:text-xl rounded-md ${
             props.formData.final ? "" : "hidden"
           } ${
             props.formData.applied

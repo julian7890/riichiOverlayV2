@@ -103,14 +103,14 @@ export default function T2Edit(props: any) {
   }, [formData.t2Data]);
 
   return (
-    <form className="flex flex-col justify-around items-center">
-      <div className="flex flex-wrap justify-around" id="matchDetails">
+    <form className="w-full flex flex-col justify-around items-center">
+      <div className="flex flex-col justify-around" id="matchDetails">
         <div className="text-2xl basis-full py-4 font-bold text-center">
           Table 2 Match Details
         </div>
 
         <div className="flex flex-col justify-center items-center mx-4 gap-4">
-          <div className="flex gap-4">
+          <div className="flex flex-col gap-4">
             <div className="flex gap-4" id="wind">
               <button
                 className={`text-2xl border border-white p-2 rounded-lg ${
@@ -136,7 +136,7 @@ export default function T2Edit(props: any) {
             <div className="flex gap-4 text-2xl p-2">
               <div>Round</div>
               <input
-                className="text-black text-center pl-2"
+                className="text-black text-center"
                 type="number"
                 name="round"
                 min={1}
@@ -148,8 +148,8 @@ export default function T2Edit(props: any) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4">
-          <div className="flex gap-4">
+        <div className="flex flex-col gap-4 p-6">
+          <div className="flex gap-4 justify-center">
             <div>ID</div>
             <div>{props.matchData.id}</div>
           </div>
@@ -168,45 +168,48 @@ export default function T2Edit(props: any) {
       </div>
 
       <div className="flex flex-col" id="playerInfo">
-        <div className="text-2xl font-bold py-4 text-center">Player Info</div>
+        <div className="text-2xl font-bold pt-2 md:py-4 text-center">Player Info</div>
 
         <div className="flex">
           <div className="flex flex-col gap-1">
-            <div className="flex justify-around text-center pl-12">
-              <div className="w-[200px]">Team</div>
-              <div className="w-[130px]">Player</div>
-              <div className="w-[144px]">Current Points</div>
+            <div className="flex justify-end md:justify-around text-center md:pl-12">
+              <div className="hidden md:block md:w-[200px]">Team</div>
+              <div className="hidden md:block md:w-[130px]">Player</div>
+              <div className="w-20 md:w-[144px]">Points</div>
             </div>
-            <div className="flex flex-col gap-1">
+            <div className="flex flex-col items-center gap-4">
               <div className="flex gap-1">
-                <div className="w-12">East</div>
-                <select
-                  className="text-black"
-                  name="teamE"
-                  id="teamE"
-                  value={formData.t2Data.teamE}
-                  onChange={inputHandler}
-                >
-                  <option value="teamE" hidden>
-                    Select Team
-                  </option>
-                  {teamOptions}
-                </select>
-                <select
-                  className="text-black"
-                  name="playerE"
-                  id="playerE"
-                  value={formData.t2Data.playerE}
-                  onChange={inputHandler}
-                >
-                  <option value="playerE" hidden>
-                    Select Player
-                  </option>
-                  {playerSelection("teamE")}
-                </select>
+                <div className="w-12 flex items-center">East</div>
+                <div className="flex flex-col md:flex-row gap-2 md:gap-1">
+                  <select
+                    className="text-black"
+                    name="teamE"
+                    id="teamE"
+                    value={formData.t2Data.teamE}
+                    onChange={inputHandler}
+                  >
+                    <option value="teamE" hidden>
+                      Select Team
+                    </option>
+                    {teamOptions}
+                  </select>
+                  <select
+                    className="text-black"
+                    name="playerE"
+                    id="playerE"
+                    value={formData.t2Data.playerE}
+                    onChange={inputHandler}
+                  >
+                    <option value="playerE" hidden>
+                      Select Player
+                    </option>
+                    {playerSelection("teamE")}
+                  </select>
+                </div>
+
                 <input
                   type="number"
-                  className="text-black w-36 pl-4 text-center"
+                  className="text-black w-20 md:w-36 text-center"
                   name="pointsE"
                   id="pointsE"
                   step={100}
@@ -216,33 +219,35 @@ export default function T2Edit(props: any) {
               </div>
               <div className="flex gap-1">
                 <div className="w-12">South</div>
-                <select
-                  className="text-black"
-                  name="teamS"
-                  id="teamS"
-                  value={formData.t2Data.teamS}
-                  onChange={inputHandler}
-                >
-                  <option value="teamS" hidden>
-                    Select Team
-                  </option>
-                  {teamOptions}
-                </select>
-                <select
-                  className="text-black"
-                  name="playerS"
-                  id="playerS"
-                  value={formData.t2Data.playerS}
-                  onChange={inputHandler}
-                >
-                  <option value="playerS" hidden>
-                    Select Player
-                  </option>
-                  {playerSelection("teamS")}
-                </select>
+                <div className="flex flex-col md:flex-row gap-2 md:gap-1">
+                  <select
+                    className="text-black"
+                    name="teamS"
+                    id="teamS"
+                    value={formData.t2Data.teamS}
+                    onChange={inputHandler}
+                  >
+                    <option value="teamS" hidden>
+                      Select Team
+                    </option>
+                    {teamOptions}
+                  </select>
+                  <select
+                    className="text-black"
+                    name="playerS"
+                    id="playerS"
+                    value={formData.t2Data.playerS}
+                    onChange={inputHandler}
+                  >
+                    <option value="playerS" hidden>
+                      Select Player
+                    </option>
+                    {playerSelection("teamS")}
+                  </select>
+                </div>
                 <input
                   type="number"
-                  className="text-black w-36 pl-4 text-center"
+                  className="text-black w-20 md:w-36 text-center"
                   name="pointsS"
                   id="pointsS"
                   step={100}
@@ -252,33 +257,35 @@ export default function T2Edit(props: any) {
               </div>
               <div className="flex gap-1">
                 <div className="w-12">West</div>
-                <select
-                  className="text-black"
-                  name="teamW"
-                  id="teamW"
-                  value={formData.t2Data.teamW}
-                  onChange={inputHandler}
-                >
-                  <option value="teamW" hidden>
-                    Select Team
-                  </option>
-                  {teamOptions}
-                </select>
-                <select
-                  className="text-black"
-                  name="playerW"
-                  id="playerW"
-                  value={formData.t2Data.playerW}
-                  onChange={inputHandler}
-                >
-                  <option value="playerW" hidden>
-                    Select Player
-                  </option>
-                  {playerSelection("teamW")}
-                </select>
+                <div className="flex flex-col md:flex-row gap-2 md:gap-1">
+                  <select
+                    className="text-black"
+                    name="teamW"
+                    id="teamW"
+                    value={formData.t2Data.teamW}
+                    onChange={inputHandler}
+                  >
+                    <option value="teamW" hidden>
+                      Select Team
+                    </option>
+                    {teamOptions}
+                  </select>
+                  <select
+                    className="text-black"
+                    name="playerW"
+                    id="playerW"
+                    value={formData.t2Data.playerW}
+                    onChange={inputHandler}
+                  >
+                    <option value="playerW" hidden>
+                      Select Player
+                    </option>
+                    {playerSelection("teamW")}
+                  </select>
+                </div>
                 <input
                   type="number"
-                  className="text-black w-36 pl-4 text-center"
+                  className="text-black w-20 md:w-36 text-center"
                   name="pointsW"
                   id="pointsW"
                   step={100}
@@ -288,33 +295,35 @@ export default function T2Edit(props: any) {
               </div>
               <div className="flex gap-1">
                 <div className="w-12">North</div>
-                <select
-                  className="text-black"
-                  name="teamN"
-                  id="teamN"
-                  value={formData.t2Data.teamN}
-                  onChange={inputHandler}
-                >
-                  <option value="teamN" hidden>
-                    Select Team
-                  </option>
-                  {teamOptions}
-                </select>
-                <select
-                  className="text-black"
-                  name="playerN"
-                  id="playerN"
-                  value={formData.t2Data.playerN}
-                  onChange={inputHandler}
-                >
-                  <option value="playerN" hidden>
-                    Select Player
-                  </option>
-                  {playerSelection("teamN")}
-                </select>
+                <div className="flex flex-col md:flex-row gap-2 md:gap-1">
+                  <select
+                    className="text-black"
+                    name="teamN"
+                    id="teamN"
+                    value={formData.t2Data.teamN}
+                    onChange={inputHandler}
+                  >
+                    <option value="teamN" hidden>
+                      Select Team
+                    </option>
+                    {teamOptions}
+                  </select>
+                  <select
+                    className="text-black"
+                    name="playerN"
+                    id="playerN"
+                    value={formData.t2Data.playerN}
+                    onChange={inputHandler}
+                  >
+                    <option value="playerN" hidden>
+                      Select Player
+                    </option>
+                    {playerSelection("teamN")}
+                  </select>
+                </div>
                 <input
                   type="number"
-                  className="text-black w-36 pl-4 text-center"
+                  className="text-black w-20 md:w-36 text-center"
                   name="pointsN"
                   id="pointsN"
                   step={100}

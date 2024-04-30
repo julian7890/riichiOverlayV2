@@ -12,6 +12,8 @@ type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
 export default function MatchEdit(props: any) {
   const router = useRouter();
 
+  const [isCollapsed, setIsCollapsed] = useState(true);
+
   const [selector, setSelector] = useState(0);
   const [formData, setFormData] = useState(props.matchData);
   const [pointData, setPointData]: any = useState({
@@ -116,6 +118,7 @@ export default function MatchEdit(props: any) {
 
   const updatePrisma = async (updateData: any) => {
     updateData.t2Data = undefined;
+    updateData.term = undefined;
     try {
       const res = await fetch("/api/match", {
         method: "POST",
@@ -1042,18 +1045,23 @@ export default function MatchEdit(props: any) {
     }));
   };
 
-  const termHandler = (term: any) => {
-    // console.log(term);
-    setFormData((prevState: any) => ({
-      ...prevState,
-      term,
-    }));
-    setTimeout(() => {
-      setFormData((prevState: any) => ({
-        ...prevState,
-        term: { term: "", definition: "" },
-      }));
-    }, 10700);
+  // const termHandler = (term: any) => {
+  //   // console.log(term);
+  //   setFormData((prevState: any) => ({
+  //     ...prevState,
+  //     term,
+  //   }));
+  //   setTimeout(() => {
+  //     setFormData((prevState: any) => ({
+  //       ...prevState,
+  //       term: { term: "", definition: "" },
+  //     }));
+  //   }, 10700);
+  // };
+
+  const toggleCollapse = (e: any) => {
+    e.preventDefault();
+    setIsCollapsed(!isCollapsed);
   };
 
   useEffect(() => {
@@ -1071,23 +1079,24 @@ export default function MatchEdit(props: any) {
   }, [formData, pointData.han, pointData.fu, pointData.agari, pointData.houju]);
 
   return (
-    <form className="flex flex-col justify-around items-center">
-      <SideTab
+    <form className="flex flex-col justify-around items-center relative overflow-x-hidden">
+      {/* <SideTab
         termsData={props.termsData}
         matchId={formData.id}
         onTermHandler={termHandler}
-      />
-
-      <div className="flex flex-wrap justify-around" id="matchDetails">
-        <div className="text-2xl basis-full py-4 font-bold text-center">
-          Match Details
-        </div>
-
-        <div className="flex flex-col justify-center items-center mx-4 gap-4">
-          <div className="flex gap-4">
+      /> */}
+      <div className="text-2xl basis-full py-4 font-bold text-center">
+        Match Details
+      </div>
+      <div
+        className="flex flex-col md:gap-6 md:flex-row flex-wrap justify-around"
+        id="matchDetails"
+      >
+        <div className="flex flex-col justify-center items-center md:mx-4 md:gap-4">
+          <div className="flex gap-2 md:gap-4 p-4 md:p-0">
             <div className="flex gap-4" id="wind">
               <button
-                className={`text-2xl border border-white p-2 rounded-lg ${
+                className={`text-xl md:text-2xl border border-white p-2 rounded-lg ${
                   formData.wind == "east" ? "bg-yellow-600" : ""
                 } `}
                 name="wind"
@@ -1097,7 +1106,7 @@ export default function MatchEdit(props: any) {
                 EAST
               </button>
               <button
-                className={`text-2xl border border-white p-2 rounded-lg ${
+                className={`text-xl md:text-2xl border border-white p-2 rounded-lg ${
                   formData.wind == "south" ? "bg-yellow-600" : ""
                 } `}
                 name="wind"
@@ -1107,10 +1116,10 @@ export default function MatchEdit(props: any) {
                 SOUTH
               </button>
             </div>
-            <div className="flex gap-4 text-2xl p-2">
+            <div className="flex gap-4 text-xl md:text-2xl p-2">
               <div>Round</div>
               <input
-                className="text-black text-center pl-2"
+                className="text-black text-center w-16"
                 type="number"
                 name="round"
                 min={1}
@@ -1121,11 +1130,11 @@ export default function MatchEdit(props: any) {
             </div>
           </div>
 
-          <div className="flex gap-4 text-2xl p-2">
+          <div className="flex gap-4 text-xl md:text-2xl p-2">
             <div className="flex gap-4">
               <div>Kyotaku</div>
               <input
-                className="text-black text-center pl-4 w-14"
+                className="text-black text-center w-14"
                 name="kyotaku"
                 type="number"
                 min={0}
@@ -1136,7 +1145,7 @@ export default function MatchEdit(props: any) {
             <div className="flex gap-4">
               <div>Honba</div>
               <input
-                className="text-black text-center pl-4 w-14"
+                className="text-black text-center w-14"
                 name="honba"
                 type="number"
                 min={0}
@@ -1147,193 +1156,217 @@ export default function MatchEdit(props: any) {
           </div>
         </div>
 
-        <div className="flex flex-col mx-4">
-          <div className="flex space-x-6">
-            <div className="w-28">Timestamp</div>
-            <div>
-              {formData.timestamp.toLocaleDateString("en-US", {
-                weekday: "short",
-                year: "numeric",
-                month: "numeric",
-                day: "numeric",
-                hour: "numeric",
-                minute: "numeric",
-              })}
+        <div
+          className={`flex flex-col md:flex-row gap-6 overflow-hidden transition-all duration-200 md:max-h-fit ${
+            isCollapsed ? "max-h-0" : "max-h-[30rem] pt-4"
+          }`}
+        >
+          <div className="flex flex-col">
+            <div className="flex space-x-6">
+              <div className="w-28">Timestamp</div>
+              <div>
+                {formData.timestamp.toLocaleDateString("en-US", {
+                  weekday: "short",
+                  year: "numeric",
+                  month: "numeric",
+                  day: "numeric",
+                  hour: "numeric",
+                  minute: "numeric",
+                })}
+              </div>
+            </div>
+            <div className="flex space-x-6 py-1">
+              <label htmlFor="honbaPoints" className="w-28">
+                Honba Points
+              </label>
+              <select
+                className="text-black"
+                id="honbaPoints"
+                name="honbaPoints"
+                value={formData.honbaPoints}
+                onChange={numInputHandler}
+              >
+                <option value={300}>Regular 300</option>
+                <option value={1500}>Big Honba 1500</option>
+              </select>
+            </div>
+            <div className="flex space-x-6 py-1">
+              <label htmlFor="kiriage" className="w-28">
+                Kiriage
+              </label>
+              <select
+                id="kiriage"
+                name="kiriage"
+                className="text-black"
+                value={formData.kiriage}
+                onChange={inputHandler}
+              >
+                <option value="true">On</option>
+                <option value="false">Off</option>
+              </select>
+            </div>
+            <div className="flex space-x-6 py-1">
+              <label htmlFor="week" className="w-28">
+                Week
+              </label>
+              <input
+                className="text-black px-2"
+                type="number"
+                id="week"
+                name="week"
+                min="1"
+                value={formData.week}
+                onChange={numInputHandler}
+              />
+            </div>
+            <div className="flex space-x-6 py-1">
+              <label htmlFor="game" className="w-28">
+                Game
+              </label>
+              <input
+                className="text-black px-2"
+                type="number"
+                id="game"
+                name="game"
+                min="1"
+                value={formData.game}
+                onChange={numInputHandler}
+              />
+            </div>
+            <div className="flex space-x-6 py-1">
+              <label htmlFor="date" className="w-28">
+                Date
+              </label>
+              <input
+                className="text-black px-2"
+                type="text"
+                id="date"
+                name="date"
+                value={formData.date}
+                onChange={inputHandler}
+              />
+            </div>
+            <div className="flex space-x-6 py-1">
+              <label htmlFor="commentator" className="w-28">
+                Commentator
+              </label>
+              <input
+                className="text-black px-2"
+                type="text"
+                id="commentator"
+                name="commentator"
+                value={formData.commentator}
+                onChange={inputHandler}
+              />
             </div>
           </div>
-          <div className="flex space-x-6 py-1">
-            <label htmlFor="honbaPoints" className="w-28">
-              Honba Points
-            </label>
-            <select
-              className="text-black"
-              id="honbaPoints"
-              name="honbaPoints"
-              value={formData.honbaPoints}
-              onChange={numInputHandler}
-            >
-              <option value={300}>Regular 300</option>
-              <option value={1500}>Big Honba 1500</option>
-            </select>
-          </div>
-          <div className="flex space-x-6 py-1">
-            <label htmlFor="kiriage" className="w-28">
-              Kiriage
-            </label>
-            <select
-              id="kiriage"
-              name="kiriage"
-              className="text-black"
-              value={formData.kiriage}
-              onChange={inputHandler}
-            >
-              <option value="true">On</option>
-              <option value="false">Off</option>
-            </select>
-          </div>
-          <div className="flex space-x-6 py-1">
-            <label htmlFor="week" className="w-28">
-              Week
-            </label>
-            <input
-              className="text-black px-2"
-              type="number"
-              id="week"
-              name="week"
-              min="1"
-              value={formData.week}
-              onChange={numInputHandler}
-            />
-          </div>
-          <div className="flex space-x-6 py-1">
-            <label htmlFor="game" className="w-28">
-              Game
-            </label>
-            <input
-              className="text-black px-2"
-              type="number"
-              id="game"
-              name="game"
-              min="1"
-              value={formData.game}
-              onChange={numInputHandler}
-            />
-          </div>
-          <div className="flex space-x-6 py-1">
-            <label htmlFor="date" className="w-28">
-              Date
-            </label>
-            <input
-              className="text-black px-2"
-              type="text"
-              id="date"
-              name="date"
-              value={formData.date}
-              onChange={inputHandler}
-            />
-          </div>
-          <div className="flex space-x-6 py-1">
-            <label htmlFor="commentator" className="w-28">
-              Commentator
-            </label>
-            <input
-              className="text-black px-2"
-              type="text"
-              id="commentator"
-              name="commentator"
-              value={formData.commentator}
-              onChange={inputHandler}
-            />
-          </div>
-        </div>
 
-        <div className="flex flex-col gap-4">
-          <div className="flex gap-4">
-            <div>ID</div>
-            <div>{formData.id}</div>
-          </div>
-          <button
-            className={`${
-              formData.matchInfoHidden
-                ? "bg-red-700 text-white hover:bg-red-600"
-                : "bg-gray-700 text-gray-400 hover:bg-gray-600"
-            }`}
-            onClick={toggleHandler}
-            name="matchInfoHidden"
-          >
-            {formData.matchInfoHidden ? "Match Info Hidden" : "Hide Match Info"}
-          </button>
-          <button
-            className={`${
-              formData.playerHidden
-                ? "bg-red-700 text-white hover:bg-red-600"
-                : "bg-gray-700 text-gray-400 hover:bg-gray-600"
-            }`}
-            onClick={toggleHandler}
-            name="playerHidden"
-          >
-            {formData.playerHidden ? "Player Info Hidden" : "Hide Player Info"}
-          </button>
-          <button
-            className={`${
-              formData.mute
-                ? "bg-red-700 text-white hover:bg-red-600"
-                : "bg-gray-700 text-gray-400 hover:bg-gray-600"
-            }`}
-            onClick={toggleHandler}
-            name="mute"
-          >
-            {formData.mute ? "Muted" : "Mute"}
-          </button>
-          <button
-            className="bg-gray-700 text-gray-400 hover:bg-gray-600"
-            onClick={resetHandler}
-            name="reset"
-          >
-            Reset Match
-          </button>
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-4">
+            <div className="flex gap-4">
+              <div>ID</div>
+              <div>{formData.id}</div>
+            </div>
             <button
-              className="grow bg-[#4900ae] text-white hover:bg-[#4900ff]"
-              name="openOverlay"
-              onClick={(e) => {
-                e.preventDefault();
-                window.open(`/overlay/${formData.id}`, "_blank");
-              }}
+              className={`${
+                formData.matchInfoHidden
+                  ? "bg-red-700 text-white hover:bg-red-600"
+                  : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+              }`}
+              onClick={toggleHandler}
+              name="matchInfoHidden"
             >
-              Open Overlay
+              {formData.matchInfoHidden
+                ? "Match Info Hidden"
+                : "Hide Match Info"}
             </button>
-
             <button
-              className="grow relative bg-[#4900ae] text-white hover:bg-[#4900ff]"
-              name="copyURL"
-              onClick={(e) => {
-                e.preventDefault();
-                popupHandler();
-                navigator.clipboard.writeText(
-                  location.href.replace("edit", "overlay")
-                );
-              }}
+              className={`${
+                formData.playerHidden
+                  ? "bg-red-700 text-white hover:bg-red-600"
+                  : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+              }`}
+              onClick={toggleHandler}
+              name="playerHidden"
             >
-              Copy URL
-              <span
-                className={` w-40 font-white text-center rounded-md px-2 absolute z-10 bg-slate-800 bottom-4 invisible ${
-                  popup ? "fadein" : ""
-                }`}
+              {formData.playerHidden
+                ? "Player Info Hidden"
+                : "Hide Player Info"}
+            </button>
+            <button
+              className={`${
+                formData.mute
+                  ? "bg-red-700 text-white hover:bg-red-600"
+                  : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+              }`}
+              onClick={toggleHandler}
+              name="mute"
+            >
+              {formData.mute ? "Muted" : "Mute"}
+            </button>
+            <button
+              className="bg-gray-700 text-gray-400 hover:bg-gray-600"
+              onClick={resetHandler}
+              name="reset"
+            >
+              Reset Match
+            </button>
+            <div className="flex gap-2">
+              <button
+                className="grow bg-[#4900ae] text-white hover:bg-[#4900ff]"
+                name="openOverlay"
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.open(`/overlay/${formData.id}`, "_blank");
+                }}
               >
-                Overlay URL copied
-              </span>
-            </button>
+                Open Overlay
+              </button>
+
+              <button
+                className="grow relative bg-[#4900ae] text-white hover:bg-[#4900ff]"
+                name="copyURL"
+                onClick={(e) => {
+                  e.preventDefault();
+                  popupHandler();
+                  navigator.clipboard.writeText(
+                    location.href.replace("edit", "overlay")
+                  );
+                }}
+              >
+                Copy URL
+                <span
+                  className={` w-40 font-white text-center rounded-md px-2 absolute z-10 bg-slate-800 bottom-4 invisible ${
+                    popup ? "fadein" : ""
+                  }`}
+                >
+                  Overlay URL copied
+                </span>
+              </button>
+            </div>
           </div>
         </div>
+        <button
+          className={`md:hidden w-full flex justify-center my-4 rounded-lg bg-[#4900ff]/30`}
+          onClick={toggleCollapse}
+        >
+          <Image
+            src="/resources/img/arrow.png"
+            width={20}
+            height={20}
+            className={`block invert transition ${
+              isCollapsed ? "rotate-90" : `-rotate-90`
+            }`}
+            alt={"arrow"}
+          ></Image>
+        </button>
       </div>
 
       <div className="flex flex-col" id="playerInfo">
         <div className="text-2xl font-bold py-4 text-center">Player Info</div>
 
-        <div className="flex">
-          <div className="flex flex-col gap-1">
-            <div className="flex justify-around text-center">
+        <div className="flex flex-col md:flex-row">
+          <div className="flex flex-wrap md:flex-col justify-center gap-1">
+            <div className="hidden md:flex flex-col md:flex-row justify-around text-center">
               <div className="w-14 mr-12">Oya</div>
               <div className="w-[197px]">Team</div>
               <div className="w-[120px]">Player</div>
@@ -1345,426 +1378,579 @@ export default function MatchEdit(props: any) {
               <div className="w-14">Tenpai</div>
               <div className="w-28">Waits</div>
             </div>
-            <div>
-              <div className="flex gap-1">
-                <button
-                  className="w-10 mx-2 bg-white text-red-700 text-center font-bold"
-                  value={"east"}
-                  name="oya"
-                  onClick={inputHandler}
-                >
-                  {formData.oya == "east" ? "Oya" : ""}
-                </button>
-                <div className="w-12">East</div>
-                <select
-                  className="text-black"
-                  name="teamE"
-                  id="teamE"
-                  value={formData.teamE}
-                  onChange={inputHandler}
-                >
-                  <option value="teamE" hidden>
-                    Select Team
-                  </option>
-                  {teamOptions}
-                </select>
-                <select
-                  className="text-black"
-                  name="playerE"
-                  id="playerE"
-                  value={formData.playerE}
-                  onChange={inputHandler}
-                >
-                  <option value="playerE" hidden>
-                    Select Player
-                  </option>
-                  {playerSelection("teamE")}
-                </select>
-                <div className="bg-blue-50 text-black w-28 text-center pointer-events-none">
-                  {pointData.currentPE}
-                </div>
-                <div
-                  className={`bg-white w-28 text-center ${
-                    plE < 0 ? "text-red-800" : plE > 0 ? "text-green-600" : ""
-                  }`}
-                  id="plE"
-                >
-                  {plE}
-                </div>
-                <input
-                  type="number"
-                  className="text-black w-28 pl-4 text-center"
-                  name="manualPE"
-                  id="manualPE"
-                  step={100}
-                  value={pointData.manualPE}
-                  onChange={pointNumInputHandler}
-                />
 
-                <button
-                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
-                  name="openRiichiE"
-                  onClick={openRiichiHandler}
-                >
-                  {formData.openRiichiE ? (
-                    <span className="pointer-events-none">&#10003;</span>
-                  ) : (
-                    ""
-                  )}
-                </button>
-                <button
-                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
-                  name="riichiE"
-                  onClick={riichiHandler}
-                >
-                  {formData.riichi[0] ? (
-                    <span className="pointer-events-none">&#10003;</span>
-                  ) : (
-                    ""
-                  )}
-                </button>
-                <button
-                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
-                  name="tenpaiE"
-                  onClick={toggleHandler}
-                >
-                  {formData.tenpaiE ? (
-                    <span className="pointer-events-none">&#10003;</span>
-                  ) : (
-                    ""
-                  )}
-                </button>
-                <input
-                  type="text"
-                  className="w-24 mx-2 bg-white text-black pl-1"
-                  name="waitsE"
-                  id="waitsE"
-                  autoComplete="off"
-                  value={formData.waitsE}
-                  onChange={waitsHandler}
-                />
+            <div>
+              <div className="flex flex-col md:flex-row gap-1">
+                <div className="flex flex-col md:flex-row gap-2 md:gap-1">
+                  <div className="flex justify-center md:gap-1">
+                    <button
+                      className="w-10 mx-2 bg-white text-red-700 text-center font-bold"
+                      value={"east"}
+                      name="oya"
+                      onClick={inputHandler}
+                    >
+                      {formData.oya == "east" ? "Oya" : ""}
+                    </button>
+                    <div className="md:w-12 text-center md:text-left">East</div>
+                  </div>
+
+                  <div className="flex gap-2 md:gap-1">
+                    <select
+                      className="text-black"
+                      name="teamE"
+                      id="teamE"
+                      value={formData.teamE}
+                      onChange={inputHandler}
+                    >
+                      <option value="teamE" hidden>
+                        Select Team
+                      </option>
+                      {teamOptions}
+                    </select>
+                    <select
+                      className="text-black"
+                      name="playerE"
+                      id="playerE"
+                      value={formData.playerE}
+                      onChange={inputHandler}
+                    >
+                      <option value="playerE" hidden>
+                        Select Player
+                      </option>
+                      {playerSelection("teamE")}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex gap-1">
+                  <div className="bg-blue-50 text-black w-28 text-center pointer-events-none">
+                    {pointData.currentPE}
+                  </div>
+                  <div
+                    className={`bg-white w-28 text-center ${
+                      plE < 0 ? "text-red-800" : plE > 0 ? "text-green-600" : ""
+                    }`}
+                    id="plE"
+                  >
+                    {plE}
+                  </div>
+                  <input
+                    type="number"
+                    className="text-black w-28 pl-4 text-center"
+                    name="manualPE"
+                    id="manualPE"
+                    step={100}
+                    value={pointData.manualPE}
+                    onChange={pointNumInputHandler}
+                  />
+                </div>
+
+                <div className="flex justify-around gap-1">
+                  <div className="flex flex-col justify-center items-center">
+                    <label htmlFor="openRiichiE" className="md:hidden">
+                      Open
+                    </label>
+                    <button
+                      className="w-6 h-6 md:mx-4 bg-white text-green-800 text-center font-extrabold"
+                      name="openRiichiE"
+                      id="openRiichiE"
+                      onClick={openRiichiHandler}
+                    >
+                      {formData.openRiichiE ? (
+                        <span className="pointer-events-none">&#10003;</span>
+                      ) : (
+                        ""
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="flex flex-col justify-center items-center">
+                    <label htmlFor="riichiE" className="md:hidden">
+                      Riichi
+                    </label>
+                    <button
+                      className="w-6 h-6 mx-4 bg-white text-green-800 text-center font-extrabold"
+                      name="riichiE"
+                      id="riichiE"
+                      onClick={riichiHandler}
+                    >
+                      {formData.riichi[0] ? (
+                        <span className="pointer-events-none">&#10003;</span>
+                      ) : (
+                        ""
+                      )}
+                    </button>
+                  </div>
+                  <div className="flex flex-col justify-center items-center">
+                    <label htmlFor="tenpaiE" className="md:hidden">
+                      Tenpai
+                    </label>
+                    <button
+                      className="w-6 h-full mx-4 bg-white text-green-800 text-center font-extrabold"
+                      name="tenpaiE"
+                      id="tenpaiE"
+                      onClick={toggleHandler}
+                    >
+                      {formData.tenpaiE ? (
+                        <span className="pointer-events-none">&#10003;</span>
+                      ) : (
+                        ""
+                      )}
+                    </button>
+                  </div>
+                </div>
+                <div className="w-full flex justify-center p-4 md:p-0">
+                  <label htmlFor="waitsE" className="md:hidden">
+                    Waits
+                  </label>
+                  <input
+                    type="text"
+                    className="w-24 mx-2 bg-white text-black pl-1"
+                    name="waitsE"
+                    id="waitsE"
+                    autoComplete="off"
+                    value={formData.waitsE}
+                    onChange={waitsHandler}
+                  />
+                </div>
               </div>
             </div>
 
             <div>
-              <div className="flex gap-1">
-                <button
-                  className="w-10 mx-2 bg-white text-red-700 text-center font-bold"
-                  value={"south"}
-                  name="oya"
-                  onClick={inputHandler}
-                >
-                  {formData.oya == "south" ? "Oya" : ""}
-                </button>
-                <div className="w-12">South</div>
-                <select
-                  className="text-black"
-                  name="teamS"
-                  id="teamS"
-                  value={formData.teamS}
-                  onChange={inputHandler}
-                >
-                  <option value="teamS" hidden>
-                    Select Team
-                  </option>
-                  {teamOptions}
-                </select>
-                <select
-                  className="text-black"
-                  name="playerS"
-                  id="playerS"
-                  value={formData.playerS}
-                  onChange={inputHandler}
-                >
-                  <option value="playerS" hidden>
-                    Select Player
-                  </option>
-                  {playerSelection("teamS")}
-                </select>
-                <div className="bg-blue-50 text-black w-28 text-center pointer-events-none">
-                  {pointData.currentPS}
-                </div>
-                <div
-                  className={`bg-white w-28 text-center ${
-                    plS < 0 ? "text-red-800" : plS > 0 ? "text-green-600" : ""
-                  }`}
-                  id="plS"
-                >
-                  {plS}
-                </div>
-                <input
-                  type="number"
-                  className="text-black w-28 pl-4 text-center"
-                  name="manualPS"
-                  id="manualPS"
-                  step={100}
-                  value={pointData.manualPS}
-                  onChange={pointNumInputHandler}
-                />
+              <div className="flex flex-col md:flex-row gap-1">
+                <div className="flex flex-col md:flex-row gap-2 md:gap-1">
+                  <div className="flex justify-center md:gap-1">
+                    <button
+                      className="w-10 mx-2 bg-white text-red-700 text-center font-bold"
+                      value={"south"}
+                      name="oya"
+                      onClick={inputHandler}
+                    >
+                      {formData.oya == "south" ? "Oya" : ""}
+                    </button>
+                    <div className="md:w-12 text-center md:text-left">
+                      South
+                    </div>
+                  </div>
 
-                <button
-                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
-                  name="openRiichiS"
-                  onClick={openRiichiHandler}
-                >
-                  {formData.openRiichiS ? (
-                    <span className="pointer-events-none">&#10003;</span>
-                  ) : (
-                    ""
-                  )}
-                </button>
-                <button
-                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
-                  name="riichiS"
-                  onClick={riichiHandler}
-                >
-                  {formData.riichi[1] ? (
-                    <span className="pointer-events-none">&#10003;</span>
-                  ) : (
-                    ""
-                  )}
-                </button>
-                <button
-                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
-                  name="tenpaiS"
-                  onClick={toggleHandler}
-                >
-                  {formData.tenpaiS ? (
-                    <span className="pointer-events-none">&#10003;</span>
-                  ) : (
-                    ""
-                  )}
-                </button>
-                <input
-                  type="text"
-                  className="w-24 mx-2 bg-white text-black pl-1"
-                  name="waitsS"
-                  id="waitsS"
-                  autoComplete="off"
-                  value={formData.waitsS}
-                  onChange={waitsHandler}
-                />
+                  <div className="flex gap-2 md:gap-1">
+                    <select
+                      className="text-black"
+                      name="teamS"
+                      id="teamS"
+                      value={formData.teamS}
+                      onChange={inputHandler}
+                    >
+                      <option value="teamS" hidden>
+                        Select Team
+                      </option>
+                      {teamOptions}
+                    </select>
+                    <select
+                      className="text-black"
+                      name="playerS"
+                      id="playerS"
+                      value={formData.playerS}
+                      onChange={inputHandler}
+                    >
+                      <option value="playerS" hidden>
+                        Select Player
+                      </option>
+                      {playerSelection("teamS")}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex gap-1">
+                  <div className="bg-blue-50 text-black w-28 text-center pointer-events-none">
+                    {pointData.currentPS}
+                  </div>
+                  <div
+                    className={`bg-white w-28 text-center ${
+                      plS < 0 ? "text-red-800" : plS > 0 ? "text-green-600" : ""
+                    }`}
+                    id="plS"
+                  >
+                    {plS}
+                  </div>
+                  <input
+                    type="number"
+                    className="text-black w-28 pl-4 text-center"
+                    name="manualPS"
+                    id="manualPS"
+                    step={100}
+                    value={pointData.manualPS}
+                    onChange={pointNumInputHandler}
+                  />
+                </div>
+
+                <div className="flex justify-around gap-1">
+                  <div className="flex flex-col justify-center items-center">
+                    <label htmlFor="openRiichiS" className="md:hidden">
+                      Open
+                    </label>
+                    <button
+                      className="w-6 h-6 mx-4 bg-white text-green-800 text-center font-extrabold"
+                      name="openRiichiS"
+                      id="openRiichiS"
+                      onClick={openRiichiHandler}
+                    >
+                      {formData.openRiichiS ? (
+                        <span className="pointer-events-none">&#10003;</span>
+                      ) : (
+                        ""
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="flex flex-col justify-center items-center">
+                    <label htmlFor="riichiS" className="md:hidden">
+                      Riichi
+                    </label>
+                    <button
+                      className="w-6 h-6 mx-4 bg-white text-green-800 text-center font-extrabold"
+                      name="riichiS"
+                      id="riichiS"
+                      onClick={riichiHandler}
+                    >
+                      {formData.riichi[1] ? (
+                        <span className="pointer-events-none">&#10003;</span>
+                      ) : (
+                        ""
+                      )}
+                    </button>
+                  </div>
+                  <div className="flex flex-col justify-center items-center">
+                    <label htmlFor="tenpaiS" className="md:hidden">
+                      Tenpai
+                    </label>
+                    <button
+                      className="w-6 h-6 mx-4 bg-white text-green-800 text-center font-extrabold"
+                      name="tenpaiS"
+                      id="tenpaiS"
+                      onClick={toggleHandler}
+                    >
+                      {formData.tenpaiS ? (
+                        <span className="pointer-events-none">&#10003;</span>
+                      ) : (
+                        ""
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="w-full flex justify-center p-4 md:p-0">
+                  <label htmlFor="waitsS" className="md:hidden">
+                    Waits
+                  </label>
+                  <input
+                    type="text"
+                    className="w-24 mx-2 bg-white text-black pl-1"
+                    name="waitsS"
+                    id="waitsS"
+                    autoComplete="off"
+                    value={formData.waitsS}
+                    onChange={waitsHandler}
+                  />
+                </div>
               </div>
             </div>
 
             <div>
-              <div className="flex gap-1">
-                <button
-                  className="w-10 mx-2 bg-white text-red-700 text-center font-bold"
-                  value={"west"}
-                  name="oya"
-                  onClick={inputHandler}
-                >
-                  {formData.oya == "west" ? "Oya" : ""}
-                </button>
-                <div className="w-12">West</div>
-                <select
-                  className="text-black"
-                  name="teamW"
-                  id="teamW"
-                  value={formData.teamW}
-                  onChange={inputHandler}
-                >
-                  <option value="teamW" hidden>
-                    Select Team
-                  </option>
-                  {teamOptions}
-                </select>
-                <select
-                  className="text-black"
-                  name="playerW"
-                  id="playerW"
-                  value={formData.playerW}
-                  onChange={inputHandler}
-                >
-                  <option value="playerW" hidden>
-                    Select Player
-                  </option>
-                  {playerSelection("teamW")}
-                </select>
+              <div className="flex flex-col md:flex-row gap-1">
+                <div className="flex flex-col md:flex-row gap-2 md:gap-1">
+                  <div className="flex justify-center md:gap-1">
+                    <button
+                      className="w-10 mx-2 bg-white text-red-700 text-center font-bold"
+                      value={"west"}
+                      name="oya"
+                      onClick={inputHandler}
+                    >
+                      {formData.oya == "west" ? "Oya" : ""}
+                    </button>
+                    <div className="md:w-12 text-center md:text-left">West</div>
+                  </div>
 
-                <div className="bg-blue-50 text-black w-28 text-center pointer-events-none">
-                  {pointData.currentPW}
+                  <div className="flex gap-2 md:gap-1">
+                    <select
+                      className="text-black"
+                      name="teamW"
+                      id="teamW"
+                      value={formData.teamW}
+                      onChange={inputHandler}
+                    >
+                      <option value="teamW" hidden>
+                        Select Team
+                      </option>
+                      {teamOptions}
+                    </select>
+                    <select
+                      className="text-black"
+                      name="playerW"
+                      id="playerW"
+                      value={formData.playerW}
+                      onChange={inputHandler}
+                    >
+                      <option value="playerW" hidden>
+                        Select Player
+                      </option>
+                      {playerSelection("teamW")}
+                    </select>
+                  </div>
                 </div>
-                <div
-                  className={`bg-white w-28 text-center ${
-                    plW < 0 ? "text-red-800" : plW > 0 ? "text-green-600" : ""
-                  }`}
-                  id="plW"
-                >
-                  {plW}
-                </div>
-                <input
-                  type="number"
-                  className="text-black w-28 pl-4 text-center"
-                  name="manualPW"
-                  id="manualPW"
-                  step={100}
-                  value={pointData.manualPW}
-                  onChange={pointNumInputHandler}
-                />
 
-                <button
-                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
-                  name="openRiichiW"
-                  onClick={openRiichiHandler}
-                >
-                  {formData.openRiichiW ? (
-                    <span className="pointer-events-none">&#10003;</span>
-                  ) : (
-                    ""
-                  )}
-                </button>
-                <button
-                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
-                  name="riichiW"
-                  onClick={riichiHandler}
-                >
-                  {formData.riichi[2] ? (
-                    <span className="pointer-events-none">&#10003;</span>
-                  ) : (
-                    ""
-                  )}
-                </button>
-                <button
-                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
-                  name="tenpaiW"
-                  onClick={toggleHandler}
-                >
-                  {formData.tenpaiW ? (
-                    <span className="pointer-events-none">&#10003;</span>
-                  ) : (
-                    ""
-                  )}
-                </button>
-                <input
-                  type="text"
-                  className="w-24 mx-2 bg-white text-black pl-1"
-                  name="waitsW"
-                  id="waitsW"
-                  autoComplete="off"
-                  value={formData.waitsW}
-                  onChange={waitsHandler}
-                />
+                <div className="flex gap-1">
+                  <div className="bg-blue-50 text-black w-28 text-center pointer-events-none">
+                    {pointData.currentPW}
+                  </div>
+                  <div
+                    className={`bg-white w-28 text-center ${
+                      plW < 0 ? "text-red-800" : plW > 0 ? "text-green-600" : ""
+                    }`}
+                    id="plW"
+                  >
+                    {plW}
+                  </div>
+                  <input
+                    type="number"
+                    className="text-black w-28 pl-4 text-center"
+                    name="manualPW"
+                    id="manualPW"
+                    step={100}
+                    value={pointData.manualPW}
+                    onChange={pointNumInputHandler}
+                  />
+                </div>
+
+                <div className="flex justify-around gap-1">
+                  <div className="flex flex-col justify-center items-center">
+                    <label htmlFor="openRiichiW" className="md:hidden">
+                      Open
+                    </label>
+                    <button
+                      className="w-6 h-6 mx-4 bg-white text-green-800 text-center font-extrabold"
+                      name="openRiichiW"
+                      id="openRiichiW"
+                      onClick={openRiichiHandler}
+                    >
+                      {formData.openRiichiW ? (
+                        <span className="pointer-events-none">&#10003;</span>
+                      ) : (
+                        ""
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="flex flex-col justify-center items-center">
+                    <label htmlFor="riichiW" className="md:hidden">
+                      Riichi
+                    </label>
+                    <button
+                      className="w-6 h-6 mx-4 bg-white text-green-800 text-center font-extrabold"
+                      name="riichiW"
+                      id="riichiW"
+                      onClick={riichiHandler}
+                    >
+                      {formData.riichi[2] ? (
+                        <span className="pointer-events-none">&#10003;</span>
+                      ) : (
+                        ""
+                      )}
+                    </button>
+                  </div>
+                  <div className="flex flex-col justify-center items-center">
+                    <label htmlFor="tenpaiW" className="md:hidden">
+                      Tenpai
+                    </label>
+                    <button
+                      className="w-6 h-6 mx-4 bg-white text-green-800 text-center font-extrabold"
+                      name="tenpaiW"
+                      id="tenpaiW"
+                      onClick={toggleHandler}
+                    >
+                      {formData.tenpaiW ? (
+                        <span className="pointer-events-none">&#10003;</span>
+                      ) : (
+                        ""
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="w-full flex justify-center p-4 md:p-0">
+                  <label htmlFor="waitsW" className="md:hidden">
+                    Waits
+                  </label>
+                  <input
+                    type="text"
+                    className="w-24 mx-2 bg-white text-black pl-1"
+                    name="waitsW"
+                    id="waitsW"
+                    autoComplete="off"
+                    value={formData.waitsW}
+                    onChange={waitsHandler}
+                  />
+                </div>
               </div>
             </div>
 
             <div>
-              <div className="flex gap-1">
-                <button
-                  className="w-10 mx-2 bg-white text-red-700 text-center font-bold"
-                  value={"north"}
-                  name="oya"
-                  onClick={inputHandler}
-                >
-                  {formData.oya == "north" ? "Oya" : ""}
-                </button>
-                <div className="w-12">North</div>
-                <select
-                  className="text-black"
-                  name="teamN"
-                  id="teamN"
-                  value={formData.teamN}
-                  onChange={inputHandler}
-                >
-                  <option value="teamN" hidden>
-                    Select Team
-                  </option>
-                  {teamOptions}
-                </select>
-                <select
-                  className="text-black"
-                  name="playerN"
-                  id="playerN"
-                  value={formData.playerN}
-                  onChange={inputHandler}
-                >
-                  <option value="playerN" hidden>
-                    Select Player
-                  </option>
-                  {playerSelection("teamN")}
-                </select>
-                <div className="bg-blue-50 text-black w-28 text-center pointer-events-none">
-                  {pointData.currentPN}
-                </div>
-                <div
-                  className={`bg-white w-28 text-center ${
-                    plN < 0 ? "text-red-800" : plN > 0 ? "text-green-600" : ""
-                  }`}
-                  id="plN"
-                >
-                  {plN}
-                </div>
-                <input
-                  type="number"
-                  className="text-black w-28 pl-4 text-center"
-                  name="manualPN"
-                  id="manualPN"
-                  step={100}
-                  value={pointData.manualPN}
-                  onChange={pointNumInputHandler}
-                />
+              <div className="flex flex-col md:flex-row gap-1">
+                <div className="flex flex-col md:flex-row gap-2 md:gap-1">
+                  <div className="flex justify-center md:gap-1">
+                    <button
+                      className="w-10 mx-2 bg-white text-red-700 text-center font-bold"
+                      value={"north"}
+                      name="oya"
+                      onClick={inputHandler}
+                    >
+                      {formData.oya == "north" ? "Oya" : ""}
+                    </button>
+                    <div className="md:w-12 text-center md:text-left">
+                      North
+                    </div>
+                  </div>
 
-                <button
-                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
-                  name="openRiichiN"
-                  onClick={openRiichiHandler}
-                >
-                  {formData.openRiichiN ? (
-                    <span className="pointer-events-none">&#10003;</span>
-                  ) : (
-                    ""
-                  )}
-                </button>
-                <button
-                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
-                  name="riichiN"
-                  onClick={riichiHandler}
-                >
-                  {formData.riichi[3] ? (
-                    <span className="pointer-events-none">&#10003;</span>
-                  ) : (
-                    ""
-                  )}
-                </button>
-                <button
-                  className="w-[24px] mx-4 bg-white text-green-800 text-center font-extrabold"
-                  name="tenpaiN"
-                  onClick={toggleHandler}
-                >
-                  {formData.tenpaiN ? (
-                    <span className="pointer-events-none">&#10003;</span>
-                  ) : (
-                    ""
-                  )}
-                </button>
-                <input
-                  type="text"
-                  className="w-24 mx-2 bg-white text-black pl-1"
-                  name="waitsN"
-                  id="waitsN"
-                  autoComplete="off"
-                  value={formData.waitsN}
-                  onChange={waitsHandler}
-                />
+                  <div className="flex gap-2 md:gap-1">
+                    <select
+                      className="text-black"
+                      name="teamN"
+                      id="teamN"
+                      value={formData.teamN}
+                      onChange={inputHandler}
+                    >
+                      <option value="teamN" hidden>
+                        Select Team
+                      </option>
+                      {teamOptions}
+                    </select>
+                    <select
+                      className="text-black"
+                      name="playerN"
+                      id="playerN"
+                      value={formData.playerN}
+                      onChange={inputHandler}
+                    >
+                      <option value="playerN" hidden>
+                        Select Player
+                      </option>
+                      {playerSelection("teamN")}
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex gap-1">
+                  <div className="bg-blue-50 text-black w-28 text-center pointer-events-none">
+                    {pointData.currentPN}
+                  </div>
+                  <div
+                    className={`bg-white w-28 text-center ${
+                      plN < 0 ? "text-red-800" : plN > 0 ? "text-green-600" : ""
+                    }`}
+                    id="plN"
+                  >
+                    {plN}
+                  </div>
+                  <input
+                    type="number"
+                    className="text-black w-28 pl-4 text-center"
+                    name="manualPN"
+                    id="manualPN"
+                    step={100}
+                    value={pointData.manualPN}
+                    onChange={pointNumInputHandler}
+                  />
+                </div>
+
+                <div className="flex justify-around gap-1">
+                  <div className="flex flex-col justify-center items-center">
+                    <label htmlFor="openRiichiN" className="md:hidden">
+                      Open
+                    </label>
+                    <button
+                      className="w-6 h-6 mx-4 bg-white text-green-800 text-center font-extrabold"
+                      name="openRiichiN"
+                      id="openRiichiN"
+                      onClick={openRiichiHandler}
+                    >
+                      {formData.openRiichiN ? (
+                        <span className="pointer-events-none">&#10003;</span>
+                      ) : (
+                        ""
+                      )}
+                    </button>
+                  </div>
+
+                  <div className="flex flex-col justify-center items-center">
+                    <label htmlFor="riichiN" className="md:hidden">
+                      Riichi
+                    </label>
+                    <button
+                      className="w-6 h-6 mx-4 bg-white text-green-800 text-center font-extrabold"
+                      name="riichiN"
+                      id="riichiN"
+                      onClick={riichiHandler}
+                    >
+                      {formData.riichi[3] ? (
+                        <span className="pointer-events-none">&#10003;</span>
+                      ) : (
+                        ""
+                      )}
+                    </button>
+                  </div>
+                  <div className="flex flex-col justify-center items-center">
+                    <label htmlFor="tenpaiN" className="md:hidden">
+                      Tenpai
+                    </label>
+                    <button
+                      className="w-6 h-6 mx-4 bg-white text-green-800 text-center font-extrabold"
+                      name="tenpaiN"
+                      id="tenpaiN"
+                      onClick={toggleHandler}
+                    >
+                      {formData.tenpaiN ? (
+                        <span className="pointer-events-none">&#10003;</span>
+                      ) : (
+                        ""
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="w-full flex justify-center p-4 md:p-0">
+                  <label htmlFor="waitsN" className="md:hidden">
+                    Waits
+                  </label>
+                  <input
+                    type="text"
+                    className="w-24 mx-2 bg-white text-black pl-1"
+                    name="waitsN"
+                    id="waitsN"
+                    autoComplete="off"
+                    value={formData.waitsN}
+                    onChange={waitsHandler}
+                  />
+                </div>
               </div>
             </div>
           </div>
-          <div className="flex pl-8 pt-8 items-center">
+
+          <div className="w-full flex justify-center items-center">
             <Button onClick={updateHandler} text={"Manual Update"} />
           </div>
-        </div>
 
-        <div className="w-1/2 flex justify-end text-2xl py-4 pr-28">
-          Total Points: {total.toLocaleString()}
-        </div>
-        {/* <div className="flex justify-around">
+          {/* <div className="flex justify-around">
             <Button value={25000} onClick={setPointsAll} />
             <Button value={30000} onClick={setPointsAll} />
             <Button value={35000} onClick={setPointsAll} />
           </div> */}
+        </div>
       </div>
-      <div className="flex justify-around">
+      <div className="md:w-1/3 flex justify-center md:justify-start text-xl md:text-2xl py-4 md:pr-28">
+        Total Points: {total.toLocaleString()}
+      </div>
+
+      <div className="flex flex-col md:flex-row justify-around">
         <div id="doraSetting" className="px-2">
           <div className="text-2xl font-bold text-center p-4">Dora Setting</div>
           <div className="flex gap-2 justify-center">
@@ -1859,7 +2045,7 @@ export default function MatchEdit(props: any) {
               />
             </button>
           </div>
-          <div className="flex flex-col py-8" id="tileSelector">
+          <div className="flex flex-col items-center md:items-start py-8" id="tileSelector">
             <div className="flex">{createTileSelector(10, "m")}</div>
             <div className="flex">{createTileSelector(10, "p")}</div>
             <div className="flex">{createTileSelector(10, "s")}</div>

@@ -14,7 +14,7 @@ export default function MatchList(props: any) {
     <div className="flex justify-around">
       <div>
         <div className="text-xl font-bold">Match List</div>
-        <div className="text-center py-2">{props.matchList}</div>
+        <div className="py-2">{props.matchList}</div>
         <Button onClick={createMatchHandler} text={"Create Match"} />
       </div>
     </div>

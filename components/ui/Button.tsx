@@ -25,7 +25,7 @@ export default function Button(props: any) {
   };
 
   return (
-    <button className={classes.button} onClick={createRipple}>
+    <button className={`${classes.button} text-lg sm:text-2xl`} onClick={createRipple}>
       {props.text}
     </button>
   );

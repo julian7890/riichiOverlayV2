@@ -26,11 +26,9 @@ export default async function HomePage() {
 
   return (
     <div>
-      <div className="flex justify-center w-full">
-        <div className="flex justify-around w-1/2 p-4">
-          <MatchList matchList={matchList} />
-          <Schedule />
-        </div>
+      <div className="flex justify-around sm:justify-center sm:gap-12 w-full p-4">
+        <MatchList matchList={matchList} />
+        <Schedule />
       </div>
     </div>
   );

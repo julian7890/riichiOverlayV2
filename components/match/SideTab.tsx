@@ -1,12 +1,29 @@
+"use client";
 import { useState } from "react";
 
-export default function SideTab({ termsData, matchId, onTermHandler }: any) {
+export default function SideTab({ termsData, matchId }: any) {
   const [showTab, setShowTab] = useState(false);
   const [showingTerm, setShowingTerm] = useState(false);
 
   const toggleTab = (e: any) => {
     e.preventDefault();
     setShowTab(!showTab);
+  };
+
+  const updatePrisma = async (term: any) => {
+    try {
+      const res = await fetch("/api/match", {
+        method: "POST",
+        body: JSON.stringify({
+          id: matchId,
+          updateData: { term },
+        }),
+      });
+      const updatedData = await res.json();
+      // console.log({ "Prisma database updated": updatedData });
+    } catch (error) {
+      console.log(error);
+    }
   };
 
   const termHandler = (e: any) => {
@@ -17,11 +34,17 @@ export default function SideTab({ termsData, matchId, onTermHandler }: any) {
 
     if (!showingTerm) {
       setShowingTerm(true);
-      onTermHandler({
+
+      updatePrisma({
         term: e.target.value,
         definition: definitionText,
       });
+
       setTimeout(() => {
+        updatePrisma({
+          term: "",
+          definition: "",
+        });
         setShowingTerm(false);
       }, 10700);
     }
@@ -44,20 +67,20 @@ export default function SideTab({ termsData, matchId, onTermHandler }: any) {
 
   return (
     <div
-      className={`flex flex-wrap gap-2 p-4 absolute right-0 top-40 w-1/5 z-20 bg-[#56005a] rounded-l-xl transition ease-in-out duration-300 ${
+      className={`flex flex-wrap gap-2 absolute right-0 top-0 md:top-30 w-2/3 md:w-1/5 z-20 bg-[#56005a] rounded-l-xl transition ease-in-out duration-300 ${
         showTab ? "" : "translate-x-full"
       }`}
     >
       <button
-        className="absolute w-fit bg-[#56005a] -translate-x-full rounded-l-xl p-4 pr-8"
+        className="absolute w-fit bg-[#56005a] -translate-x-full rounded-l-xl p-4 pr-5 top-1 md:top-10 left-1"
         onClick={toggleTab}
       >
         Side Tab
       </button>
-      <div>
+      <div className="p-4 pb-8">
         <div className="flex justify-center text-2xl p-4">Terms</div>
         <div className="flex flex-wrap gap-2">{terms}</div>
-        <div className="flex justify-center text-2xl p-4">
+        <div className="flex justify-center text-2xl p-4 text-center">
           Table 2 Scores Control
         </div>
         <button

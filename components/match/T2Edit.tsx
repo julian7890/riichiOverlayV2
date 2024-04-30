@@ -47,7 +47,10 @@ export default function T2Edit(props: any) {
 
   const numInputHandler = (e: any) => {
     const fieldName = e.target.name;
-    const fieldValue = parseInt(e.target.value);
+    let fieldValue = parseInt(e.target.value);
+    if (isNaN(fieldValue)) {
+      fieldValue = 0;
+    }
 
     setFormData((prevState: any) => ({
       ...prevState,
@@ -168,7 +171,9 @@ export default function T2Edit(props: any) {
       </div>
 
       <div className="flex flex-col" id="playerInfo">
-        <div className="text-2xl font-bold pt-2 md:py-4 text-center">Player Info</div>
+        <div className="text-2xl font-bold pt-2 md:py-4 text-center">
+          Player Info
+        </div>
 
         <div className="flex">
           <div className="flex flex-col gap-1">
@@ -208,11 +213,12 @@ export default function T2Edit(props: any) {
                 </div>
 
                 <input
-                  type="number"
+                  type="tel"
                   className="text-black w-20 md:w-36 text-center"
                   name="pointsE"
                   id="pointsE"
                   step={100}
+                  pattern="^0+$|^-?\d+00$"
                   value={formData.t2Data.pointsE}
                   onChange={numInputHandler}
                 />
@@ -246,11 +252,12 @@ export default function T2Edit(props: any) {
                   </select>
                 </div>
                 <input
-                  type="number"
+                  type="tel"
                   className="text-black w-20 md:w-36 text-center"
                   name="pointsS"
                   id="pointsS"
                   step={100}
+                  pattern="^0+$|^-?\d+00$"
                   value={formData.t2Data.pointsS}
                   onChange={numInputHandler}
                 />
@@ -284,11 +291,12 @@ export default function T2Edit(props: any) {
                   </select>
                 </div>
                 <input
-                  type="number"
+                  type="tel"
                   className="text-black w-20 md:w-36 text-center"
                   name="pointsW"
                   id="pointsW"
                   step={100}
+                  pattern="^0+$|^-?\d+00$"
                   value={formData.t2Data.pointsW}
                   onChange={numInputHandler}
                 />
@@ -322,11 +330,12 @@ export default function T2Edit(props: any) {
                   </select>
                 </div>
                 <input
-                  type="number"
+                  type="tel"
                   className="text-black w-20 md:w-36 text-center"
                   name="pointsN"
                   id="pointsN"
                   step={100}
+                  pattern="^0+$|^-?\d+00$"
                   value={formData.t2Data.pointsN}
                   onChange={numInputHandler}
                 />

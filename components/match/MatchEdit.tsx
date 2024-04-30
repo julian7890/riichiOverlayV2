@@ -240,7 +240,11 @@ export default function MatchEdit(props: any) {
 
   const numInputHandler = (e: any) => {
     const fieldName = e.target.name;
-    const fieldValue = parseInt(e.target.value);
+    let fieldValue = parseInt(e.target.value);
+    if (isNaN(fieldValue)) {
+      fieldValue = 0;
+    }
+    console.log(fieldValue)
 
     setFormData((prevState: any) => ({
       ...prevState,
@@ -250,11 +254,15 @@ export default function MatchEdit(props: any) {
 
   const pointNumInputHandler = (e: any) => {
     const fieldName = e.target.name;
-    const fieldValue = parseInt(e.target.value);
+    let fieldValue = parseInt(e.target.value);
+    if (isNaN(fieldValue)) {
+      fieldValue = 0;
+    }
+    console.log(fieldValue)
 
     setPointData((prevState: any) => ({
       ...prevState,
-      [fieldName]: fieldValue || "",
+      [fieldName]: fieldValue,
     }));
   };
 

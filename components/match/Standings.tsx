@@ -158,6 +158,7 @@ export default function Standings(props: any) {
 
   const updateTeamCurrent = async (ranks: any) => {
     for await (let team of ranks) {
+      team.game++
       team.gain = 0;
       team.rank = team.newRank;
       team.score = team.post;

@@ -244,7 +244,7 @@ export default function MatchEdit(props: any) {
     if (isNaN(fieldValue)) {
       fieldValue = 0;
     }
-    console.log(fieldValue)
+    console.log(fieldValue);
 
     setFormData((prevState: any) => ({
       ...prevState,
@@ -258,7 +258,7 @@ export default function MatchEdit(props: any) {
     if (isNaN(fieldValue)) {
       fieldValue = 0;
     }
-    console.log(fieldValue)
+    console.log(fieldValue);
 
     setPointData((prevState: any) => ({
       ...prevState,
@@ -1165,7 +1165,7 @@ export default function MatchEdit(props: any) {
         </div>
 
         <div
-          className={`flex flex-col md:flex-row gap-6 overflow-hidden transition-all duration-200 md:max-h-fit ${
+          className={`flex flex-col md:flex-row gap-6 overflow-hidden md:overflow-visible transition-all duration-200 md:max-h-fit ${
             isCollapsed ? "max-h-0" : "max-h-[30rem] pt-4"
           }`}
         >
@@ -1343,7 +1343,7 @@ export default function MatchEdit(props: any) {
               >
                 Copy URL
                 <span
-                  className={` w-40 font-white text-center rounded-md px-2 absolute z-10 bg-slate-800 bottom-4 invisible ${
+                  className={` w-40 font-white text-center rounded-md px-2 absolute z-10 bg-slate-800 bottom-4 left-0 md:left-10 invisible ${
                     popup ? "fadein" : ""
                   }`}
                 >
@@ -2053,7 +2053,10 @@ export default function MatchEdit(props: any) {
               />
             </button>
           </div>
-          <div className="flex flex-col items-center md:items-start py-8" id="tileSelector">
+          <div
+            className="flex flex-col items-center md:items-start py-8"
+            id="tileSelector"
+          >
             <div className="flex">{createTileSelector(10, "m")}</div>
             <div className="flex">{createTileSelector(10, "p")}</div>
             <div className="flex">{createTileSelector(10, "s")}</div>

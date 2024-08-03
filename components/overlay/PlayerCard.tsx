@@ -153,7 +153,9 @@ export default function PlayerCard(props: any) {
       </div>
       <div
         className={`w-fit flex justify-start items-end oyaBorder py-1 ${
-          props.oya ? "outline outline-1 lg:outline-4 outline-red-600 rounded-lg" : ""
+          props.oya
+            ? "outline outline-1 lg:outline-4 outline-red-600 rounded-lg"
+            : ""
         }`}
       >
         <div className="pic z-10 overflow-hidden flex relative justify-center items-center bg-white w-15 lg:w-40 h-20 lg:h-52 rounded-xl translate-x-3">
@@ -232,7 +234,11 @@ export default function PlayerCard(props: any) {
                       : "fadeleft"
                   }`}
                 >
-                  <div className={`${waitsData[0] ? "opacity-100" : "opacity-0"} transition duration-300 text-xl`}>
+                  <div
+                    className={`${
+                      waitsData[0] ? "opacity-100" : "opacity-0"
+                    } transition duration-300 text-xl`}
+                  >
                     Waits
                   </div>
                   <div className="marqueeContainer overflow-hidden">
@@ -258,7 +264,7 @@ export default function PlayerCard(props: any) {
                 }`}
               >
                 <div className={`nameContainer flex justify-center`}>
-                  <div className="playername text-2xl lg:text-5xl px-8 pl-12 lg:pt-2 text-nowrap">
+                  <div className="playername text-2xl lg:text-5xl px-8 pl-12 lg:pt-2 text-nowrap whitespace-nowrap">
                     {props.name}
                   </div>
                 </div>

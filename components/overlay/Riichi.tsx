@@ -84,7 +84,7 @@ export default function Riichi({ overlayData, changeData }: any) {
 
         <ReactPlayer
           url={videoUrl}
-          width={1200}
+          width={"100%"}
           height={"auto"}
           className={`-translate-y-10 lg:-translate-0 -z-20`}
           onEnded={() => reset()}

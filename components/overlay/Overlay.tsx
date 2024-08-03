@@ -130,11 +130,11 @@ export default function Overlay(props: any) {
 
   return (
     <div className="h-full overflow-hidden flex flex-col justify-between text-white">
-      {/* <Image
+      <Image
         src={referenceImg}
-        className="-z-10 absolute opacity-0"
+        className="-z-30 absolute opacity-0"
         alt="reference"
-      /> */}
+      />
       <div
         id="upperContainer"
         className={`flex justify-between w-full transition-all duration-700 ${

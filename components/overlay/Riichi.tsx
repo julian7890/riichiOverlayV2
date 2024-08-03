@@ -5,9 +5,14 @@ import classes from "./Riichi.module.css";
 import { Player, PlayerEvent } from "@lottiefiles/react-lottie-player";
 import { Howl } from "howler";
 import RiichiAnimation from "@/public/resources/vid/RiichiAnimation2.json";
+import dynamic from "next/dynamic";
+const ReactPlayer = dynamic(() => import("react-player/lazy"), { ssr: false });
 
 export default function Riichi({ overlayData, changeData }: any) {
   // console.log(changeData);
+  const [videoUrl, setVideoUrl] = useState(
+    "/resources/vid/RiichiAnimationSimple.webm"
+  );
   const [riichiAnimation, setRiichiAnimation] = useState(false);
   const [riichiTeam, setRiichiTeam] = useState(null);
   const riichiRef = useRef<Player>(null);
@@ -15,16 +20,14 @@ export default function Riichi({ overlayData, changeData }: any) {
   const sound = new Howl({ src: ["/resources/se/riichiSE3.mp3"] });
   const openRiichi = new Howl({ src: ["/resources/se/openRiichiSE.wav"] });
 
-  const resetHandler = (e: PlayerEvent) => {
-    if (e == "complete") {
-      setRiichiAnimation(false);
-    }
-  };
-
   const animate = () => {
     setRiichiAnimation(true);
-    riichiRef.current!.play();
     sound.play();
+  };
+
+  const reset = () => {
+    setRiichiAnimation(false);
+    setVideoUrl("/resources/vid/RiichiAnimationSimple.webm");
   };
 
   useEffect(() => {
@@ -72,11 +75,20 @@ export default function Riichi({ overlayData, changeData }: any) {
           ""
         )}
 
-        <Player
+        {/* <Player
           src={RiichiAnimation}
           className={`-translate-y-10 lg:-translate-0 ${classes.riichiAnimation}`}
           ref={riichiRef}
           onEvent={resetHandler}
+        /> */}
+
+        <ReactPlayer
+          url={videoUrl}
+          width={1200}
+          height={"auto"}
+          className={`-translate-y-10 lg:-translate-0 -z-20`}
+          onEnded={() => reset()}
+          playing={riichiAnimation}
         />
       </div>
     </div>

@@ -1376,8 +1376,8 @@ export default function MatchEdit(props: any) {
           <div className="flex flex-wrap md:flex-col justify-center gap-1">
             <div className="hidden md:flex flex-col md:flex-row justify-around text-center">
               <div className="w-14 mr-12">Oya</div>
-              <div className="w-[197px]">Team</div>
-              <div className="w-[120px]">Player</div>
+              <div className="w-[190px]">Team</div>
+              <div className="w-[110px]">Player</div>
               <div className="w-[112px]">Current Points</div>
               <div className="w-[112px]">P/L</div>
               <div className="w-[112px]">Points to Set</div>

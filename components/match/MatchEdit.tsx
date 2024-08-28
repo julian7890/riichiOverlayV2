@@ -2057,10 +2057,23 @@ export default function MatchEdit(props: any) {
             className="flex flex-col items-center md:items-start py-8"
             id="tileSelector"
           >
-            <div className="flex">{createTileSelector(10, "m")}</div>
-            <div className="flex">{createTileSelector(10, "p")}</div>
-            <div className="flex">{createTileSelector(10, "s")}</div>
             <div className="flex">
+              <div className="flex justify-center items-center w-6">m</div>
+              {createTileSelector(10, "m")}
+            </div>
+            <div className="flex">
+              <div className="flex justify-center items-center w-6">p</div>
+
+              {createTileSelector(10, "p")}
+            </div>
+            <div className="flex">
+              <div className="flex justify-center items-center w-6">s</div>
+
+              {createTileSelector(10, "s")}
+            </div>
+            <div className="flex">
+              <div className="flex justify-center items-center w-6">z</div>
+
               {createTileSelector(8, "z")}
               {createTileSelector(2, "d")}
             </div>

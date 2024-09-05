@@ -11,7 +11,7 @@ const ReactPlayer = dynamic(() => import("react-player/lazy"), { ssr: false });
 export default function Riichi({ overlayData, changeData }: any) {
   // console.log(changeData);
   const [videoUrl, setVideoUrl] = useState(
-    "/resources/vid/RiichiAnimationSimple.webm"
+    "/resources/vid/RiichiAnimationMaroon.webm"
   );
   const [riichiAnimation, setRiichiAnimation] = useState(false);
   const [riichiTeam, setRiichiTeam] = useState(null);
@@ -27,7 +27,7 @@ export default function Riichi({ overlayData, changeData }: any) {
 
   const reset = () => {
     setRiichiAnimation(false);
-    setVideoUrl("/resources/vid/RiichiAnimationSimple.webm");
+    setVideoUrl("/resources/vid/RiichiAnimationMaroon.webm");
   };
 
   useEffect(() => {

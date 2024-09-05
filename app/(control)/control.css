@@ -1,9 +1,5 @@
 html {
-  background: radial-gradient(
-    ellipse at bottom,
-    rgb(86, 0, 90) 0%,
-    rgb(17, 0, 18) 100%
-  );
+  background: radial-gradient(ellipse at bottom, #a9575d 0%, #4b0c13 100%);
 }
 
 body {

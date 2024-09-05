@@ -4,7 +4,7 @@ import Image from "next/image";
 export default function SubContainer({ term, definition, t2Data }: any) {
   return (
     <div
-      className={`w-auto h-fit absolute flex items-center p-5 mx-5 rounded-lg bg-gradient-to-b from-[rgba(147,22,107,0.7)] to-[rgba(56,0,59,0.7)] transition duration-700 -translate-y-full ${
+      className={`w-auto h-fit absolute flex items-center p-5 mx-5 rounded-lg bg-gradient-to-b from-[#A9575D] to-[#4B0C13] transition duration-700 -translate-y-full ${
         term ? classes.showTable : ""
       } ${t2Data.showInfo && !term ? classes.showT2Info : ""}`}
     >

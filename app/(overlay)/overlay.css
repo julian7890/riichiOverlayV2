@@ -62,8 +62,8 @@ section {
 }
 
 .riichiMarker {
-  filter: drop-shadow(0px 0px 7px rgba(147, 22, 107, 1))
-    drop-shadow(0px 0px 7px rgba(147, 22, 107, 1));
+  filter: drop-shadow(0px 0px 7px #86353f) drop-shadow(0px 0px 7px #86353f)
+    drop-shadow(0px 0px 7px #86353f);
 }
 
 .destroyers {

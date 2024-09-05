@@ -9,7 +9,7 @@ export default async function HomePage() {
   matches.forEach((match) =>
     matchList.push(
       <Link href={`/edit/${match.id}`}>
-        <div key={match.id} className="py-4 text-sm hover:bg-indigo-500">
+        <div key={match.id} className="py-4 pl-2 text-sm hover:bg-indigo-500">
           {match.timestamp.toLocaleDateString("en-US", {
             weekday: "short",
             month: "numeric",

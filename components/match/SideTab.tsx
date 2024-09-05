@@ -67,12 +67,12 @@ export default function SideTab({ termsData, matchId }: any) {
 
   return (
     <div
-      className={`flex flex-wrap gap-2 absolute right-0 top-0 md:top-30 w-2/3 md:w-1/5 z-20 bg-[#56005a] rounded-l-xl transition ease-in-out duration-300 ${
+      className={`flex flex-wrap gap-2 absolute right-0 top-0 md:top-30 w-2/3 md:w-1/5 z-20 bg-[#a9575d] rounded-l-xl transition ease-in-out duration-300 ${
         showTab ? "" : "translate-x-full"
       }`}
     >
       <button
-        className="absolute w-fit bg-[#56005a] -translate-x-full rounded-l-xl p-4 pr-5 top-1 md:top-10 left-1"
+        className="absolute w-fit bg-[#a9575d] -translate-x-full rounded-l-xl p-4 pr-5 top-1 md:top-10 left-1"
         onClick={toggleTab}
       >
         Side Tab

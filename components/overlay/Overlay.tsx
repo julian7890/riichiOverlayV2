@@ -143,9 +143,12 @@ export default function Overlay(props: any) {
       >
         <div
           id="matchinfo"
-          className="h-fit flex items-center p-2 lg:p-5 rounded-lg bg-gradient-to-b from-[rgba(147,22,107,0.7)] to-[rgba(56,0,59,0.7)]"
+          className="h-fit flex items-center p-2 lg:p-5 rounded-lg bg-gradient-to-b from-[#A9575D] to-[#4B0C13]"
         >
-          <div id="winds" className="flex items-center gap-0 lg:gap-2 text-xl lg:text-6xl">
+          <div
+            id="winds"
+            className="flex items-center gap-0 lg:gap-2 text-xl lg:text-6xl"
+          >
             <div className={`p-1 ${overlayData.final ? "pl-8" : ""}`}>
               {overlayData.final
                 ? "FINAL SCORE"
@@ -200,7 +203,7 @@ export default function Overlay(props: any) {
           />
         </div>
 
-        <div className="dateinfo h-fit flex flex-col items-center px-1 lg:px-3 py-3 lg:py-5 rounded-lg bg-gradient-to-b to-[rgba(56,0,59,0.7)] from-[rgba(147,22,107,0.7)]">
+        <div className="dateinfo h-fit flex flex-col items-center px-1 lg:px-3 py-3 lg:py-5 rounded-lg bg-gradient-to-b from-[#A9575D] to-[#4B0C13]">
           <div className="session flex">
             <div className="flex flex-col">
               <div id="date" className="flex justify-center items-center gap-4">
@@ -224,13 +227,19 @@ export default function Overlay(props: any) {
                     <div className="flex text-lg lg:text-3xl gap-2">
                       <div className="flex items-center">
                         <div>Week</div>
-                        <div id="week" className="text-lg lg:text-3xl text-center px-2">
+                        <div
+                          id="week"
+                          className="text-lg lg:text-3xl text-center px-2"
+                        >
                           {overlayData.week}
                         </div>
                       </div>
                       <div className="flex items-center">
                         <div>Game</div>
-                        <div id="game" className="text-lg lg:text-3xl text-center px-2">
+                        <div
+                          id="game"
+                          className="text-lg lg:text-3xl text-center px-2"
+                        >
                           {overlayData.game}
                         </div>
                       </div>

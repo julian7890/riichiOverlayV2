@@ -88,6 +88,26 @@ model matches {
   t2Data          Json?     @default("{}")
 }
 
+model results {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  date      String
+  timestamp DateTime
+  table     Int
+  game      Int
+  playerE   String
+  playerN   String
+  playerS   String
+  playerW   String
+  pointsE   Int
+  pointsN   Int
+  pointsS   Int
+  pointsW   Int
+  teamE     String
+  teamN     String
+  teamS     String
+  teamW     String
+}
+
 model members {
   id String @id @default(auto()) @map("_id") @db.ObjectId
 }

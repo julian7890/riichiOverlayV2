@@ -67,7 +67,7 @@ export default function Riichi({ overlayData, changeData }: any) {
             width={400}
             height={400}
             alt="riichiTeam"
-            className={`absolute -translate-y-16 lg:-translate-y-24 ${
+            className={`absolute -translate-y-16 -translate-x-2 lg:-translate-y-24 ${
               riichiAnimation ? classes.logo : "opacity-0"
             }`}
           />

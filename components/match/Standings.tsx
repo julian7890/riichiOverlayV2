@@ -117,7 +117,9 @@ export default function Standings(props: any) {
         <td>{ranksConverter(ranks[i].rank)}</td>
         <td>{ranks[i].team}</td>
         <td>{ranks[i].score}</td>
-        <td className="hidden md:table-cell">{margin == 0 ? "-" : margin.toFixed(1)}</td>
+        <td className="hidden md:table-cell">
+          {margin == 0 ? "-" : margin.toFixed(1)}
+        </td>
         <td
           className={`${
             (ranks[i].gain as number) > 0 ? "text-green-700" : ""
@@ -135,7 +137,9 @@ export default function Standings(props: any) {
               }`
             : ""}
         </td>
-        <td className="hidden md:table-cell">{props.formData.final ? ranks[i].post : ""}</td>
+        <td className="hidden md:table-cell">
+          {props.formData.final ? ranks[i].post : ""}
+        </td>
         <td className="hidden md:table-cell">
           <div className="w-5/6 flex justify-between pl-5">
             {props.formData.final ? ranksConverter(ranks[i].newRank) : ""}
@@ -158,10 +162,19 @@ export default function Standings(props: any) {
 
   const updateTeamCurrent = async (ranks: any) => {
     for await (let team of ranks) {
-      team.game++
-      team.gain = 0;
-      team.rank = team.newRank;
-      team.score = team.post;
+      if (
+        [
+          props.formData.teamE,
+          props.formData.teamS,
+          props.formData.teamW,
+          props.formData.teamN,
+        ].includes(team.team)
+      ) {
+        team.game++;
+        team.gain = 0;
+        team.rank = team.newRank;
+        team.score = team.post;
+      }
     }
     setResult(ranks);
     setTimeout(() => {
@@ -175,10 +188,38 @@ export default function Standings(props: any) {
           body: JSON.stringify(team),
         });
         const updatedData = await res.json();
-        // console.log({ "Result Reflected": updatedData });
+        console.log(updatedData);
       } catch (error) {
         console.log(error);
       }
+    }
+
+    const gameData = {
+      date: props.formData.date,
+      timestamp: new Date(),
+      table: 1,
+      game: props.formData.game,
+      playerE: props.formData.playerE,
+      playerN: props.formData.playerN,
+      playerS: props.formData.playerS,
+      playerW: props.formData.playerW,
+      pointsE: props.formData.pointsE,
+      pointsN: props.formData.pointsN,
+      pointsS: props.formData.pointsS,
+      pointsW: props.formData.pointsW,
+      teamE: props.formData.teamE,
+      teamN: props.formData.teamN,
+      teamS: props.formData.teamS,
+      teamW: props.formData.teamW,
+    };
+    try {
+      const gameResult = await fetch("/api/result", {
+        method: "POST",
+        body: JSON.stringify(gameData),
+      });
+      console.log(gameResult);
+    } catch (error) {
+      console.log(error);
     }
   };
 

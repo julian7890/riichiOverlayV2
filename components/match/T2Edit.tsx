@@ -6,6 +6,13 @@ type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
 
 export default function T2Edit(props: any) {
   const [formData, setFormData] = useState(props.matchData);
+  const [result, setResult] = useState(props.teamsData);
+  const [applied, setApplied] = useState(false);
+  const ranks = result.sort((a: { score: number }, b: { score: number }) => {
+    return b.score - a.score;
+  });
+
+  console.log(formData);
 
   const inputHandler = (e: any) => {
     e.preventDefault();
@@ -105,6 +112,147 @@ export default function T2Edit(props: any) {
     updatePrisma(updateData);
   }, [formData.t2Data]);
 
+  const calcScore = (team: string) => {
+    const arr = [
+      formData.t2Data.pointsE,
+      formData.t2Data.pointsS,
+      formData.t2Data.pointsW,
+      formData.t2Data.pointsN,
+    ];
+    const adjustedArr = [];
+    for (let i = 0; i < arr.length; i++) {
+      adjustedArr.push(arr[i] + 4 - i);
+    }
+    const sort = adjustedArr.slice().sort((a, b) => {
+      return b - a;
+    });
+    const rank = adjustedArr.map((p) => {
+      return sort.indexOf(p) + 1;
+    });
+
+    const pointsConvert = (placement: number, points: number) => {
+      switch (placement) {
+        case 1:
+          return Math.round(((points - 30000) / 1000 + 50) * 10) / 10;
+        case 2:
+          return Math.round(((points - 30000) / 1000 + 10) * 10) / 10;
+        case 3:
+          return Math.round(((points - 30000) / 1000 - 10) * 10) / 10;
+        case 4:
+          return Math.round(((points - 30000) / 1000 - 30) * 10) / 10;
+      }
+    };
+
+    const finalScoreArr = [];
+    for (let i = 0; i < arr.length; i++) {
+      finalScoreArr.push(pointsConvert(rank[i], arr[i]));
+    }
+
+    switch (team) {
+      case formData.t2Data.teamE:
+        return finalScoreArr[0];
+      case formData.t2Data.teamS:
+        return finalScoreArr[1];
+      case formData.t2Data.teamW:
+        return finalScoreArr[2];
+      case formData.t2Data.teamN:
+        return finalScoreArr[3];
+      default:
+        return 0;
+    }
+  };
+
+  const updateTeamCurrent = async (ranks: any) => {
+    for await (let team of ranks) {
+      const score = calcScore(team.team);
+      team.gain = score;
+      team.post = team.score + score;
+      if (
+        [
+          formData.t2Data.teamE,
+          formData.t2Data.teamS,
+          formData.t2Data.teamW,
+          formData.t2Data.teamN,
+        ].includes(team.team)
+      ) {
+        const score = calcScore(team.team);
+        team.gain = score;
+        team.post = team.score + score;
+        team.game++;
+        team.gain = 0;
+        team.rank = team.newRank;
+        team.score = team.post;
+      }
+    }
+    setResult(ranks);
+
+    for await (let team of ranks) {
+      try {
+        const res = await fetch("/api/team", {
+          method: "POST",
+          body: JSON.stringify(team),
+        });
+        const updatedData = await res.json();
+        console.log(updatedData);
+      } catch (error) {
+        console.log(error);
+      }
+    }
+
+    const gameData = {
+      date: formData.date,
+      timestamp: new Date(),
+      table: 2,
+      game: formData.game,
+      playerE: formData.t2Data.playerE,
+      playerN: formData.t2Data.playerN,
+      playerS: formData.t2Data.playerS,
+      playerW: formData.t2Data.playerW,
+      pointsE: formData.t2Data.pointsE,
+      pointsN: formData.t2Data.pointsN,
+      pointsS: formData.t2Data.pointsS,
+      pointsW: formData.t2Data.pointsW,
+      teamE: formData.t2Data.teamE,
+      teamN: formData.t2Data.teamN,
+      teamS: formData.t2Data.teamS,
+      teamW: formData.t2Data.teamW,
+    };
+    try {
+      const gameResult = await fetch("/api/result", {
+        method: "POST",
+        body: JSON.stringify(gameData),
+      });
+      console.log(gameResult);
+    } catch (error) {
+      console.log(error);
+    }
+    setFormData((prevState: any) => ({
+      ...prevState,
+      t2Data: { ...prevState.t2Data, applied: true },
+    }));
+  };
+
+  const resetHandler = (e: any) => {
+    e.preventDefault();
+    if (
+      confirm("Are you sure you want to reset the match? (25,000 points All)")
+    ) {
+      const resetData = {
+        applied: false,
+        wind: "east",
+        round: 1,
+        pointsE: 25000,
+        pointsS: 25000,
+        pointsW: 25000,
+        pointsN: 25000,
+      };
+      setFormData((prevState: any) => ({
+        ...prevState,
+        t2Data: { ...prevState.t2Data, ...resetData },
+      }));
+    }
+  };
+
   return (
     <form className="w-full flex flex-col justify-around items-center">
       <div className="flex flex-col justify-around" id="matchDetails">
@@ -166,6 +314,13 @@ export default function T2Edit(props: any) {
             name="showInfo"
           >
             {formData.t2Data.showInfo ? "T2 Info Showing" : "Show T2 Info"}
+          </button>
+          <button
+            className={`${"bg-gray-700 text-gray-400 hover:bg-gray-600"}`}
+            onClick={resetHandler}
+            name="showInfo"
+          >
+            {`Reset Match`}
           </button>
         </div>
       </div>
@@ -349,6 +504,27 @@ export default function T2Edit(props: any) {
             <Button value={35000} onClick={setPointsAll} />
           </div> */}
         </div>
+        <button
+          disabled={formData.t2Data.applied}
+          className={` p-4 text-lg md:text-xl rounded-md mt-10 ${
+            formData.t2Data.applied
+              ? "bg-red-700/50 text-white/50"
+              : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+          }`}
+          onClick={(e) => {
+            e.preventDefault();
+            if (
+              confirm(
+                "Score and new ranks resulting from this match will be reflected."
+              )
+            ) {
+              updateTeamCurrent(ranks);
+            }
+          }}
+          name="applyResults"
+        >
+          {formData.t2Data.applied ? "Results Saved" : "Save Results"}
+        </button>
       </div>
     </form>
   );

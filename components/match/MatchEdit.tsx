@@ -13,6 +13,7 @@ export default function MatchEdit(props: any) {
   const router = useRouter();
 
   const [isCollapsed, setIsCollapsed] = useState(true);
+  const [showHelper, setShowHelper] = useState(false);
 
   const [selector, setSelector] = useState(0);
   const [formData, setFormData] = useState(props.matchData);
@@ -1384,7 +1385,28 @@ export default function MatchEdit(props: any) {
               <div className="w-14">Open</div>
               <div className="w-14">Riichi</div>
               <div className="w-14">Tenpai</div>
-              <div className="w-28">Waits</div>
+              <div className="relative w-28 pl-2 flex justify-center items-baseline gap-2">
+                Waits
+                <span>
+                  <Image
+                    src={"/resources/img/question.png"}
+                    width={15}
+                    height={15}
+                    alt="questionmark"
+                    className="opacity-70 hover:opacity-100"
+                    onMouseEnter={() => setShowHelper(true)}
+                    onMouseLeave={() => setShowHelper(false)}
+                  />
+                </span>
+                <div
+                  className={`${
+                    showHelper ? "visible" : "hidden"
+                  } absolute flex flex-col gap-2 bg-[#4b0c13] w-96 p-2 rounded-md bottom-5 left-24`}
+                >
+                  <div className="text-left">{`Indicate Waits/Dora with consecutive numbers followed by suit letter (ex. 369m)`}</div>
+                  <div className="text-left">{`Use * after a number to indicate non-winning tile (ex.3*69m)`}</div>
+                </div>
+              </div>
             </div>
 
             <div>

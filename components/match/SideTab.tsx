@@ -93,6 +93,21 @@ export default function SideTab({ termsData, matchId }: any) {
         >
           Open Controls Page
         </button>
+        <div>
+          <div className="flex justify-center text-2xl p-4 text-center">
+            Commentator Page
+          </div>
+          <button
+            className="w-full bg-[#4900ae] text-white hover:bg-[#4900ff]"
+            name="openCommentator"
+            onClick={(e) => {
+              e.preventDefault();
+              window.open(`/edit/${matchId}/commentator`, "_blank");
+            }}
+          >
+            Open Commentator Page
+          </button>
+        </div>
       </div>
     </div>
   );

@@ -1,0 +1,151 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import * as Realm from "realm-web";
+import CommentatorStandings from "@/components/match/CommentatorStandings";
+
+const {
+  BSON: { ObjectId },
+} = Realm;
+
+export default function CurrentPoints({ matchData, teamsData }: any) {
+  const [formData, setFormData] = useState(matchData);
+  const [changeData, setChangeData] = useState(null);
+
+  const app = new Realm.App({
+    id: process.env.NEXT_PUBLIC_REALM_APP_ID as string,
+  });
+
+  useEffect(() => {
+    const login = async () => {
+      await app.logIn(
+        Realm.Credentials.apiKey(process.env.NEXT_PUBLIC_MONGODB_API as string)
+      );
+
+      const mongodb = app?.currentUser?.mongoClient("Cluster0");
+      const collection: any = mongodb?.db("nLeagueV2").collection("matches");
+
+      const watch: any = await collection.watch({
+        ids: [new ObjectId(matchData.id)],
+      });
+
+      try {
+        for await (const change of watch) {
+          switch (change.operationType) {
+            case "insert": {
+              const { documentKey, fullDocument } = change;
+              console.log(`new document: ${documentKey}`, fullDocument);
+              break;
+            }
+            case "update": {
+              const changeData = change.updateDescription.updatedFields;
+
+              console.log(changeData);
+              setFormData(change.fullDocument);
+              break;
+            }
+            case "replace": {
+              const { documentKey, fullDocument } = change;
+              console.log(`replaced document: ${documentKey}`, fullDocument);
+              break;
+            }
+            case "delete": {
+              const { documentKey } = change;
+              console.log(`deleted document: ${documentKey}`);
+              break;
+            }
+          }
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
+    try {
+      login();
+    } catch (error) {
+      console.log(error);
+    }
+  }, []);
+
+  return (
+    <div>
+      <CommentatorStandings teamsData={teamsData} formData={formData} />
+      <div className="flex flex-col items-center justify-center">
+        <div className="text-2xl font-bold">CurrentPoints</div>
+        <div className="flex justify-around gap-4">
+          <div className="flex flex-col justify-center items-center">
+            <div className="text-xl font-bold">Table 1</div>
+            <div className="flex justify-center gap-2 p-2">
+              <div>{formData.wind.toUpperCase()}</div>
+              <div>{formData.round}</div>
+            </div>
+            <div className="grid grid-cols-4 text-center border-t border-l bg-white text-black border-white [&>*]:border-r [&>*]:border-b [&>*]:border-gray-400 [&>*]:p-1 [&>*]:flex [&>*]:items-center [&>*]:justify-center">
+              <div className="col-start-1 bg-slate-600 text-white"></div>
+              <div className="col-start-2 bg-slate-600 text-white font-bold">
+                Team
+              </div>
+              <div className="col-start-3 bg-slate-600 text-white font-bold">
+                Player
+              </div>
+              <div className="col-start-4 bg-slate-600 text-white font-bold">
+                Points
+              </div>
+              <div className="col-start-1">East</div>
+              <div>{formData.teamE}</div>
+              <div>{formData.playerE}</div>
+              <div>{formData.pointsE}</div>
+              <div className="col-start-1">South</div>
+              <div>{formData.teamS}</div>
+              <div>{formData.playerS}</div>
+              <div>{formData.pointsS}</div>
+              <div className="col-start-1">West</div>
+              <div>{formData.teamW}</div>
+              <div>{formData.playerW}</div>
+              <div>{formData.pointsW}</div>
+              <div className="col-start-1">North</div>
+              <div>{formData.teamN}</div>
+              <div>{formData.playerN}</div>
+              <div>{formData.pointsN}</div>
+            </div>
+          </div>
+          <div className="flex flex-col justify-center items-center">
+            <div className="text-xl font-bold">Table 2</div>
+            <div className="flex justify-center gap-2 p-2">
+              <div>{formData.t2Data.wind.toUpperCase()}</div>
+              <div>{formData.t2Data.round}</div>
+            </div>
+            <div className="grid grid-cols-4 text-center border-t border-l bg-white text-black border-white [&>*]:border-r [&>*]:border-b [&>*]:border-gray-400 [&>*]:p-1 [&>*]:flex [&>*]:items-center [&>*]:justify-center">
+              <div className="col-start-1 bg-slate-600 text-white font-bold"></div>
+              <div className="col-start-2 bg-slate-600 text-white font-bold">
+                Team
+              </div>
+              <div className="col-start-3 bg-slate-600 text-white font-bold">
+                Player
+              </div>
+              <div className="col-start-4 bg-slate-600 text-white font-bold">
+                Points
+              </div>
+              <div className="col-start-1">East</div>
+              <div>{formData.t2Data.teamE}</div>
+              <div>{formData.t2Data.playerE}</div>
+              <div>{formData.t2Data.pointsE}</div>
+              <div className="col-start-1">South</div>
+              <div>{formData.t2Data.teamS}</div>
+              <div>{formData.t2Data.playerS}</div>
+              <div>{formData.t2Data.pointsS}</div>
+              <div className="col-start-1">West</div>
+              <div>{formData.t2Data.teamW}</div>
+              <div>{formData.t2Data.playerW}</div>
+              <div>{formData.t2Data.pointsW}</div>
+              <div className="col-start-1">North</div>
+              <div>{formData.t2Data.teamN}</div>
+              <div>{formData.t2Data.playerN}</div>
+              <div>{formData.t2Data.pointsN}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

@@ -1385,7 +1385,7 @@ export default function MatchEdit(props: any) {
               <div className="w-14">Open</div>
               <div className="w-14">Riichi</div>
               <div className="w-14">Tenpai</div>
-              <div className="relative w-28 pl-2 flex justify-center items-baseline gap-2">
+              <div className="relative w-28 pl-2 flex justify-center items-center gap-2">
                 Waits
                 <span>
                   <Image

@@ -11,10 +11,10 @@ const matchSchema = new mongoose.Schema({
   commentator: String,
   wind: {
     type: String,
-    default: 'east'
+    default: "east",
   },
   round: Number,
-  kyotaku: {type: Number, default: 0},
+  kyotaku: { type: Number, default: 0 },
   honba: Number,
   honbaPoints: Number,
   kiriage: String,
@@ -111,6 +111,6 @@ const matchSchema = new mongoose.Schema({
   },
 });
 
-const Match = mongoose.model("Match", matchSchema);
+const Match = mongoose.models.Match || mongoose.model("Match", matchSchema);
 
 module.exports = Match;

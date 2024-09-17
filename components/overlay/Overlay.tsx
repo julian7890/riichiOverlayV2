@@ -207,12 +207,22 @@ export default function Overlay(props: any) {
           <div className="session flex">
             <div className="flex flex-col">
               <div id="date" className="flex justify-center items-center gap-4">
-                <div className="flex items-center">
-                  <div className="nLeagueLogo-container w-14 lg:w-28">
+                <div className="flex items-center w-64">
+                  <div>
+                    <Image
+                      src="/resources/img/riichiCitylogo.png"
+                      width={400}
+                      height={400}
+                      alt="Riichi City logo"
+                      className="w-auto h-auto"
+                      priority
+                    />
+                  </div>
+                  <div className="nLeagueLogo-container">
                     <Image
                       src="/resources/img/N-league.png"
-                      width={100}
-                      height={100}
+                      width={400}
+                      height={400}
                       alt="nLeague logo"
                       className="w-auto h-auto"
                       priority

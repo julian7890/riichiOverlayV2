@@ -231,10 +231,10 @@ export default function Overlay(props: any) {
                       priority
                     />
                   </div>
-                  <div className="text-2xl">&times;</div>
+                  <div className="text-3xl p-4">&times;</div>
                   <div>
                     <Image
-                      src="/resources/img/riichiCitylogo_raw.png"
+                      src="/resources/img/riichiCityLogoRaw.png"
                       width={400}
                       height={400}
                       alt="Riichi City logo"

@@ -141,9 +141,10 @@ export default function Overlay(props: any) {
           overlayData.matchInfoHidden ? "fadeup" : ""
         }`}
       >
+        {/* bg-gradient-to-b from-[#A9575D] to-[#4B0C13] */}
         <div
           id="matchinfo"
-          className="h-fit flex items-center p-2 lg:p-5 rounded-lg bg-gradient-to-b from-[#A9575D] to-[#4B0C13]"
+          className="h-fit flex items-center p-2 px-4 m-2 rounded-lg bg-black/50"
         >
           <div
             id="winds"
@@ -163,16 +164,28 @@ export default function Overlay(props: any) {
           </div>
           <div className="bonus">
             <div id="kyotaku" className="flex items-center p-1">
-              <div className="w-28 lg:w-56">
-                <Image src={kyotaku} width={300} height={300} alt={"Kyotaku"} />
+              <div className="w-28 lg:w-40">
+                <Image
+                  src={kyotaku}
+                  width={300}
+                  height={300}
+                  alt={"Kyotaku"}
+                  className="h-12"
+                />
               </div>
               <div className="text-xl lg:text-4xl" id="kyotaku">
                 {overlayData.kyotaku}
               </div>
             </div>
             <div id="honba" className="flex items-center p-1">
-              <div className="w-28 lg:w-56">
-                <Image src={honba} width={300} height={300} alt={"Honba"} />
+              <div className="w-28 lg:w-40">
+                <Image
+                  src={honba}
+                  width={300}
+                  height={300}
+                  alt={"Honba"}
+                  className="h-12"
+                />
               </div>
               <div className="text-xl lg:text-4xl" id="honba">
                 {overlayData.honba}
@@ -202,28 +215,29 @@ export default function Overlay(props: any) {
             t2Data={overlayData.t2Data}
           />
         </div>
-
-        <div className="dateinfo h-fit flex flex-col items-center px-1 lg:px-3 py-3 lg:py-5 rounded-lg bg-gradient-to-b from-[#A9575D] to-[#4B0C13]">
+        {/* bg-gradient-to-b from-[#A9575D]/80 to-[#4B0C13]/80 */}
+        <div className="dateinfo h-fit flex flex-col items-center px-3 py-3 rounded-lg">
           <div className="session flex">
             <div className="flex flex-col">
               <div id="date" className="flex justify-center items-center gap-4">
                 <div className="flex items-center w-64">
-                  <div>
-                    <Image
-                      src="/resources/img/riichiCitylogo.png"
-                      width={400}
-                      height={400}
-                      alt="Riichi City logo"
-                      className="w-auto h-auto"
-                      priority
-                    />
-                  </div>
                   <div className="nLeagueLogo-container">
                     <Image
                       src="/resources/img/N-league.png"
                       width={400}
                       height={400}
                       alt="nLeague logo"
+                      className="w-auto h-auto"
+                      priority
+                    />
+                  </div>
+                  <div className="text-2xl">&times;</div>
+                  <div>
+                    <Image
+                      src="/resources/img/riichiCitylogo.png"
+                      width={400}
+                      height={400}
+                      alt="Riichi City logo"
                       className="w-auto h-auto"
                       priority
                     />
@@ -258,6 +272,18 @@ export default function Overlay(props: any) {
                     ""
                   )}
                 </div>
+                {/* <div className="flex items-center w-32">
+                  <div>
+                    <Image
+                      src="/resources/img/riichiCitylogo.png"
+                      width={400}
+                      height={400}
+                      alt="Riichi City logo"
+                      className="w-auto h-auto"
+                      priority
+                    />
+                  </div>
+                </div> */}
               </div>
             </div>
           </div>

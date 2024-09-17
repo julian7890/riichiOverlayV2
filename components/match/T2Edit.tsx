@@ -505,12 +505,21 @@ export default function T2Edit(props: any) {
           </div> */}
         </div>
         <button
-          disabled={formData.t2Data.applied}
+          disabled={
+            formData.t2Data.applied ||
+            formData.t2Data.wind !== "south" ||
+            formData.t2Data.round !== 4
+          }
           className={` p-4 text-lg md:text-xl rounded-md mt-10 ${
             formData.t2Data.applied
               ? "bg-red-700/50 text-white/50"
               : "bg-gray-700 text-gray-400 hover:bg-gray-600"
-          }`}
+          }
+        ${
+          formData.t2Data.wind !== "south" || formData.t2Data.round !== 4
+            ? "pointer-events-none hidden"
+            : ""
+        }`}
           onClick={(e) => {
             e.preventDefault();
             if (

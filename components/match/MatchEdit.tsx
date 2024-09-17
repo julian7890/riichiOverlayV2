@@ -2184,7 +2184,7 @@ export default function MatchEdit(props: any) {
             </div>
             <div className="flex flex-col gap-6 w-3/4 justify-center items-center">
               <div className="h-inherit text-center pt-2 text-nowrap">
-                <span className="text-red-400 text-2xl">
+                <span className="text-orange-400 drop-shadow-lg text-2xl">
                   {errorMessage} &#8203;
                 </span>
                 <span className="text-white text-2xl">

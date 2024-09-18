@@ -8,11 +8,11 @@ const resetTeams = async () => {
     const result = await prisma.teams.update({
       where: { id: team.id },
       data: {
-        game: 0,
-        score: 0,
+        // game: 0,
+        // score: 0,
         post: 0,
-        rank: 0,
-        newRank: 0,
+        // rank: 0,
+        // newRank: 0,
         gain: 0,
       },
     });

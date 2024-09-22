@@ -324,6 +324,8 @@ export default function Overlay(props: any) {
             rankData={ranks.find(
               (team: { team: any }) => team.team == overlayData.teamE
             )}
+            chombo={overlayData.chombo[0]}
+            late={overlayData.late[0]}
           />
           <PlayerCard
             team={overlayData.teamS}
@@ -338,6 +340,8 @@ export default function Overlay(props: any) {
             rankData={ranks.find(
               (team: { team: any }) => team.team == overlayData.teamS
             )}
+            chombo={overlayData.chombo[1]}
+            late={overlayData.late[1]}
           />
           <PlayerCard
             team={overlayData.teamW}
@@ -352,6 +356,8 @@ export default function Overlay(props: any) {
             rankData={ranks.find(
               (team: { team: any }) => team.team == overlayData.teamW
             )}
+            chombo={overlayData.chombo[2]}
+            late={overlayData.late[2]}
           />
           <PlayerCard
             team={overlayData.teamN}
@@ -366,6 +372,8 @@ export default function Overlay(props: any) {
             rankData={ranks.find(
               (team: { team: any }) => team.team == overlayData.teamN
             )}
+            chombo={overlayData.chombo[3]}
+            late={overlayData.late[3]}
           />
         </div>
       </div>

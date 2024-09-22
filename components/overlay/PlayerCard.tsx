@@ -199,6 +199,26 @@ export default function PlayerCard(props: any) {
         </div>
         <div className="infoContainer">
           <div className={`info relative flex flex-col w-36 lg:w-[19rem]`}>
+            <div className="absolute flex gap-2 top-10 left-2 text-3xl text-red-500">
+              <div>
+                {props.chombo > 1 ? (
+                  <div>C{props.chombo}</div>
+                ) : props.chombo ? (
+                  <div>C</div>
+                ) : (
+                  ""
+                )}
+              </div>
+              <div>
+                {props.late > 1 ? (
+                  <div>L{props.late}</div>
+                ) : props.late ? (
+                  <div>L</div>
+                ) : (
+                  ""
+                )}
+              </div>
+            </div>
             <div className={`waitsPL relative`}>
               <div className="absolute -bottom-16 lg:-bottom-32 w-full h-36 lg:h-72 ml-4 overflow-hidden">
                 <div

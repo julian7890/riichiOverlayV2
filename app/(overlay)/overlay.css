@@ -69,7 +69,7 @@ section {
 .destroyers {
   position: absolute;
   opacity: 0.6;
-  min-width: 150%;
+  min-width: 160%;
   /* transform: scale(1.5); */
 }
 
@@ -80,7 +80,6 @@ section {
     rgba(10, 0, 117, 0)
   );
 }
-
 .theperegrinefalkans {
   position: absolute;
   min-width: 130%;

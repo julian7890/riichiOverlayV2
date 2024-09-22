@@ -62,11 +62,9 @@ model matches {
   pointsS         Int
   pointsW         Int
   bonus           Int[]     @default([0, 0, 0, 0])
+  chombo          Int[]     @default([0, 0, 0, 0])
+  late            Int[]     @default([0, 0, 0, 0])
   riichi          Boolean[] @default([false, false, false, false])
-  // riichiE         Boolean   @default(false)
-  // riichiN         Boolean   @default(false)
-  // riichiS         Boolean   @default(false)
-  // riichiW         Boolean   @default(false)
   round           Int       @default(1)
   standing        Boolean   @default(false)
   teamE           String

@@ -31,6 +31,13 @@ export default function Riichi({ overlayData, changeData }: any) {
   };
 
   useEffect(() => {
+    if (overlayData.mute) {
+      sound.mute(true);
+      openRiichi.mute(true);
+    } else {
+      sound.mute(false);
+      openRiichi.mute(false);
+    }
     if (changeData?.[`riichi.0`]) {
       setRiichiTeam(overlayData.teamE);
       animate();

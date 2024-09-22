@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Standings from "./Standings";
 import SideTab from "./SideTab";
+import Penalty from "./Penalty";
 
 type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
 
@@ -14,6 +15,7 @@ export default function MatchEdit(props: any) {
 
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [showHelper, setShowHelper] = useState(false);
+  const [showPenalty, setShowPenalty] = useState(false);
 
   const [selector, setSelector] = useState(0);
   const [formData, setFormData] = useState(props.matchData);
@@ -87,6 +89,46 @@ export default function MatchEdit(props: any) {
         [fieldName]: false,
       }));
     }
+  };
+
+  const chomboHandler = (e: any) => {
+    e.preventDefault();
+    const fieldName = e.target.name;
+    const position = fieldName.at(-1);
+
+    const indexArr = ["E", "S", "W", "N"];
+    const index = indexArr.indexOf(position);
+    const newChombo = formData.chombo.map((current: number, i: number) => {
+      if (i === index) {
+        return +e.target.value;
+      } else {
+        return current;
+      }
+    });
+    setFormData((prevState: any) => ({
+      ...prevState,
+      chombo: newChombo,
+    }));
+  };
+
+  const lateHandler = (e: any) => {
+    e.preventDefault();
+    const fieldName = e.target.name;
+    const position = fieldName.at(-1);
+
+    const indexArr = ["E", "S", "W", "N"];
+    const index = indexArr.indexOf(position);
+    const newLate = formData.late.map((current: number, i: number) => {
+      if (i === index) {
+        return +e.target.value;
+      } else {
+        return current;
+      }
+    });
+    setFormData((prevState: any) => ({
+      ...prevState,
+      late: newLate,
+    }));
   };
 
   const openRiichiHandler = (e: any) => {
@@ -965,6 +1007,11 @@ export default function MatchEdit(props: any) {
     });
   };
 
+  const penaltyHandler = (e: any) => {
+    e.preventDefault();
+    setShowPenalty(!showPenalty);
+  };
+
   const resetHandler = (e: any) => {
     e.preventDefault();
     if (
@@ -997,6 +1044,8 @@ export default function MatchEdit(props: any) {
         waitsW: "",
         waitsN: "",
         bonus: [0, 0, 0, 0],
+        chombo: [0, 0, 0, 0],
+        late: [0, 0, 0, 0],
       };
       setFormData((prevState: any) => ({
         ...prevState,
@@ -1311,6 +1360,13 @@ export default function MatchEdit(props: any) {
               name="mute"
             >
               {formData.mute ? "Muted" : "Mute"}
+            </button>
+            <button
+              className="bg-gray-700 text-gray-400 hover:bg-gray-600"
+              onClick={penaltyHandler}
+              name="penalty"
+            >
+              Penalty
             </button>
             <button
               className="bg-gray-700 text-gray-400 hover:bg-gray-600"
@@ -2205,6 +2261,15 @@ export default function MatchEdit(props: any) {
           onToggleHandler={toggleHandler}
           onApplyResult={applyResult}
         />
+        <div className={`${showPenalty ? "" : "hidden"}`}>
+          <Penalty
+            formData={formData}
+            chomboHandler={chomboHandler}
+            lateHandler={lateHandler}
+            penaltyHandler={penaltyHandler}
+            table={1}
+          />
+        </div>
       </div>
     </form>
   );

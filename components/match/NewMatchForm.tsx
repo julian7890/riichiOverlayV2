@@ -38,6 +38,8 @@ export default function NewMatchForm(props: any) {
     teamN: "",
     playerN: "",
     pointsN: 25000,
+    chombo: [0, 0, 0, 0],
+    late: [0, 0, 0, 0],
     t2Data: {
       wind: "east",
       round: 1,
@@ -46,6 +48,8 @@ export default function NewMatchForm(props: any) {
       pointsS: 25000,
       pointsW: 25000,
       pointsN: 25000,
+      chombo: [0, 0, 0, 0],
+      late: [0, 0, 0, 0],
     },
   });
 

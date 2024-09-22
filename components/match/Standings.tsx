@@ -74,13 +74,29 @@ export default function Standings(props: any) {
 
     switch (team) {
       case props.formData.teamE:
-        return finalScoreArr[0];
+        return (
+          finalScoreArr[0]! -
+          props.formData.chombo[0] * 20 -
+          props.formData.late[0] * 20
+        );
       case props.formData.teamS:
-        return finalScoreArr[1];
+        return (
+          finalScoreArr[1]! -
+          props.formData.chombo[1] * 20 -
+          props.formData.late[1] * 20
+        );
       case props.formData.teamW:
-        return finalScoreArr[2];
+        return (
+          finalScoreArr[2]! -
+          props.formData.chombo[2] * 20 -
+          props.formData.late[2] * 20
+        );
       case props.formData.teamN:
-        return finalScoreArr[3];
+        return (
+          finalScoreArr[3]! -
+          props.formData.chombo[3] * 20 -
+          props.formData.late[3] * 20
+        );
       default:
         return 0;
     }

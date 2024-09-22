@@ -1,18 +1,67 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Penalty from "./Penalty";
 
 type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
 
 export default function T2Edit(props: any) {
   const [formData, setFormData] = useState(props.matchData);
   const [result, setResult] = useState(props.teamsData);
+  const [showPenalty, setShowPenalty] = useState(false);
   const [applied, setApplied] = useState(false);
   const ranks = result.sort((a: { score: number }, b: { score: number }) => {
     return b.score - a.score;
   });
 
   console.log(formData);
+
+  const penaltyHandler = (e: any) => {
+    e.preventDefault();
+    setShowPenalty(!showPenalty);
+  };
+
+  const chomboHandler = (e: any) => {
+    e.preventDefault();
+    const fieldName = e.target.name;
+    const position = fieldName.at(-1);
+
+    const indexArr = ["E", "S", "W", "N"];
+    const index = indexArr.indexOf(position);
+    const newChombo = formData.t2Data.chombo.map(
+      (current: number, i: number) => {
+        if (i === index) {
+          return +e.target.value;
+        } else {
+          return current;
+        }
+      }
+    );
+    setFormData((prevState: any) => ({
+      ...prevState,
+      t2Data: { ...prevState.t2Data, chombo: newChombo },
+    }));
+  };
+
+  const lateHandler = (e: any) => {
+    e.preventDefault();
+    const fieldName = e.target.name;
+    const position = fieldName.at(-1);
+
+    const indexArr = ["E", "S", "W", "N"];
+    const index = indexArr.indexOf(position);
+    const newLate = formData.t2Data.late.map((current: number, i: number) => {
+      if (i === index) {
+        return +e.target.value;
+      } else {
+        return current;
+      }
+    });
+    setFormData((prevState: any) => ({
+      ...prevState,
+      t2Data: { ...prevState.t2Data, late: newLate },
+    }));
+  };
 
   const inputHandler = (e: any) => {
     e.preventDefault();
@@ -150,13 +199,29 @@ export default function T2Edit(props: any) {
 
     switch (team) {
       case formData.t2Data.teamE:
-        return finalScoreArr[0];
+        return (
+          finalScoreArr[0]! -
+          props.formData.t2Data.chombo[0] * 20 -
+          props.formData.t2Data.late[0] * 20
+        );
       case formData.t2Data.teamS:
-        return finalScoreArr[1];
+        return (
+          finalScoreArr[1]! -
+          props.formData.t2Data.chombo[1] * 20 -
+          props.formData.t2Data.late[1] * 20
+        );
       case formData.t2Data.teamW:
-        return finalScoreArr[2];
+        return (
+          finalScoreArr[2]! -
+          props.formData.t2Data.chombo[2] * 20 -
+          props.formData.t2Data.late[2] * 20
+        );
       case formData.t2Data.teamN:
-        return finalScoreArr[3];
+        return (
+          finalScoreArr[3]! -
+          props.formData.t2Data.chombo[3] * 20 -
+          props.formData.t2Data.late[3] * 20
+        );
       default:
         return 0;
     }
@@ -245,6 +310,8 @@ export default function T2Edit(props: any) {
         pointsS: 25000,
         pointsW: 25000,
         pointsN: 25000,
+        chombo: [0, 0, 0, 0],
+        late: [0, 0, 0, 0],
       };
       setFormData((prevState: any) => ({
         ...prevState,
@@ -314,6 +381,13 @@ export default function T2Edit(props: any) {
             name="showInfo"
           >
             {formData.t2Data.showInfo ? "T2 Info Showing" : "Show T2 Info"}
+          </button>
+          <button
+            className="bg-gray-700 text-gray-400 hover:bg-gray-600"
+            onClick={penaltyHandler}
+            name="penalty"
+          >
+            Penalty
           </button>
           <button
             className={`${"bg-gray-700 text-gray-400 hover:bg-gray-600"}`}
@@ -534,6 +608,15 @@ export default function T2Edit(props: any) {
         >
           {formData.t2Data.applied ? "Results Saved" : "Save Results"}
         </button>
+      </div>
+      <div className={`${showPenalty ? "" : "hidden"}`}>
+        <Penalty
+          formData={formData}
+          chomboHandler={chomboHandler}
+          lateHandler={lateHandler}
+          penaltyHandler={penaltyHandler}
+          table={2}
+        />
       </div>
     </form>
   );

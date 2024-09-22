@@ -38,7 +38,7 @@ export default function CurrentPoints({ matchData, teamsData }: any) {
               break;
             }
             case "update": {
-              const changeData = change.updateDescription.updatedFields;
+              const changeData = await change.updateDescription.updatedFields;
 
               console.log(changeData);
               setFormData(change.fullDocument);
@@ -93,19 +93,91 @@ export default function CurrentPoints({ matchData, teamsData }: any) {
               </div>
               <div className="col-start-1">East</div>
               <div>{formData.teamE}</div>
-              <div>{formData.playerE}</div>
+              <div className="flex">
+                {formData.playerE}
+                <div className="flex text-red-700 font-bold">
+                  {formData.chombo[0] > 1 ? (
+                    <div>&copy;{formData.chombo[0]}</div>
+                  ) : formData.chombo[0] ? (
+                    <div>&copy;</div>
+                  ) : (
+                    ""
+                  )}
+                  {formData.late[0] > 1 ? (
+                    <div>L{formData.late[0]}</div>
+                  ) : formData.late[0] ? (
+                    <div>L</div>
+                  ) : (
+                    ""
+                  )}
+                </div>
+              </div>
               <div>{formData.pointsE}</div>
               <div className="col-start-1">South</div>
               <div>{formData.teamS}</div>
-              <div>{formData.playerS}</div>
+              <div className="flex">
+                {formData.playerS}
+                <div className="flex text-red-700 font-bold">
+                  {formData.chombo[1] > 1 ? (
+                    <div>&copy;{formData.chombo[1]}</div>
+                  ) : formData.chombo[1] ? (
+                    <div>&copy;</div>
+                  ) : (
+                    ""
+                  )}
+                  {formData.late[1] > 1 ? (
+                    <div>L{formData.late[1]}</div>
+                  ) : formData.late[1] ? (
+                    <div>L</div>
+                  ) : (
+                    ""
+                  )}
+                </div>
+              </div>
               <div>{formData.pointsS}</div>
               <div className="col-start-1">West</div>
               <div>{formData.teamW}</div>
-              <div>{formData.playerW}</div>
+              <div className="flex">
+                {formData.playerW}
+                <div className="flex text-red-700 font-bold">
+                  {formData.chombo[2] > 1 ? (
+                    <div>&copy;{formData.chombo[2]}</div>
+                  ) : formData.chombo[2] ? (
+                    <div>&copy;</div>
+                  ) : (
+                    ""
+                  )}
+                  {formData.late[2] > 1 ? (
+                    <div>L{formData.late[2]}</div>
+                  ) : formData.late[2] ? (
+                    <div>L</div>
+                  ) : (
+                    ""
+                  )}
+                </div>
+              </div>
               <div>{formData.pointsW}</div>
               <div className="col-start-1">North</div>
               <div>{formData.teamN}</div>
-              <div>{formData.playerN}</div>
+              <div className="flex">
+                {formData.playerN}
+                <div className="flex text-red-700 font-bold">
+                  {formData.chombo[3] > 1 ? (
+                    <div>&copy;{formData.chombo[3]}</div>
+                  ) : formData.chombo[3] ? (
+                    <div>&copy;</div>
+                  ) : (
+                    ""
+                  )}
+                  {formData.late[3] > 1 ? (
+                    <div>L{formData.late[3]}</div>
+                  ) : formData.late[3] ? (
+                    <div>L</div>
+                  ) : (
+                    ""
+                  )}
+                </div>
+              </div>
               <div>{formData.pointsN}</div>
             </div>
           </div>
@@ -128,19 +200,91 @@ export default function CurrentPoints({ matchData, teamsData }: any) {
               </div>
               <div className="col-start-1">East</div>
               <div>{formData.t2Data.teamE}</div>
-              <div>{formData.t2Data.playerE}</div>
+              <div className="flex">
+                {formData.t2Data.playerE}
+                <div className="flex text-red-700 font-bold">
+                  {formData.t2Data.chombo[0] > 1 ? (
+                    <div>&copy;{formData.t2Data.chombo[0]}</div>
+                  ) : formData.t2Data.chombo[0] ? (
+                    <div>&copy;</div>
+                  ) : (
+                    ""
+                  )}
+                  {formData.t2Data.late[0] > 1 ? (
+                    <div>L{formData.t2Data.late[0]}</div>
+                  ) : formData.t2Data.late[0] ? (
+                    <div>L</div>
+                  ) : (
+                    ""
+                  )}
+                </div>
+              </div>
               <div>{formData.t2Data.pointsE}</div>
               <div className="col-start-1">South</div>
               <div>{formData.t2Data.teamS}</div>
-              <div>{formData.t2Data.playerS}</div>
+              <div className="flex">
+                {formData.t2Data.playerS}
+                <div className="flex text-red-700 font-bold">
+                  {formData.t2Data.chombo[1] > 1 ? (
+                    <div>&copy;{formData.t2Data.chombo[1]}</div>
+                  ) : formData.t2Data.chombo[1] ? (
+                    <div>&copy;</div>
+                  ) : (
+                    ""
+                  )}
+                  {formData.t2Data.late[1] > 1 ? (
+                    <div>L{formData.t2Data.late[1]}</div>
+                  ) : formData.t2Data.late[1] ? (
+                    <div>L</div>
+                  ) : (
+                    ""
+                  )}
+                </div>
+              </div>
               <div>{formData.t2Data.pointsS}</div>
               <div className="col-start-1">West</div>
               <div>{formData.t2Data.teamW}</div>
-              <div>{formData.t2Data.playerW}</div>
+              <div className="flex">
+                {formData.t2Data.playerW}
+                <div className="flex text-red-700 font-bold">
+                  {formData.t2Data.chombo[2] > 1 ? (
+                    <div>&copy;{formData.t2Data.chombo[2]}</div>
+                  ) : formData.t2Data.chombo[2] ? (
+                    <div>&copy;</div>
+                  ) : (
+                    ""
+                  )}
+                  {formData.t2Data.late[2] > 1 ? (
+                    <div>L{formData.t2Data.late[2]}</div>
+                  ) : formData.t2Data.late[2] ? (
+                    <div>L</div>
+                  ) : (
+                    ""
+                  )}
+                </div>
+              </div>
               <div>{formData.t2Data.pointsW}</div>
               <div className="col-start-1">North</div>
               <div>{formData.t2Data.teamN}</div>
-              <div>{formData.t2Data.playerN}</div>
+              <div className="flex">
+                {formData.t2Data.playerN}{" "}
+                <div className="flex text-red-700 font-bold">
+                  {formData.t2Data.chombo[3] > 1 ? (
+                    <div>&copy;{formData.t2Data.chombo[3]}</div>
+                  ) : formData.t2Data.chombo[3] ? (
+                    <div>&copy;</div>
+                  ) : (
+                    ""
+                  )}
+                  {formData.t2Data.late[3] > 1 ? (
+                    <div>L{formData.t2Data.late[3]}</div>
+                  ) : formData.t2Data.late[3] ? (
+                    <div>L</div>
+                  ) : (
+                    ""
+                  )}
+                </div>
+              </div>
               <div>{formData.t2Data.pointsN}</div>
             </div>
           </div>

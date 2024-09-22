@@ -76,10 +76,10 @@ model matches {
   tenpaiS         Boolean?  @default(false)
   tenpaiW         Boolean?  @default(false)
   timestamp       DateTime
-  waitsE          String?
-  waitsN          String?
-  waitsS          String?
-  waitsW          String?
+  waitsE          String    @default("")
+  waitsN          String    @default("")
+  waitsS          String    @default("")
+  waitsW          String    @default("")
   week            Int
   wind            String    @default("east")
   term            Json?

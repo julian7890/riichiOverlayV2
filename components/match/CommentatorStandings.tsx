@@ -41,7 +41,9 @@ export default function Standings(props: any) {
   const calcScore = (
     arr: Array<number>,
     teamArr: Array<string>,
-    team: string
+    team: string,
+    chombo: Array<number>,
+    late: Array<number>
   ) => {
     const adjustedArr = [];
     for (let i = 0; i < arr.length; i++) {
@@ -74,13 +76,13 @@ export default function Standings(props: any) {
 
     switch (team) {
       case teamArr[0]:
-        return finalScoreArr[0];
+        return finalScoreArr[0]! - chombo[0] * 20 - late[0] * 20;
       case teamArr[1]:
-        return finalScoreArr[1];
+        return finalScoreArr[1]! - chombo[1] * 20 - late[1] * 20;
       case teamArr[2]:
-        return finalScoreArr[2];
+        return finalScoreArr[2]! - chombo[2] * 20 - late[2] * 20;
       case teamArr[3]:
-        return finalScoreArr[3];
+        return finalScoreArr[3]! - chombo[3] * 20 - late[3] * 20;
       default:
         return 0;
     }
@@ -92,7 +94,9 @@ export default function Standings(props: any) {
         const score = calcScore(
           [form.pointsE, form.pointsS, form.pointsW, form.pointsN],
           [form.teamE, form.teamS, form.teamW, form.teamN],
-          t.team
+          t.team,
+          form.chombo,
+          form.late
         );
 
         t.gain = score;
@@ -113,7 +117,9 @@ export default function Standings(props: any) {
             form.t2Data.teamW,
             form.t2Data.teamN,
           ],
-          t.team
+          t.team,
+          form.t2Data.chombo,
+          form.t2Data.late
         );
         t.gain = scoreT2;
         t.post = t.score + scoreT2;

@@ -11,13 +11,13 @@ const ReactPlayer = dynamic(() => import("react-player/lazy"), { ssr: false });
 export default function Riichi({ overlayData, changeData }: any) {
   // console.log(changeData);
   const [videoUrl, setVideoUrl] = useState(
-    "/resources/vid/RiichiAnimationMaroon.webm"
+    "/resources/vid/RiichiAnimationNewNoAudio.webm"
   );
   const [riichiAnimation, setRiichiAnimation] = useState(false);
   const [riichiTeam, setRiichiTeam] = useState(null);
   const riichiRef = useRef<Player>(null);
 
-  const sound = new Howl({ src: ["/resources/se/riichiSE3.mp3"] });
+  const sound = new Howl({ src: ["/resources/se/riichiSE4.mp3"] });
   const openRiichi = new Howl({ src: ["/resources/se/openRiichiSE.wav"] });
 
   const animate = () => {
@@ -27,7 +27,7 @@ export default function Riichi({ overlayData, changeData }: any) {
 
   const reset = () => {
     setRiichiAnimation(false);
-    setVideoUrl("/resources/vid/RiichiAnimationMaroon.webm");
+    setVideoUrl("/resources/vid/RiichiAnimationNewNoAudio.webm");
   };
 
   useEffect(() => {

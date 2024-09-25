@@ -229,7 +229,7 @@ export default function Overlay(props: any) {
                   <div className="text-3xl p-4">&times;</div>
                   <div>
                     <Image
-                      src="/resources/img/riichiCityLogoRaw.png"
+                      src="/resources/img/riichiCityLogoEN.png"
                       width={400}
                       height={400}
                       alt="Riichi City logo"

@@ -139,7 +139,7 @@ export default function Overlay(props: any) {
         {/* bg-gradient-to-b from-[#A9575D] to-[#4B0C13] */}
         <div
           id="matchinfo"
-          className="h-fit flex items-center p-2 px-4 m-2 rounded-lg bg-black/50"
+          className="h-fit flex items-center p-2 px-4 m-4 rounded-lg bg-black/50"
         >
           <div
             id="winds"
@@ -211,37 +211,24 @@ export default function Overlay(props: any) {
           />
         </div>
         {/* bg-gradient-to-b from-[#A9575D]/80 to-[#4B0C13]/80 */}
-        <div className="dateinfo h-fit flex flex-col items-center px-3 py-3 rounded-lg">
+        <div className="dateinfo h-fit flex flex-col items-center px-3 py-1 m-4 rounded-lg bg-black/50">
           <div className="session flex">
             <div className="flex flex-col">
-              <div id="date" className="flex justify-center items-center gap-4">
+              <div id="date" className="flex justify-center items-center">
                 <div className="flex items-center w-64">
-                  <div className="nLeagueLogo-container">
-                    <Image
-                      src="/resources/img/N-league.png"
-                      width={400}
-                      height={400}
-                      alt="nLeague logo"
-                      className="w-auto h-auto"
-                      priority
-                    />
-                  </div>
-                  <div className="text-3xl p-4">&times;</div>
                   <div>
                     <Image
                       src="/resources/img/riichiCityLogoEN.png"
                       width={400}
                       height={400}
                       alt="Riichi City logo"
-                      className="w-auto h-auto"
+                      className="w-auto h-auto px-6"
                       priority
                     />
                   </div>
                 </div>
                 <div>
-                  <div className="text-2xl lg:text-5xl tracking-wide text-center pr-5">
-                    {overlayData.date}
-                  </div>
+                  <div className="text-3xl text-center">N LEAGUE S3</div>
                   {overlayData.week ? (
                     <div className="flex text-lg lg:text-3xl gap-2">
                       <div className="flex items-center">
@@ -266,19 +253,10 @@ export default function Overlay(props: any) {
                   ) : (
                     ""
                   )}
-                </div>
-                {/* <div className="flex items-center w-32">
-                  <div>
-                    <Image
-                      src="/resources/img/riichiCitylogo.png"
-                      width={400}
-                      height={400}
-                      alt="Riichi City logo"
-                      className="w-auto h-auto"
-                      priority
-                    />
+                  <div className="text-2xl lg:text-5xl tracking-wide text-center">
+                    {overlayData.date}
                   </div>
-                </div> */}
+                </div>
               </div>
             </div>
           </div>
@@ -305,7 +283,7 @@ export default function Overlay(props: any) {
           overlayData.playerHidden ? "fadedown" : ""
         }`}
       >
-        <div className="playerinfo flex justify-around">
+        <div className="playerinfo flex justify-around mx-4">
           <PlayerCard
             team={overlayData.teamE}
             name={overlayData.playerE}

@@ -166,7 +166,7 @@ export default function PlayerCard(props: any) {
         }`}
       >
         {/* rounded-xl translate-x-3 bg-white */}
-        <div className="pic z-10 overflow-hidden flex relative justify-center items-center w-15 lg:w-40 h-20 lg:h-52">
+        <div className="pic z-10 overflow-hidden flex relative justify-center items-center w-15 lg:w-36 h-20 lg:h-52">
           <Image
             width={208}
             height={208}

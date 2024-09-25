@@ -57,13 +57,13 @@ export default function Standings(props: any) {
     const pointsConvert = (placement: number, points: number) => {
       switch (placement) {
         case 1:
-          return Math.round(((points - 30000) / 1000 + 50) * 10) / 10;
+          return Math.round(((points - 30000) / 1000 + 50) * 10 / 10);
         case 2:
-          return Math.round(((points - 30000) / 1000 + 10) * 10) / 10;
+          return Math.round(((points - 30000) / 1000 + 10) * 10 / 10);
         case 3:
-          return Math.round(((points - 30000) / 1000 - 10) * 10) / 10;
+          return Math.round(((points - 30000) / 1000 - 10) * 10 / 10);
         case 4:
-          return Math.round(((points - 30000) / 1000 - 30) * 10) / 10;
+          return Math.round(((points - 30000) / 1000 - 30) * 10 / 10);
       }
     };
 

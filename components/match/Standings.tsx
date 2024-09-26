@@ -1,4 +1,5 @@
 "use client";
+import Decimal from "decimal.js";
 
 import { useEffect, useState } from "react";
 import classes from "./Standings.module.css";
@@ -44,8 +45,14 @@ export default function Standings(props: any) {
       props.formData.pointsN,
     ];
     const adjustedArr = [];
-    for (let i = 0; i < arr.length; i++) {
-      adjustedArr.push(arr[i] + 4 - i);
+    if (props.formData.splitTie == "false") {
+      for (let i = 0; i < arr.length; i++) {
+        adjustedArr.push(arr[i] + 4 - i);
+      }
+    } else {
+      for (let i = 0; i < arr.length; i++) {
+        adjustedArr.push(arr[i]);
+      }
     }
     const sort = adjustedArr.slice().sort((a, b) => {
       return b - a;
@@ -55,15 +62,110 @@ export default function Standings(props: any) {
     });
 
     const pointsConvert = (placement: number, points: number) => {
-      switch (placement) {
-        case 1:
-          return Math.round(((points - 30000) / 1000 + 50) * 10 / 10);
-        case 2:
-          return Math.round(((points - 30000) / 1000 + 10) * 10 / 10);
-        case 3:
-          return Math.round(((points - 30000) / 1000 - 10) * 10 / 10);
-        case 4:
-          return Math.round(((points - 30000) / 1000 - 30) * 10 / 10);
+      let oka = Math.round(
+        ((props.formData.setting.returnPoint -
+          props.formData.setting.startPoint) *
+          4) /
+          1000
+      );
+      if (props.formData.splitTie == "false") {
+        switch (placement) {
+          case 1:
+            return (
+              Math.round(
+                ((points - props.formData.setting.returnPoint) / 1000 +
+                  30 +
+                  oka) *
+                  10
+              ) / 10
+            );
+          case 2:
+            return (
+              Math.round(
+                ((points - props.formData.setting.returnPoint) / 1000 + 10) * 10
+              ) / 10
+            );
+
+          case 3:
+            return (
+              Math.round(
+                ((points - props.formData.setting.returnPoint) / 1000 - 10) * 10
+              ) / 10
+            );
+
+          case 4:
+            return (
+              Math.round(
+                ((points - props.formData.setting.returnPoint) / 1000 - 30) * 10
+              ) / 10
+            );
+        }
+      } else {
+        interface Arr {
+          [key: number]: number;
+        }
+        const frequencyArr: Arr = {};
+        for (const frequencyIndex of rank) {
+          frequencyArr[frequencyIndex] =
+            (frequencyArr[frequencyIndex] || 0) + 1;
+        }
+
+        switch (placement) {
+          case 1:
+            let uma = 30;
+            if (frequencyArr[1] == 2) {
+              uma = (uma + 10) / 2;
+              oka = oka / 2;
+            } else if (frequencyArr[1] == 3) {
+              uma = uma / 3;
+              oka = oka / 3;
+            } else if (frequencyArr[1] == 4) {
+              uma = 0;
+              oka = oka / 4;
+            }
+            return (
+              Math.round(
+                ((points - props.formData.setting.returnPoint) / 1000 +
+                  uma +
+                  oka) *
+                  10
+              ) / 10
+            );
+          case 2:
+            let uma2 = 10;
+            if (frequencyArr[2] == 2) {
+              uma2 = (uma2 - 10) / 2;
+            } else if (frequencyArr[2] == 3) {
+              uma2 = (uma2 - 10 - 30) / 3;
+            } else if (frequencyArr[2] == 4) {
+              uma2 = 0;
+            }
+            return (
+              Math.round(
+                ((points - props.formData.setting.returnPoint) / 1000 + uma2) *
+                  10
+              ) / 10
+            );
+
+          case 3:
+            let uma3 = -10;
+            if (frequencyArr[3] == 2) {
+              uma3 = (uma3 - 30) / 2;
+            }
+            return (
+              Math.round(
+                ((points - props.formData.setting.returnPoint) / 1000 + uma3) *
+                  10
+              ) / 10
+            );
+
+          case 4:
+            return (
+              Math.round(
+                ((points - props.formData.setting.returnPoint) / 1000 - 30) * 10
+              ) / 10
+            );
+        }
       }
     };
 
@@ -106,7 +208,7 @@ export default function Standings(props: any) {
     for (let t of ranks) {
       const score = calcScore(t.team);
       t.gain = score;
-      t.post = t.score + score;
+      t.post = Math.round((t.score + score) * 10) / 10;
     }
   }
 
@@ -192,7 +294,6 @@ export default function Standings(props: any) {
         team.score = team.post;
       }
     }
-   
 
     for await (let team of ranks) {
       try {
@@ -234,12 +335,11 @@ export default function Standings(props: any) {
     } catch (error) {
       console.log(error);
     }
-    
+
     setResult(ranks);
     setTimeout(() => {
       props.onApplyResult();
     }, 1000);
-
   };
 
   const updateTeam = async (ranks: any) => {

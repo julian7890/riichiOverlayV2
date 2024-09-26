@@ -68,7 +68,7 @@ export default function MatchEdit(props: any) {
     e.preventDefault();
     const fieldName = e.target.name;
     const fieldValue = e.target.value;
-    if (["kiriage"].includes(fieldName)) {
+    if (["kiriage", "splitTie"].includes(fieldName)) {
       setFormData((prevState: any) => ({
         ...prevState,
         setting: { ...prevState.setting, [fieldName]: fieldValue },
@@ -1273,6 +1273,21 @@ export default function MatchEdit(props: any) {
                 name="kiriage"
                 className="text-black"
                 value={formData.setting.kiriage}
+                onChange={inputHandler}
+              >
+                <option value="true">On</option>
+                <option value="false">Off</option>
+              </select>
+            </div>
+            <div className="flex space-x-6 py-1">
+              <label htmlFor="splitTie" className="w-28">
+                Split Ties
+              </label>
+              <select
+                id="splitTie"
+                name="splitTie"
+                className="text-black"
+                value={formData.setting.splitTie}
                 onChange={inputHandler}
               >
                 <option value="true">On</option>

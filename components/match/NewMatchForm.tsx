@@ -19,6 +19,7 @@ export default function NewMatchForm(props: any) {
       kiriage: "true",
       startPoint: 25000,
       returnPoint: 30000,
+      splitTie: "true",
     },
     week: 1,
     game: 1,
@@ -66,7 +67,7 @@ export default function NewMatchForm(props: any) {
   const inputHandler = (e: any) => {
     const fieldName = e.target.name;
     const fieldValue = e.target.value;
-    if (["kiriage"].includes(fieldName)) {
+    if (["kiriage", "splitTie"].includes(fieldName)) {
       setFormData((prevState) => ({
         ...prevState,
         setting: { ...prevState.setting, [fieldName]: fieldValue },
@@ -197,6 +198,19 @@ export default function NewMatchForm(props: any) {
               name="kiriage"
               className="text-black pl-4 m-4"
               value={formData.setting.kiriage}
+              onChange={inputHandler}
+            >
+              <option value="true">On</option>
+              <option value="false">Off</option>
+            </select>
+          </div>
+          <div className="flex flex-col">
+            <label htmlFor="kiriage">Split Ties</label>
+            <select
+              id="splitTie"
+              name="splitTie"
+              className="text-black pl-4 m-4"
+              value={formData.setting.splitTie}
               onChange={inputHandler}
             >
               <option value="true">On</option>

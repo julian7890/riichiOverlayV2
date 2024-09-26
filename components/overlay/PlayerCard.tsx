@@ -3,10 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 export default function PlayerCard(props: any) {
   const [points, setPoints] = useState(props.points);
-  // const [bonus, setBonus] = useState(0);
   const [pL, setPL] = useState(0);
-
-  // console.log(props.rankData);
 
   const pLRef = useRef<HTMLDivElement>(null);
   const bonusRef = useRef<HTMLDivElement>(null);
@@ -282,7 +279,7 @@ export default function PlayerCard(props: any) {
               </div>
             </div>
             <div
-              className={`namePointContainer overflow-hidden ${
+              className={`namePointContainer overflow-hidden rounded-md ${
                 props.team.replaceAll(" ", "").toLowerCase() + "bg"
               }`}
             >

@@ -68,11 +68,17 @@ export default function MatchEdit(props: any) {
     e.preventDefault();
     const fieldName = e.target.name;
     const fieldValue = e.target.value;
-
-    setFormData((prevState: any) => ({
-      ...prevState,
-      [fieldName]: fieldValue,
-    }));
+    if (["kiriage"].includes(fieldName)) {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        setting: { ...prevState.setting, [fieldName]: fieldValue },
+      }));
+    } else {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        [fieldName]: fieldValue,
+      }));
+    }
   };
 
   const toggleHandler = (e: any) => {
@@ -288,11 +294,17 @@ export default function MatchEdit(props: any) {
       fieldValue = 0;
     }
     console.log(fieldValue);
-
-    setFormData((prevState: any) => ({
-      ...prevState,
-      [fieldName]: fieldValue,
-    }));
+    if (["honbaPoints"].includes(fieldName)) {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        setting: { ...prevState.setting, [fieldName]: fieldValue },
+      }));
+    } else {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        [fieldName]: fieldValue,
+      }));
+    }
   };
 
   const pointNumInputHandler = (e: any) => {
@@ -358,7 +370,7 @@ export default function MatchEdit(props: any) {
       setErrorMessage("Points Invalid");
     } else if (han <= 5) {
       payment = Math.min(fu * 2 ** (han + 2), 2000);
-      if (formData.kiriage == "true" && payment >= 1920) {
+      if (formData.setting.kiriage == "true" && payment >= 1920) {
         payment = 2000;
       }
       if (payment == 2000) {
@@ -393,12 +405,12 @@ export default function MatchEdit(props: any) {
       if (pointData.houju == "Tsumo") {
         const earnTotal =
           Math.ceil((payment * 2) / 100) * 100 * 3 +
-          formData.honba * formData.honbaPoints +
+          formData.honba * formData.setting.honbaPoints +
           formData.kyotaku * 1000;
 
         const lossTotal =
           Math.ceil((payment * 2) / 100) * 100 +
-          (formData.honba * formData.honbaPoints) / 3;
+          (formData.honba * formData.setting.honbaPoints) / 3;
 
         setPointMessage(`${limit} ${Math.ceil((payment * 2) / 100) * 100} all`);
 
@@ -408,8 +420,9 @@ export default function MatchEdit(props: any) {
           const playerCP = "currentP" + playerPosition;
           const playerBP = "bonusP" + playerPosition;
           const bonus =
-            formData.kyotaku * 1000 + formData.honba * formData.honbaPoints;
-          const honbaPayment = formData.honba * formData.honbaPoints;
+            formData.kyotaku * 1000 +
+            formData.honba * formData.setting.honbaPoints;
+          const honbaPayment = formData.honba * formData.setting.honbaPoints;
           if (player == pointData.agari) {
             setPointData((prevState: any) => ({
               ...prevState,
@@ -427,12 +440,12 @@ export default function MatchEdit(props: any) {
       } else {
         const earnTotal =
           Math.ceil((payment * 6) / 100) * 100 +
-          formData.honba * formData.honbaPoints +
+          formData.honba * formData.setting.honbaPoints +
           formData.kyotaku * 1000;
 
         const lossTotal =
           Math.ceil((payment * 6) / 100) * 100 +
-          formData.honba * formData.honbaPoints;
+          formData.honba * formData.setting.honbaPoints;
 
         setPointMessage(`${limit} ${Math.ceil((payment * 6) / 100) * 100}`);
 
@@ -442,8 +455,9 @@ export default function MatchEdit(props: any) {
           const playerCP = "currentP" + playerPosition;
           const playerBP = "bonusP" + playerPosition;
           const bonus =
-            formData.kyotaku * 1000 + formData.honba * formData.honbaPoints;
-          const honbaPayment = formData.honba * formData.honbaPoints;
+            formData.kyotaku * 1000 +
+            formData.honba * formData.setting.honbaPoints;
+          const honbaPayment = formData.honba * formData.setting.honbaPoints;
           if (player == pointData.agari) {
             setPointData((prevState: any) => ({
               ...prevState,
@@ -470,15 +484,15 @@ export default function MatchEdit(props: any) {
         const earnTotal =
           Math.ceil((payment * 2) / 100) * 100 +
           Math.ceil(payment / 100) * 100 * 2 +
-          formData.honba * formData.honbaPoints +
+          formData.honba * formData.setting.honbaPoints +
           formData.kyotaku * 1000;
 
         const koLossTotal =
           Math.ceil(payment / 100) * 100 +
-          (formData.honba * formData.honbaPoints) / 3;
+          (formData.honba * formData.setting.honbaPoints) / 3;
         const oyaLossTotal =
           Math.ceil((payment * 2) / 100) * 100 +
-          (formData.honba * formData.honbaPoints) / 3;
+          (formData.honba * formData.setting.honbaPoints) / 3;
 
         setPointMessage(
           `${limit} ${Math.ceil(payment / 100) * 100} / ${
@@ -492,8 +506,9 @@ export default function MatchEdit(props: any) {
           const playerCP = "currentP" + playerPosition;
           const playerBP = "bonusP" + playerPosition;
           const bonus =
-            formData.kyotaku * 1000 + formData.honba * formData.honbaPoints;
-          const honbaPayment = formData.honba * formData.honbaPoints;
+            formData.kyotaku * 1000 +
+            formData.honba * formData.setting.honbaPoints;
+          const honbaPayment = formData.honba * formData.setting.honbaPoints;
           if (player == pointData.agari) {
             setPointData((prevState: any) => ({
               ...prevState,
@@ -517,12 +532,12 @@ export default function MatchEdit(props: any) {
       } else {
         const earnTotal =
           Math.ceil((payment * 4) / 100) * 100 +
-          formData.honba * formData.honbaPoints +
+          formData.honba * formData.setting.honbaPoints +
           formData.kyotaku * 1000;
 
         const lossTotal =
           Math.ceil((payment * 4) / 100) * 100 +
-          formData.honba * formData.honbaPoints;
+          formData.honba * formData.setting.honbaPoints;
 
         setPointMessage(`${limit} ${Math.ceil((payment * 4) / 100) * 100}`);
 
@@ -532,8 +547,9 @@ export default function MatchEdit(props: any) {
           const playerCP = "currentP" + playerPosition;
           const playerBP = "bonusP" + playerPosition;
           const bonus =
-            formData.kyotaku * 1000 + formData.honba * formData.honbaPoints;
-          const honbaPayment = formData.honba * formData.honbaPoints;
+            formData.kyotaku * 1000 +
+            formData.honba * formData.setting.honbaPoints;
+          const honbaPayment = formData.honba * formData.setting.honbaPoints;
           if (player == pointData.agari) {
             setPointData((prevState: any) => ({
               ...prevState,
@@ -1026,10 +1042,10 @@ export default function MatchEdit(props: any) {
         honba: 0,
         oya: "east",
         dora: ["1d", "1d", "1d", "1d", "1d"],
-        pointsE: 25000,
-        pointsS: 25000,
-        pointsW: 25000,
-        pointsN: 25000,
+        pointsE: formData.setting.startPoint,
+        pointsS: formData.setting.startPoint,
+        pointsW: formData.setting.startPoint,
+        pointsN: formData.setting.startPoint,
         openRiichiE: false,
         openRiichiS: false,
         openRiichiW: false,
@@ -1052,14 +1068,14 @@ export default function MatchEdit(props: any) {
         ...resetData,
       }));
       setPointData({
-        currentPE: 25000,
-        currentPS: 25000,
-        currentPW: 25000,
-        currentPN: 25000,
-        manualPE: 25000,
-        manualPS: 25000,
-        manualPW: 25000,
-        manualPN: 25000,
+        currentPE: formData.setting.startPoint,
+        currentPS: formData.setting.startPoint,
+        currentPW: formData.setting.startPoint,
+        currentPN: formData.setting.startPoint,
+        manualPE: formData.setting.startPoint,
+        manualPS: formData.setting.startPoint,
+        manualPW: formData.setting.startPoint,
+        manualPN: formData.setting.startPoint,
         bonusPE: 0,
         bonusPS: 0,
         bonusPW: 0,
@@ -1241,7 +1257,7 @@ export default function MatchEdit(props: any) {
                 className="text-black"
                 id="honbaPoints"
                 name="honbaPoints"
-                value={formData.honbaPoints}
+                value={formData.setting.honbaPoints}
                 onChange={numInputHandler}
               >
                 <option value={300}>Regular 300</option>
@@ -1256,7 +1272,7 @@ export default function MatchEdit(props: any) {
                 id="kiriage"
                 name="kiriage"
                 className="text-black"
-                value={formData.kiriage}
+                value={formData.setting.kiriage}
                 onChange={inputHandler}
               >
                 <option value="true">On</option>
@@ -2041,13 +2057,21 @@ export default function MatchEdit(props: any) {
           <div className="text-2xl font-bold text-center p-4">Dora Setting</div>
           <div className="flex gap-2 justify-center">
             <button
-              className={`w-12 flex flex-col justify-center items-center rounded-sm ${
+              className={`relative w-12 flex flex-col justify-center items-center rounded-sm ${
                 selector == 0 ? "outline outline-white outline-offset-2" : ""
               }`}
               name="dora"
               value={0}
               onClick={selectorHandler}
             >
+              <span
+                className={`absolute -top-3 -right-3 flex  justify-center items-center h-4 w-4 ${
+                  doraData[0] == "1d" ? "" : "hidden"
+                }`}
+              >
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-sky-500"></span>
+              </span>
               <div className="pointer-events-none">Dora</div>
               <Image
                 src={`/resources/img/pai_image/${doraData[0]}.png`}

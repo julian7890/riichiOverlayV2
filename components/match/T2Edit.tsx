@@ -201,26 +201,26 @@ export default function T2Edit(props: any) {
       case formData.t2Data.teamE:
         return (
           finalScoreArr[0]! -
-          props.formData.t2Data.chombo[0] * 20 -
-          props.formData.t2Data.late[0] * 20
+          formData.t2Data.chombo[0] * 20 -
+          formData.t2Data.late[0] * 20
         );
       case formData.t2Data.teamS:
         return (
           finalScoreArr[1]! -
-          props.formData.t2Data.chombo[1] * 20 -
-          props.formData.t2Data.late[1] * 20
+          formData.t2Data.chombo[1] * 20 -
+          formData.t2Data.late[1] * 20
         );
       case formData.t2Data.teamW:
         return (
           finalScoreArr[2]! -
-          props.formData.t2Data.chombo[2] * 20 -
-          props.formData.t2Data.late[2] * 20
+          formData.t2Data.chombo[2] * 20 -
+          formData.t2Data.late[2] * 20
         );
       case formData.t2Data.teamN:
         return (
           finalScoreArr[3]! -
-          props.formData.t2Data.chombo[3] * 20 -
-          props.formData.t2Data.late[3] * 20
+          formData.t2Data.chombo[3] * 20 -
+          formData.t2Data.late[3] * 20
         );
       default:
         return 0;
@@ -249,7 +249,6 @@ export default function T2Edit(props: any) {
         team.score = team.post;
       }
     }
-    setResult(ranks);
 
     for await (let team of ranks) {
       try {
@@ -291,6 +290,7 @@ export default function T2Edit(props: any) {
     } catch (error) {
       console.log(error);
     }
+    setResult(ranks);
     setFormData((prevState: any) => ({
       ...prevState,
       t2Data: { ...prevState.t2Data, applied: true },
@@ -577,6 +577,17 @@ export default function T2Edit(props: any) {
             <Button value={30000} onClick={setPointsAll} />
             <Button value={35000} onClick={setPointsAll} />
           </div> */}
+        </div>
+        <div className="flex gap-2 justify-center p-4">
+          Total Points:
+          <div>
+            {(
+              formData.t2Data.pointsE +
+              formData.t2Data.pointsS +
+              formData.t2Data.pointsW +
+              formData.t2Data.pointsN
+            ).toLocaleString()}
+          </div>
         </div>
         <button
           disabled={

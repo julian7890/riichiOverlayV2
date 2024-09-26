@@ -42,8 +42,7 @@ model matches {
   final           Boolean?
   game            Int
   honba           Int       @default(0)
-  honbaPoints     Int
-  kiriage         String
+  setting         Json      @default("{}")
   kyotaku         Int       @default(0)
   matchInfoHidden Boolean   @default(false)
   mute            Boolean   @default(false)

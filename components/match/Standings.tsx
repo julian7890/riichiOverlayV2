@@ -192,10 +192,7 @@ export default function Standings(props: any) {
         team.score = team.post;
       }
     }
-    setResult(ranks);
-    setTimeout(() => {
-      props.onApplyResult();
-    }, 1000);
+   
 
     for await (let team of ranks) {
       try {
@@ -237,6 +234,12 @@ export default function Standings(props: any) {
     } catch (error) {
       console.log(error);
     }
+    
+    setResult(ranks);
+    setTimeout(() => {
+      props.onApplyResult();
+    }, 1000);
+
   };
 
   const updateTeam = async (ranks: any) => {

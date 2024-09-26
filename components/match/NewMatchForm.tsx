@@ -14,8 +14,12 @@ export default function NewMatchForm(props: any) {
 
   const [formData, setFormData] = useState({
     timestamp: today,
-    honbaPoints: 1500,
-    kiriage: "true",
+    setting: {
+      honbaPoints: 1500,
+      kiriage: "true",
+      startPoint: 25000,
+      returnPoint: 30000,
+    },
     week: 1,
     game: 1,
     date: today
@@ -62,21 +66,33 @@ export default function NewMatchForm(props: any) {
   const inputHandler = (e: any) => {
     const fieldName = e.target.name;
     const fieldValue = e.target.value;
-
-    setFormData((prevState) => ({
-      ...prevState,
-      [fieldName]: fieldValue,
-    }));
+    if (["kiriage"].includes(fieldName)) {
+      setFormData((prevState) => ({
+        ...prevState,
+        setting: { ...prevState.setting, [fieldName]: fieldValue },
+      }));
+    } else {
+      setFormData((prevState) => ({
+        ...prevState,
+        [fieldName]: fieldValue,
+      }));
+    }
   };
 
   const numInputHandler = (e: any) => {
     const fieldName = e.target.name;
     const fieldValue = +e.target.value;
-
-    setFormData((prevState) => ({
-      ...prevState,
-      [fieldName]: fieldValue,
-    }));
+    if (["honbaPoints", "returnPoint"].includes(fieldName)) {
+      setFormData((prevState) => ({
+        ...prevState,
+        setting: { ...prevState.setting, [fieldName]: fieldValue },
+      }));
+    } else {
+      setFormData((prevState) => ({
+        ...prevState,
+        [fieldName]: fieldValue,
+      }));
+    }
   };
 
   const setPointsAll = (e: any) => {
@@ -87,6 +103,7 @@ export default function NewMatchForm(props: any) {
       pointsS: +e.target.value,
       pointsW: +e.target.value,
       pointsN: +e.target.value,
+      setting: { ...prevState.setting, startPoint: +e.target.value },
       t2Data: {
         ...prevState.t2Data,
         pointsE: +e.target.value,
@@ -166,7 +183,7 @@ export default function NewMatchForm(props: any) {
               className="text-black pl-4 m-4"
               id="honbaPoints"
               name="honbaPoints"
-              value={formData.honbaPoints}
+              value={formData.setting.honbaPoints}
               onChange={numInputHandler}
             >
               <option value={300}>Regular 300</option>
@@ -179,7 +196,7 @@ export default function NewMatchForm(props: any) {
               id="kiriage"
               name="kiriage"
               className="text-black pl-4 m-4"
-              value={formData.kiriage}
+              value={formData.setting.kiriage}
               onChange={inputHandler}
             >
               <option value="true">On</option>
@@ -230,6 +247,18 @@ export default function NewMatchForm(props: any) {
               name="commentator"
               value={formData.commentator}
               onChange={inputHandler}
+            />
+          </div>
+          <div className="flex flex-col">
+            <label htmlFor="returnPoint">Returning Points</label>
+            <input
+              type="number"
+              className="text-black p-4 m-4"
+              name="returnPoint"
+              id="returnPoint"
+              step={1000}
+              value={formData.setting.returnPoint}
+              onChange={numInputHandler}
             />
           </div>
         </div>

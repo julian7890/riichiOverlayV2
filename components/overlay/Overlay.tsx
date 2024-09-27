@@ -24,6 +24,15 @@ export default function Overlay(props: any) {
   const [overlayData, setOverlayData] = useState(props.matchData);
   const [changeData, setChangeData] = useState(null);
   const [result, setResult] = useState(props.teamsData);
+  const [logo, setLogo] = useState(1);
+
+  setInterval(() => {
+    if (logo == 1) {
+      setLogo(2);
+    } else {
+      setLogo(1);
+    }
+  }, 15000);
 
   const app = new Realm.App({
     id: process.env.NEXT_PUBLIC_REALM_APP_ID as string,
@@ -215,16 +224,40 @@ export default function Overlay(props: any) {
           <div className="session flex">
             <div className="flex flex-col">
               <div id="date" className="flex justify-center items-center">
-                <div className="flex items-center w-64">
-                  <div>
-                    <Image
-                      src="/resources/img/riichiCityLogoEN.png"
-                      width={400}
-                      height={400}
-                      alt="Riichi City logo"
-                      className="w-auto h-auto px-6"
-                      priority
-                    />
+                <div className="flex items-center w-64 perspective-600">
+                  <div className="relative transition transform-style-3d">
+                    <div
+                      className={`absolute p-4 px-8 top-0 backface-hidden transition duration-1000 ${
+                        logo == 1
+                          ? "[transform:rotateY(0deg)translateZ(100px)] opacity-100"
+                          : "[transform:rotateY(-45deg)translateZ(100px)] opacity-0"
+                      }`}
+                    >
+                      <Image
+                        src="/resources/img/nLeagueVertical.png"
+                        width={400}
+                        height={400}
+                        alt="nLeague logo"
+                        className="w-auto h-auto"
+                        priority
+                      />
+                    </div>
+                    <div
+                      className={`p-4 px-8 backface-hidden transition duration-1000 ${
+                        logo == 2
+                          ? "[transform:rotateY(0deg)translateZ(100px)] opacity-100"
+                          : "[transform:rotateY(45deg)translateZ(100px)] opacity-0"
+                      }`}
+                    >
+                      <Image
+                        src="/resources/img/riichiCityLogoEN.png"
+                        width={400}
+                        height={400}
+                        alt="Riichi City logo"
+                        className="w-auto h-auto"
+                        priority
+                      />
+                    </div>
                   </div>
                 </div>
                 <div>

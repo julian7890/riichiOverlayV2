@@ -32,7 +32,7 @@ export default function Overlay(props: any) {
     } else {
       setLogo(1);
     }
-  }, 15000);
+  }, 30000);
 
   const app = new Realm.App({
     id: process.env.NEXT_PUBLIC_REALM_APP_ID as string,

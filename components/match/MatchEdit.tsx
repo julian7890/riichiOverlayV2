@@ -1232,7 +1232,7 @@ export default function MatchEdit(props: any) {
 
         <div
           className={`flex flex-col md:flex-row gap-6 overflow-hidden md:overflow-visible transition-all duration-200 md:max-h-fit ${
-            isCollapsed ? "max-h-0" : "max-h-[30rem] pt-4"
+            isCollapsed ? "max-h-0" : "max-h-[36rem] pt-4"
           }`}
         >
           <div className="flex flex-col">

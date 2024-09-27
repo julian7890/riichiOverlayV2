@@ -393,14 +393,14 @@ export default function Standings(props: any) {
           {props.formData.standing ? "Hide Standings" : "Show Standings"}
         </button>
         <button
-          disabled={props.formData.applied}
-          className={` p-4 text-lg md:text-xl rounded-md ${
-            props.formData.final ? "" : "hidden"
-          } ${
+          disabled={props.formData.applied || !props.formData.final}
+          className={`p-4 text-lg md:text-xl rounded-md ${
             props.formData.applied
               ? "bg-red-700/50 text-white/50"
-              : "bg-gray-700 text-gray-400 hover:bg-gray-600"
-          }`}
+              : props.formData.final
+              ? "bg-gray-700 text-gray-400 hover:bg-gray-600"
+              : "bg-gray-700/50 text-gray-400/50 hover:bg-gray-600"
+          }  ${!props.formData.final ? "pointer-events-none" : ""}`}
           onClick={(e) => {
             e.preventDefault();
             if (

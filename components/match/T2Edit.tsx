@@ -79,10 +79,12 @@ export default function T2Edit(props: any) {
     const fieldName = e.target.name;
     if (!formData.t2Data[fieldName]) {
       setFormData((prevState: any) => ({
+        ...prevState,
         t2Data: { ...prevState.t2Data, [fieldName]: true },
       }));
     } else {
       setFormData((prevState: any) => ({
+        ...prevState,
         t2Data: { ...prevState.t2Data, [fieldName]: false },
       }));
     }
@@ -155,7 +157,7 @@ export default function T2Edit(props: any) {
 
   useEffect(() => {
     const updateData = {
-      ...formData,
+      t2Data: {...formData.t2Data },
       id: undefined,
     };
     updatePrisma(updateData);
@@ -398,10 +400,10 @@ export default function T2Edit(props: any) {
         applied: false,
         wind: "east",
         round: 1,
-        pointsE: 25000,
-        pointsS: 25000,
-        pointsW: 25000,
-        pointsN: 25000,
+        pointsE: formData.setting.startPoint,
+        pointsS: formData.setting.startPoint,
+        pointsW: formData.setting.startPoint,
+        pointsN: formData.setting.startPoint,
         chombo: [0, 0, 0, 0],
         late: [0, 0, 0, 0],
       };
@@ -690,11 +692,13 @@ export default function T2Edit(props: any) {
           className={` p-4 text-lg md:text-xl rounded-md mt-10 ${
             formData.t2Data.applied
               ? "bg-red-700/50 text-white/50"
+              : formData.t2Data.wind !== "south" || formData.t2Data.round !== 4
+              ? "bg-gray-700/50 text-gray-400/50 hover:bg-gray-600"
               : "bg-gray-700 text-gray-400 hover:bg-gray-600"
           }
         ${
           formData.t2Data.wind !== "south" || formData.t2Data.round !== 4
-            ? "pointer-events-none hidden"
+            ? "pointer-events-none"
             : ""
         }`}
           onClick={(e) => {

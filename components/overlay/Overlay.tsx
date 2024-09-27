@@ -297,7 +297,7 @@ export default function Overlay(props: any) {
           </div>
           {overlayData.commentator ? (
             <div>
-              <div className="commentator-container flex items-baseline gap-2 text-lg lg:text-3xl pt-2">
+              <div className="commentator-container flex items-center gap-2 text-lg lg:text-3xl py-2">
                 <div className="mic w-4 lg:w-8 h-4 lg:h-8"></div>
                 <div id="commentator" className="commentator">
                   {overlayData.commentator}

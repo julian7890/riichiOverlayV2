@@ -60,14 +60,15 @@ export default function Overlay(props: any) {
   }
 
   useEffect(() => {
-    setInterval(() => {
+    const logospin = setInterval(() => {
       if (logo == 1) {
         setLogo(2);
       } else {
         setLogo(1);
       }
     }, 30000);
-  }, []);
+    return () => clearInterval(logospin);
+  }, [logo]);
 
   useEffect(() => {
     const login = async () => {

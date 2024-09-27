@@ -223,14 +223,14 @@ export default function Overlay(props: any) {
           />
         </div>
         {/* bg-gradient-to-b from-[#A9575D]/80 to-[#4B0C13]/80 */}
-        <div className="dateinfo h-fit flex flex-col items-center px-3 py-1 m-4 rounded-lg bg-black/50">
+        <div className="dateinfo h-fit flex flex-col items-center pr-2 py-3 pt-4 m-4 rounded-lg bg-black/50">
           <div className="session flex">
             <div className="flex flex-col">
               <div id="date" className="flex justify-center items-center">
-                <div className="flex items-center w-64 perspective-600">
+                <div className="flex items-center w-60 perspective-600">
                   <div className="relative transition transform-style-3d">
                     <div
-                      className={`absolute p-4 px-8 top-0 backface-hidden transition duration-1000 ${
+                      className={`absolute p-4 px-10 top-0 backface-hidden transition duration-1000 ${
                         logo == 1
                           ? "[transform:rotateY(0deg)translateZ(100px)] opacity-100"
                           : "[transform:rotateY(-45deg)translateZ(100px)] opacity-0"
@@ -246,7 +246,7 @@ export default function Overlay(props: any) {
                       />
                     </div>
                     <div
-                      className={`p-4 px-8 backface-hidden transition duration-1000 ${
+                      className={`p-4 px-10 backface-hidden transition duration-1000 ${
                         logo == 2
                           ? "[transform:rotateY(0deg)translateZ(100px)] opacity-100"
                           : "[transform:rotateY(45deg)translateZ(100px)] opacity-0"

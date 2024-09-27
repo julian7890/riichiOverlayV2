@@ -26,14 +26,6 @@ export default function Overlay(props: any) {
   const [result, setResult] = useState(props.teamsData);
   const [logo, setLogo] = useState(1);
 
-  setInterval(() => {
-    if (logo == 1) {
-      setLogo(2);
-    } else {
-      setLogo(1);
-    }
-  }, 30000);
-
   const app = new Realm.App({
     id: process.env.NEXT_PUBLIC_REALM_APP_ID as string,
   });
@@ -66,6 +58,16 @@ export default function Overlay(props: any) {
       );
     }
   }
+
+  useEffect(() => {
+    setInterval(() => {
+      if (logo == 1) {
+        setLogo(2);
+      } else {
+        setLogo(1);
+      }
+    }, 30000);
+  }, []);
 
   useEffect(() => {
     const login = async () => {

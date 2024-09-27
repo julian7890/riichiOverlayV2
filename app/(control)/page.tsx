@@ -3,6 +3,8 @@ import Schedule from "@/components/ui/Schedule";
 import prisma from "@/lib/prisma";
 import Link from "next/link";
 
+export const revalidate = 0;
+
 export default async function HomePage() {
   const matches = await prisma.matches.findMany({});
   const matchList: any = [];

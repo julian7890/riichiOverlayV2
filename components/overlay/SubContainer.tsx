@@ -1,3 +1,4 @@
+import { dividerClasses } from "@mui/material";
 import classes from "./SubContainer.module.css";
 import Image from "next/image";
 
@@ -19,13 +20,21 @@ export default function SubContainer({ term, definition, t2Data }: any) {
           <div className="t2matchInfo flex flex-col justify-center text-3xl">
             <div className="flex justify-around items-center">
               <div className="flex justify-center">Table 2 Points</div>
-              <div className="t2windRound flex justify-center gap-2 p-4">
-                <div id="t2wind" className="t2wind">
-                  {t2Data.wind.toUpperCase()}
-                </div>
-                <div id="t2round" className="t2round">
-                  {t2Data.round}
-                </div>
+              <div className="t2windRound flex justify-center p-4">
+                {t2Data.applied ? (
+                   <div>
+                   FINAL SCORE
+                 </div>
+                ) : (
+                  <div className="flex justify-center gap-2">
+                    <div id="t2wind" className="t2wind">
+                      {t2Data.wind.toUpperCase()}
+                    </div>
+                    <div id="t2round" className="t2round">
+                      {t2Data.round}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </div>

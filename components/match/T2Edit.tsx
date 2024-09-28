@@ -157,7 +157,7 @@ export default function T2Edit(props: any) {
 
   useEffect(() => {
     const updateData = {
-      t2Data: {...formData.t2Data },
+      t2Data: { ...formData.t2Data },
       id: undefined,
     };
     updatePrisma(updateData);
@@ -323,9 +323,6 @@ export default function T2Edit(props: any) {
 
   const updateTeamCurrent = async (ranks: any) => {
     for await (let team of ranks) {
-      const score = calcScore(team.team);
-      team.gain = score;
-      team.post = team.score + score;
       if (
         [
           formData.t2Data.teamE,

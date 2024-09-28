@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 export default function PlayerCard(props: any) {
   const [points, setPoints] = useState(props.points);
   const [pL, setPL] = useState(0);
+  const [animationRunning, setAnimationRunning] = useState(false);
+  const [currentPoints, setCurrentPoints] = useState(props.points);
 
   const pLRef = useRef<HTMLDivElement>(null);
   const bonusRef = useRef<HTMLDivElement>(null);
@@ -57,24 +59,21 @@ export default function PlayerCard(props: any) {
   }
 
   const numAnimation = (start: number, end: number, duration: number) => {
-    let lockFlag = false;
-    if (!lockFlag) {
-      lockFlag = true;
-      let startTimestamp: number | null = null;
-      const step = (timestamp: number) => {
-        if (!startTimestamp) startTimestamp = timestamp;
-        const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-        setPoints(Math.floor(progress * (end - start) + start));
-        if (progress < 1) {
-          window.requestAnimationFrame(step);
-        }
-      };
-      window.requestAnimationFrame(step);
-      window.cancelAnimationFrame;
-    } else {
-      setPoints(end);
-    }
-    lockFlag = false;
+    setCurrentPoints(end);
+    setAnimationRunning(true);
+    let startTimestamp: number | null = null;
+    const step = (timestamp: number) => {
+      if (!startTimestamp) startTimestamp = timestamp;
+      const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+      setPoints(Math.floor(progress * (end - start) + start));
+      if (progress < 1) {
+        window.requestAnimationFrame(step);
+      } else {
+        setAnimationRunning(false);
+      }
+    };
+    window.requestAnimationFrame(step);
+    window.cancelAnimationFrame;
   };
 
   const ranksConverter = (index: number) => {
@@ -99,41 +98,57 @@ export default function PlayerCard(props: any) {
   };
 
   useEffect(() => {
+    const timeoutIds: NodeJS.Timeout[] = [];
+
     bonus.current = 0;
     agari.current = props.agari;
 
     if (agari.current) {
       bonus.current = props.bonus;
-      setPL(props.points - points - bonus.current);
+      setPL(props.points - currentPoints - bonus.current);
     } else {
-      setPL(props.points - points);
+      setPL(props.points - currentPoints);
     }
 
     if (pageRender.current) {
       if (!waits.length) {
-        setTimeout(() => {
-          pLRef.current?.classList.remove("fadeleft");
+        timeoutIds.push(
           setTimeout(() => {
-            bonusRef.current?.classList.remove("fadeleft");
-          }, 500);
-        }, 500);
+            pLRef.current?.classList.remove("fadeleft");
+            timeoutIds.push(
+              setTimeout(() => {
+                bonusRef.current?.classList.remove("fadeleft");
+              }, 500)
+            );
+          }, 500)
+        );
       }
-      setTimeout(() => {
-        pLRef.current?.classList.add("fadedown");
-        bonusRef.current?.classList.add("fadedownxl");
+      timeoutIds.push(
         setTimeout(() => {
-          numAnimation(points, props.points, 1000);
-        }, 100);
-      }, 4000);
-      setTimeout(() => {
-        pLRef.current?.classList.add("fadeleft");
-        pLRef.current?.classList.remove("fadedown");
-        bonusRef.current?.classList.add("fadeleft");
-        bonusRef.current?.classList.remove("fadedownxl");
-        bonus.current = 0;
-        agari.current = false;
-        setPL(0);
-      }, 4200);
+          pLRef.current?.classList.add("fadedown");
+          bonusRef.current?.classList.add("fadedownxl");
+          timeoutIds.push(
+            setTimeout(() => {
+              numAnimation(currentPoints, props.points, 1000);
+            }, 100)
+          );
+        }, 4000)
+      );
+      timeoutIds.push(
+        setTimeout(() => {
+          pLRef.current?.classList.add("fadeleft");
+          pLRef.current?.classList.remove("fadedown");
+          bonusRef.current?.classList.add("fadeleft");
+          bonusRef.current?.classList.remove("fadedownxl");
+          bonus.current = 0;
+          agari.current = false;
+          setPL(0);
+        }, 4200)
+      );
+
+      return () => {
+        timeoutIds.forEach((id) => clearTimeout(id));
+      };
     }
 
     pageRender.current = true;

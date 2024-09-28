@@ -604,7 +604,6 @@ export default function MatchEdit(props: any) {
 
   const updateHandler = (e: any) => {
     e.preventDefault();
-    updatePrisma({ ...formData, id: undefined });
     setFormData((prevState: any) => ({
       ...prevState,
       pointsE: pointData.manualPE,
@@ -630,6 +629,7 @@ export default function MatchEdit(props: any) {
       han: 2,
       fu: 30,
     }));
+    updatePrisma({ ...formData, id: undefined });
     if (pointData.agari) {
       nextRound();
     }

@@ -333,7 +333,7 @@ export default function T2Edit(props: any) {
       ) {
         const score = calcScore(team.team);
         team.gain = score;
-        team.post = team.score + score;
+        team.post = Math.round((team.score + score) * 10) / 10;
         team.game++;
         team.gain = 0;
         team.rank = team.newRank;

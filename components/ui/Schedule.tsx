@@ -1,7 +1,15 @@
-import { format, isAfter, isSameMonth, endOfMonth, isSameDay } from "date-fns";
+import {
+  format,
+  isAfter,
+  isSameMonth,
+  endOfMonth,
+  isSameDay,
+  setHours,
+} from "date-fns";
 
 const dates = [
   "09/27/2024",
+  "09/28/2024",
   "09/30/2024",
   "10/04/2024",
   "10/07/2024",
@@ -116,10 +124,10 @@ export default function Schedule() {
                                   <div
                                     key={date}
                                     className={`whitespace-nowrap ${
-                                      isSameDay(today, date)
-                                        ? "text-blue-300"
-                                        : isAfter(today, date)
+                                      isAfter(today, setHours(date, 22))
                                         ? "text-gray-400"
+                                        : isSameDay(today, date)
+                                        ? "text-blue-300"
                                         : ""
                                     }`}
                                   >

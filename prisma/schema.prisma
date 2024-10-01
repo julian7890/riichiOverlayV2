@@ -99,22 +99,16 @@ model results {
   pointsN   Int
   pointsS   Int
   pointsW   Int
-  scoreE    Int
-  scoreN    Int
-  scoreS    Int
-  scoreW    Int
+  scoreE    Float?
+  scoreN    Float?
+  scoreS    Float?
+  scoreW    Float?
   teamE     String
   teamN     String
   teamS     String
   teamW     String
-  chomboE   Int
-  chomboS   Int
-  chomboW   Int
-  chomboN   Int
-  lateE     Int
-  lateS     Int
-  lateW     Int
-  lateN     Int
+  chombo    Int[]
+  late      Int[]
 }
 
 model members {

@@ -1,0 +1,238 @@
+[{
+  "_id": {
+    "$oid": "66f74690fddddd11ab41dca5"
+  },
+  "date": "9.27.24",
+  "timestamp": {
+    "$date": "2024-09-27T23:58:08.768Z"
+  },
+  "table": {
+    "$numberLong": "2"
+  },
+  "game": {
+    "$numberLong": "1"
+  },
+  "playerE": "Josh K.",
+  "playerN": "Melissa F.",
+  "playerS": "Andres H.",
+  "playerW": "Calvin C.",
+  "pointsE": {
+    "$numberLong": "30000"
+  },
+  "pointsN": {
+    "$numberLong": "13600"
+  },
+  "pointsS": {
+    "$numberLong": "57300"
+  },
+  "pointsW": {
+    "$numberLong": "19100"
+  },
+  "teamE": "Queens Mahjong Triad",
+  "teamN": "Team Dora Neko",
+  "teamS": "The Peregrine FalKANs",
+  "teamW": "Brooklyn Sours",
+  "chombo": [
+    {
+      "$numberLong": "0"
+    },
+    {
+      "$numberLong": "0"
+    },
+    {
+      "$numberLong": "0"
+    },
+    {
+      "$numberLong": "0"
+    }
+  ],
+  "late": [
+    {
+      "$numberLong": "0"
+    },
+    {
+      "$numberLong": "0"
+    },
+    {
+      "$numberLong": "0"
+    },
+    {
+      "$numberLong": "0"
+    }
+  ]
+},
+{
+  "_id": {
+    "$oid": "66f74f3efddddd11ab41dca6"
+  },
+  "date": "9.27.24",
+  "timestamp": {
+    "$date": "2024-09-28T00:35:10.733Z"
+  },
+  "table": {
+    "$numberLong": "1"
+  },
+  "game": {
+    "$numberLong": "1"
+  },
+  "playerE": "Max S.",
+  "playerN": "Cody L.",
+  "playerS": "Josh M.",
+  "playerW": "Quincy H.",
+  "pointsE": {
+    "$numberLong": "38000"
+  },
+  "pointsN": {
+    "$numberLong": "-31700"
+  },
+  "pointsS": {
+    "$numberLong": "58900"
+  },
+  "pointsW": {
+    "$numberLong": "54800"
+  },
+  "teamE": "Opie Dopes",
+  "teamN": "The Emperor Penguins",
+  "teamS": "Destroyers",
+  "teamW": "Team Yakumen"
+},
+{
+  "_id": {
+    "$oid": "66f7655d9b4684f45e422f3b"
+  },
+  "date": "9.27.24",
+  "timestamp": {
+    "$date": "2024-09-28T02:09:33.234Z"
+  },
+  "table": {
+    "$numberLong": "1"
+  },
+  "game": {
+    "$numberLong": "2"
+  },
+  "playerE": "Josh K.",
+  "playerN": "Melissa F.",
+  "playerS": "Andres H.",
+  "playerW": "Calvin C.",
+  "pointsE": {
+    "$numberLong": "9800"
+  },
+  "pointsN": {
+    "$numberLong": "40400"
+  },
+  "pointsS": {
+    "$numberLong": "27400"
+  },
+  "pointsW": {
+    "$numberLong": "42400"
+  },
+  "teamE": "Queens Mahjong Triad",
+  "teamN": "Team Dora Neko",
+  "teamS": "The Peregrine FalKANs",
+  "teamW": "Brooklyn Sours"
+},
+{
+  "_id": {
+    "$oid": "66f7657bbb728c3aff73a7c2"
+  },
+  "date": "9.27.24",
+  "timestamp": {
+    "$date": "2024-09-28T02:10:04.235Z"
+  },
+  "table": {
+    "$numberLong": "2"
+  },
+  "game": {
+    "$numberLong": "2"
+  },
+  "playerE": "Max S.",
+  "playerN": "Cody L.",
+  "playerS": "Josh M.",
+  "playerW": "Quincy H.",
+  "pointsE": {
+    "$numberLong": "65900"
+  },
+  "pointsN": {
+    "$numberLong": "4900"
+  },
+  "pointsS": {
+    "$numberLong": "18000"
+  },
+  "pointsW": {
+    "$numberLong": "31200"
+  },
+  "teamE": "Opie Dopes",
+  "teamN": "The Emperor Penguins",
+  "teamS": "Destroyers",
+  "teamW": "Team Yakumen"
+},
+{
+  "_id": {
+    "$oid": "66fb446797e3479f659d3a78"
+  },
+  "date": "9.30.24",
+  "timestamp": {
+    "$date": "2024-10-01T00:37:59.288Z"
+  },
+  "table": {
+    "$numberLong": "3"
+  },
+  "game": {
+    "$numberLong": "1"
+  },
+  "playerE": "Arthur H.",
+  "playerN": "Mike V.",
+  "playerS": "Wei W.",
+  "playerW": "Dave C.",
+  "pointsE": {
+    "$numberLong": "4000"
+  },
+  "pointsN": {
+    "$numberLong": "53800"
+  },
+  "pointsS": {
+    "$numberLong": "24400"
+  },
+  "pointsW": {
+    "$numberLong": "37800"
+  },
+  "teamE": "Team Yakumen",
+  "teamN": "The Peregrine FalKANs",
+  "teamS": "Brooklyn Sours",
+  "teamW": "Opie Dopes"
+},
+{
+  "_id": {
+    "$oid": "66fb5a02e43a435902d5eb59"
+  },
+  "date": "9.30.24",
+  "timestamp": {
+    "$date": "2024-10-01T02:10:10.473Z"
+  },
+  "table": {
+    "$numberLong": "3"
+  },
+  "game": {
+    "$numberLong": "2"
+  },
+  "playerE": "Arthur H.",
+  "playerN": "Mike V.",
+  "playerS": "Wei W.",
+  "playerW": "Dave C.",
+  "pointsE": {
+    "$numberLong": "11300"
+  },
+  "pointsN": {
+    "$numberLong": "14500"
+  },
+  "pointsS": {
+    "$numberLong": "25500"
+  },
+  "pointsW": {
+    "$numberLong": "68700"
+  },
+  "teamE": "Team Yakumen",
+  "teamN": "The Peregrine FalKANs",
+  "teamS": "Brooklyn Sours",
+  "teamW": "Opie Dopes"
+}]

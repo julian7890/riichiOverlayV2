@@ -17,8 +17,8 @@ export default function NewMatchForm(props: any) {
     setting: {
       honbaPoints: 1500,
       kiriage: "true",
-      startPoint: 25000,
-      returnPoint: 30000,
+      startPoint: 30000,
+      returnPoint: 35000,
       splitTie: "true",
     },
     week: 1,
@@ -33,26 +33,26 @@ export default function NewMatchForm(props: any) {
     commentator: "",
     teamE: "",
     playerE: "",
-    pointsE: 25000,
+    pointsE: 30000,
     teamS: "",
     playerS: "",
-    pointsS: 25000,
+    pointsS: 30000,
     teamW: "",
     playerW: "",
-    pointsW: 25000,
+    pointsW: 30000,
     teamN: "",
     playerN: "",
-    pointsN: 25000,
+    pointsN: 30000,
     chombo: [0, 0, 0, 0],
     late: [0, 0, 0, 0],
     t2Data: {
       wind: "east",
       round: 1,
       showInfo: false,
-      pointsE: 25000,
-      pointsS: 25000,
-      pointsW: 25000,
-      pointsN: 25000,
+      pointsE: 30000,
+      pointsS: 30000,
+      pointsW: 30000,
+      pointsN: 30000,
       chombo: [0, 0, 0, 0],
       late: [0, 0, 0, 0],
     },
@@ -263,18 +263,6 @@ export default function NewMatchForm(props: any) {
               onChange={inputHandler}
             />
           </div>
-          <div className="flex flex-col">
-            <label htmlFor="returnPoint">Returning Points</label>
-            <input
-              type="number"
-              className="text-black p-4 m-4"
-              name="returnPoint"
-              id="returnPoint"
-              step={1000}
-              value={formData.setting.returnPoint}
-              onChange={numInputHandler}
-            />
-          </div>
         </div>
 
         <div className="flex flex-col">
@@ -434,6 +422,18 @@ export default function NewMatchForm(props: any) {
             <Button value={25000} onClick={setPointsAll} />
             <Button value={30000} onClick={setPointsAll} />
             <Button value={35000} onClick={setPointsAll} />
+          </div>
+          <div className="flex flex-col justify-center items-center pt-4">
+            <label htmlFor="returnPoint">Returning Points</label>
+            <input
+              type="number"
+              className="text-black p-4 m-4"
+              name="returnPoint"
+              id="returnPoint"
+              step={1000}
+              value={formData.setting.returnPoint}
+              onChange={numInputHandler}
+            />
           </div>
         </div>
       </div>

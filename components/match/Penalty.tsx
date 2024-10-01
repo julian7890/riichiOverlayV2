@@ -12,7 +12,10 @@ export default function Penalty({
         onClick={penaltyHandler}
       ></div>
       <div className="flex flex-col justify-center items-center py-8">
-        <div className="grid grid-cols-4 gap-4 justify-items-center bg-black/90 p-8">
+        <div className="relative grid grid-cols-4 gap-4 justify-items-center bg-black/90 p-8">
+          <div className="absolute top-3 right-5 cursor-pointer" onClick={penaltyHandler}>
+            X
+          </div>
           <div className="col-span-4 text-2xl">Chombo / Late Penalty</div>
           <div className="col-span-4 text-lg">
             -20 points will be applied for each penalty.

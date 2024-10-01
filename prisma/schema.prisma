@@ -99,10 +99,22 @@ model results {
   pointsN   Int
   pointsS   Int
   pointsW   Int
+  scoreE    Int
+  scoreN    Int
+  scoreS    Int
+  scoreW    Int
   teamE     String
   teamN     String
   teamS     String
   teamW     String
+  chomboE   Int
+  chomboS   Int
+  chomboW   Int
+  chomboN   Int
+  lateE     Int
+  lateS     Int
+  lateW     Int
+  lateN     Int
 }
 
 model members {

@@ -264,7 +264,9 @@ export default function Overlay(props: any) {
                   </div>
                 </div>
                 <div>
-                  <div className="text-3xl text-center">N LEAGUE S3</div>
+                  <div className="text-3xl text-center text-nowrap px-2">
+                    N LEAGUE S3
+                  </div>
                   {overlayData.week ? (
                     <div className="flex text-lg lg:text-3xl gap-2">
                       <div className="flex items-center">

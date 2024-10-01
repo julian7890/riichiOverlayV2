@@ -408,7 +408,7 @@ export default function TableSubmitForm(props: any) {
         <div className="flex flex-col gap-4 p-6">
           <div className="flex flex-col gap-2">
             <div>
-              <label htmlFor="table" className="px-2">
+              <label htmlFor="table" className="inline-block w-16 px-2">
                 Table
               </label>
               <input
@@ -421,7 +421,7 @@ export default function TableSubmitForm(props: any) {
               />
             </div>
             <div>
-              <label htmlFor="game" className="px-2">
+              <label htmlFor="game" className="inline-block w-16 px-2">
                 Game
               </label>
               <input

@@ -308,6 +308,11 @@ export default function Standings(props: any) {
       }
     }
 
+    const finalScoreE = calcScore(props.formData.teamE);
+    const finalScoreS = calcScore(props.formData.teamS);
+    const finalScoreW = calcScore(props.formData.teamW);
+    const finalScoreN = calcScore(props.formData.teamN);
+
     const gameData = {
       date: props.formData.date,
       timestamp: new Date(),
@@ -325,6 +330,18 @@ export default function Standings(props: any) {
       teamN: props.formData.teamN,
       teamS: props.formData.teamS,
       teamW: props.formData.teamW,
+      scoreE: finalScoreE,
+      scoreS: finalScoreS,
+      scoreW: finalScoreW,
+      scoreN: finalScoreN,
+      chomboE: props.formData.chombo[0],
+      chomboS: props.formData.chombo[1],
+      chomboW: props.formData.chombo[2],
+      chomboN: props.formData.chombo[3],
+      lateE: props.formData.late[0],
+      lateS: props.formData.late[1],
+      lateW: props.formData.late[2],
+      lateN: props.formData.late[3],
     };
     try {
       const gameResult = await fetch("/api/result", {

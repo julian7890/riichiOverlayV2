@@ -354,6 +354,11 @@ export default function T2Edit(props: any) {
       }
     }
 
+    const finalScoreE = calcScore(formData.teamE);
+    const finalScoreS = calcScore(formData.teamS);
+    const finalScoreW = calcScore(formData.teamW);
+    const finalScoreN = calcScore(formData.teamN);
+
     const gameData = {
       date: formData.date,
       timestamp: new Date(),
@@ -371,6 +376,18 @@ export default function T2Edit(props: any) {
       teamN: formData.t2Data.teamN,
       teamS: formData.t2Data.teamS,
       teamW: formData.t2Data.teamW,
+      scoreE: finalScoreE,
+      scoreS: finalScoreS,
+      scoreW: finalScoreW,
+      scoreN: finalScoreN,
+      chomboE: formData.chombo[0],
+      chomboS: formData.chombo[1],
+      chomboW: formData.chombo[2],
+      chomboN: formData.chombo[3],
+      lateE: formData.late[0],
+      lateS: formData.late[1],
+      lateW: formData.late[2],
+      lateN: formData.late[3],
     };
     try {
       const gameResult = await fetch("/api/result", {

@@ -6,6 +6,7 @@ import Penalty from "./Penalty";
 type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
 
 export default function T2Edit(props: any) {
+  const practiceGameId = "66fabe918e4cf902f96e8096";
   const [formData, setFormData] = useState(props.matchData);
   const [result, setResult] = useState(props.teamsData);
   const [showPenalty, setShowPenalty] = useState(false);
@@ -322,6 +323,10 @@ export default function T2Edit(props: any) {
   };
 
   const updateTeamCurrent = async (ranks: any) => {
+    if (formData.id == practiceGameId) {
+      alert("Practice Game");
+      return;
+    }
     for await (let team of ranks) {
       if (
         [

@@ -7,6 +7,7 @@ import Image from "next/image";
 import Standings from "./Standings";
 import SideTab from "./SideTab";
 import Penalty from "./Penalty";
+import { dividerClasses } from "@mui/material";
 
 type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
 
@@ -2170,10 +2171,7 @@ export default function MatchEdit(props: any) {
               />
             </button>
           </div>
-          <div
-            className="flex flex-col items-center md:items-start py-8"
-            id="tileSelector"
-          >
+          <div className="flex flex-col items-start py-8" id="tileSelector">
             <div className="flex">
               <div className="flex justify-center items-center w-6">m</div>
               {createTileSelector(10, "m")}
@@ -2193,6 +2191,11 @@ export default function MatchEdit(props: any) {
 
               {createTileSelector(8, "z")}
               {createTileSelector(2, "d")}
+            </div>
+            <div className="flex pl-10">
+              {Array.from({ length: 9 }, (_, i) => i + 1).map((number) => (
+                <div className="w-10">{number}</div>
+              ))}
             </div>
           </div>
         </div>

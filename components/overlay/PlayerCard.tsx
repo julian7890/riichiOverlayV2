@@ -29,7 +29,7 @@ export default function PlayerCard(props: any) {
           let num = temp.pop();
           if (num === "*") {
             let lastTile: any = tiles[tiles.length - 1];
-            if (!lastTile.includes("(f)")) {
+            if (lastTile && !lastTile.includes("(f)")) {
               tiles[tiles.length - 1] = lastTile + "(f)";
             }
           } else {

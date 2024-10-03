@@ -2194,7 +2194,9 @@ export default function MatchEdit(props: any) {
             </div>
             <div className="flex pl-10">
               {Array.from({ length: 9 }, (_, i) => i + 1).map((number) => (
-                <div className="w-10">{number}</div>
+                <div key={number} className="w-10">
+                  {number}
+                </div>
               ))}
             </div>
           </div>

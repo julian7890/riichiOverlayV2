@@ -168,7 +168,7 @@ export default function Standings(props: any) {
                 }`
           }`}
         </td>
-        <td className="hidden md:table-cell">{ranks[i].post}</td>
+        <td className="hidden md:table-cell">{ranks[i].post.toFixed(1)}</td>
         <td className="hidden md:table-cell">
           <div className="w-5/6 flex justify-between pl-5">
             {ranksConverter(ranks[i].newRank)}

@@ -359,10 +359,10 @@ export default function T2Edit(props: any) {
       }
     }
 
-    const finalScoreE = calcScore(formData.teamE);
-    const finalScoreS = calcScore(formData.teamS);
-    const finalScoreW = calcScore(formData.teamW);
-    const finalScoreN = calcScore(formData.teamN);
+    const finalScoreE = calcScore(formData.t2Data.teamE);
+    const finalScoreS = calcScore(formData.t2Data.teamS);
+    const finalScoreW = calcScore(formData.t2Data.teamW);
+    const finalScoreN = calcScore(formData.t2Data.teamN);
 
     const gameData = {
       date: formData.date,

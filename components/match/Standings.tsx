@@ -338,14 +338,18 @@ export default function Standings(props: any) {
       scoreS: finalScoreS,
       scoreW: finalScoreW,
       scoreN: finalScoreN,
-      chomboE: props.formData.chombo[0],
-      chomboS: props.formData.chombo[1],
-      chomboW: props.formData.chombo[2],
-      chomboN: props.formData.chombo[3],
-      lateE: props.formData.late[0],
-      lateS: props.formData.late[1],
-      lateW: props.formData.late[2],
-      lateN: props.formData.late[3],
+      chombo: [
+        props.formData.chombo[0],
+        props.formData.chombo[1],
+        props.formData.chombo[2],
+        props.formData.chombo[3],
+      ],
+      late: [
+        props.formData.late[0],
+        props.formData.late[1],
+        props.formData.late[2],
+        props.formData.late[3],
+      ],
     };
     try {
       const gameResult = await fetch("/api/result", {

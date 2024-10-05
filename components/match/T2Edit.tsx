@@ -385,14 +385,18 @@ export default function T2Edit(props: any) {
       scoreS: finalScoreS,
       scoreW: finalScoreW,
       scoreN: finalScoreN,
-      chomboE: formData.chombo[0],
-      chomboS: formData.chombo[1],
-      chomboW: formData.chombo[2],
-      chomboN: formData.chombo[3],
-      lateE: formData.late[0],
-      lateS: formData.late[1],
-      lateW: formData.late[2],
-      lateN: formData.late[3],
+      chombo: [
+        formData.chombo[0],
+        formData.chombo[1],
+        formData.chombo[2],
+        formData.chombo[3],
+      ],
+      late: [
+        formData.late[0],
+        formData.late[1],
+        formData.late[2],
+        formData.late[3],
+      ],
     };
     try {
       const gameResult = await fetch("/api/result", {

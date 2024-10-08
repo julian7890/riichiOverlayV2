@@ -347,7 +347,6 @@ export default function T2Edit(props: any) {
         const score = calcScore(team.team);
         team.gain = score;
         team.post = Math.round((team.score + score) * 10) / 10;
-        team.game++;
         team.gain = 0;
         team.rank = team.newRank;
         team.score = team.post;
@@ -378,10 +377,10 @@ export default function T2Edit(props: any) {
       playerN: formData.t2Data.playerN,
       playerS: formData.t2Data.playerS,
       playerW: formData.t2Data.playerW,
-      pointsE: formData.t2Data.pointsE,
-      pointsN: formData.t2Data.pointsN,
-      pointsS: formData.t2Data.pointsS,
-      pointsW: formData.t2Data.pointsW,
+      pointsE: +formData.t2Data.pointsE,
+      pointsN: +formData.t2Data.pointsN,
+      pointsS: +formData.t2Data.pointsS,
+      pointsW: +formData.t2Data.pointsW,
       teamE: formData.t2Data.teamE,
       teamN: formData.t2Data.teamN,
       teamS: formData.t2Data.teamS,
@@ -421,6 +420,10 @@ export default function T2Edit(props: any) {
 
   const resetHandler = (e: any) => {
     e.preventDefault();
+    if (formData.t2Data.applied) {
+      alert("Game results already submitted.");
+      return;
+    }
     if (
       confirm("Are you sure you want to reset the match? (25,000 points All)")
     ) {

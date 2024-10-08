@@ -326,7 +326,6 @@ export default function TableSubmitForm(props: any) {
         const score = calcScore(team.team);
         team.gain = score;
         team.post = Math.round((team.score + score) * 10) / 10;
-        team.game++;
         team.gain = 0;
         team.rank = team.newRank;
         team.score = team.post;

@@ -295,27 +295,39 @@ export default function T2Edit(props: any) {
     switch (team) {
       case formData.t2Data.teamE:
         return (
-          finalScoreArr[0]! -
-          formData.t2Data.chombo[0] * 20 -
-          formData.t2Data.late[0] * 20
+          Math.round(
+            (finalScoreArr[0]! -
+              formData.t2Data.chombo[0] * 20 -
+              formData.t2Data.late[0] * 20) *
+              10
+          ) / 10
         );
       case formData.t2Data.teamS:
         return (
-          finalScoreArr[1]! -
-          formData.t2Data.chombo[1] * 20 -
-          formData.t2Data.late[1] * 20
+          Math.round(
+            (finalScoreArr[1]! -
+              formData.t2Data.chombo[1] * 20 -
+              formData.t2Data.late[1] * 20) *
+              10
+          ) / 10
         );
       case formData.t2Data.teamW:
         return (
-          finalScoreArr[2]! -
-          formData.t2Data.chombo[2] * 20 -
-          formData.t2Data.late[2] * 20
+          Math.round(
+            (finalScoreArr[2]! -
+              formData.t2Data.chombo[2] * 20 -
+              formData.t2Data.late[2] * 20) *
+              10
+          ) / 10
         );
       case formData.t2Data.teamN:
         return (
-          finalScoreArr[3]! -
-          formData.t2Data.chombo[3] * 20 -
-          formData.t2Data.late[3] * 20
+          Math.round(
+            (finalScoreArr[3]! -
+              formData.t2Data.chombo[3] * 20 -
+              formData.t2Data.late[3] * 20) *
+              10
+          ) / 10
         );
       default:
         return 0;
@@ -343,19 +355,16 @@ export default function T2Edit(props: any) {
         team.gain = 0;
         team.rank = team.newRank;
         team.score = team.post;
-      }
-    }
-
-    for await (let team of ranks) {
-      try {
-        const res = await fetch("/api/team", {
-          method: "POST",
-          body: JSON.stringify(team),
-        });
-        const updatedData = await res.json();
-        console.log(updatedData);
-      } catch (error) {
-        console.log(error);
+        try {
+          const res = await fetch("/api/team", {
+            method: "POST",
+            body: JSON.stringify(team),
+          });
+          const updatedData = await res.json();
+          console.log(updatedData);
+        } catch (error) {
+          console.log(error);
+        }
       }
     }
 

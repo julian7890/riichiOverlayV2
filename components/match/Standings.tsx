@@ -177,27 +177,39 @@ export default function Standings(props: any) {
     switch (team) {
       case props.formData.teamE:
         return (
-          finalScoreArr[0]! -
-          props.formData.chombo[0] * 20 -
-          props.formData.late[0] * 20
+          Math.round(
+            (finalScoreArr[0]! -
+              props.formData.chombo[0] * 20 -
+              props.formData.late[0] * 20) *
+              10
+          ) / 10
         );
       case props.formData.teamS:
         return (
-          finalScoreArr[1]! -
-          props.formData.chombo[1] * 20 -
-          props.formData.late[1] * 20
+          Math.round(
+            (finalScoreArr[1]! -
+              props.formData.chombo[1] * 20 -
+              props.formData.late[1] * 20) *
+              10
+          ) / 10
         );
       case props.formData.teamW:
         return (
-          finalScoreArr[2]! -
-          props.formData.chombo[2] * 20 -
-          props.formData.late[2] * 20
+          Math.round(
+            (finalScoreArr[2]! -
+              props.formData.chombo[2] * 20 -
+              props.formData.late[2] * 20) *
+              10
+          ) / 10
         );
       case props.formData.teamN:
         return (
-          finalScoreArr[3]! -
-          props.formData.chombo[3] * 20 -
-          props.formData.late[3] * 20
+          Math.round(
+            (finalScoreArr[3]! -
+              props.formData.chombo[3] * 20 -
+              props.formData.late[3] * 20) *
+              10
+          ) / 10
         );
       default:
         return 0;
@@ -297,9 +309,6 @@ export default function Standings(props: any) {
         team.rank = team.newRank;
         team.score = team.post;
       }
-    }
-
-    for await (let team of ranks) {
       try {
         const res = await fetch("/api/team", {
           method: "POST",

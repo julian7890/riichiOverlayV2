@@ -274,19 +274,39 @@ export default function TableSubmitForm(props: any) {
     switch (team) {
       case formData.teamE:
         return (
-          finalScoreArr[0]! - formData.chombo[0] * 20 - formData.late[0] * 20
+          Math.round(
+            (finalScoreArr[0]! -
+              formData.chombo[0] * 20 -
+              formData.late[0] * 20) *
+              10
+          ) / 10
         );
       case formData.teamS:
         return (
-          finalScoreArr[1]! - formData.chombo[1] * 20 - formData.late[1] * 20
+          Math.round(
+            (finalScoreArr[1]! -
+              formData.chombo[1] * 20 -
+              formData.late[1] * 20) *
+              10
+          ) / 10
         );
       case formData.teamW:
         return (
-          finalScoreArr[2]! - formData.chombo[2] * 20 - formData.late[2] * 20
+          Math.round(
+            (finalScoreArr[2]! -
+              formData.chombo[2] * 20 -
+              formData.late[2] * 20) *
+              10
+          ) / 10
         );
       case formData.teamN:
         return (
-          finalScoreArr[3]! - formData.chombo[3] * 20 - formData.late[3] * 20
+          Math.round(
+            (finalScoreArr[3]! -
+              formData.chombo[3] * 20 -
+              formData.late[3] * 20) *
+              10
+          ) / 10
         );
       default:
         return 0;
@@ -310,19 +330,16 @@ export default function TableSubmitForm(props: any) {
         team.gain = 0;
         team.rank = team.newRank;
         team.score = team.post;
-      }
-    }
-
-    for await (let team of ranks) {
-      try {
-        const res = await fetch("/api/team", {
-          method: "POST",
-          body: JSON.stringify(team),
-        });
-        const updatedData = await res.json();
-        console.log(updatedData);
-      } catch (error) {
-        console.log(error);
+        try {
+          const res = await fetch("/api/team", {
+            method: "POST",
+            body: JSON.stringify(team),
+          });
+          const updatedData = await res.json();
+          console.log(updatedData);
+        } catch (error) {
+          console.log(error);
+        }
       }
     }
 
@@ -352,14 +369,18 @@ export default function TableSubmitForm(props: any) {
       scoreS: finalScoreS,
       scoreW: finalScoreW,
       scoreN: finalScoreN,
-      chomboE: formData.chombo[0],
-      chomboS: formData.chombo[1],
-      chomboW: formData.chombo[2],
-      chomboN: formData.chombo[3],
-      lateE: formData.late[0],
-      lateS: formData.late[1],
-      lateW: formData.late[2],
-      lateN: formData.late[3],
+      chombo: [
+        formData.chombo[0],
+        formData.chombo[1],
+        formData.chombo[2],
+        formData.chombo[3],
+      ],
+      late: [
+        formData.late[0],
+        formData.late[1],
+        formData.late[2],
+        formData.late[3],
+      ],
     };
     try {
       const gameResult = await fetch("/api/result", {

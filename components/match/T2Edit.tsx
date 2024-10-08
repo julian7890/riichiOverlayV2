@@ -10,7 +10,6 @@ export default function T2Edit(props: any) {
   const [formData, setFormData] = useState(props.matchData);
   const [result, setResult] = useState(props.teamsData);
   const [showPenalty, setShowPenalty] = useState(false);
-  const [applied, setApplied] = useState(false);
   const ranks = result.sort((a: { score: number }, b: { score: number }) => {
     return b.score - a.score;
   });
@@ -106,10 +105,7 @@ export default function T2Edit(props: any) {
 
   const numInputHandler = (e: any) => {
     const fieldName = e.target.name;
-    let fieldValue = parseInt(e.target.value);
-    if (isNaN(fieldValue)) {
-      fieldValue = 0;
-    }
+    let fieldValue = +e.target.value;
 
     setFormData((prevState: any) => ({
       ...prevState,
@@ -447,7 +443,19 @@ export default function T2Edit(props: any) {
   };
 
   return (
-    <form className="w-full flex flex-col justify-around items-center">
+    <form
+      className="w-full flex flex-col justify-around items-center"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (
+          confirm(
+            "Score and new ranks resulting from this match will be reflected."
+          )
+        ) {
+          updateTeamCurrent(ranks);
+        }
+      }}
+    >
       <div className="flex flex-col justify-around" id="matchDetails">
         <div className="text-2xl basis-full py-4 font-bold text-center">
           Table 2 Match Details
@@ -547,8 +555,9 @@ export default function T2Edit(props: any) {
                     id="teamE"
                     value={formData.t2Data.teamE}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="teamE" hidden>
+                    <option value="" hidden>
                       Select Team
                     </option>
                     {teamOptions}
@@ -559,8 +568,9 @@ export default function T2Edit(props: any) {
                     id="playerE"
                     value={formData.t2Data.playerE}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="playerE" hidden>
+                    <option value="" hidden>
                       Select Player
                     </option>
                     {playerSelection("teamE")}
@@ -575,7 +585,7 @@ export default function T2Edit(props: any) {
                   step={100}
                   pattern="^0+$|^-?\d+00$"
                   value={formData.t2Data.pointsE}
-                  onChange={numInputHandler}
+                  onChange={inputHandler}
                 />
               </div>
               <div className="flex gap-1">
@@ -587,8 +597,9 @@ export default function T2Edit(props: any) {
                     id="teamS"
                     value={formData.t2Data.teamS}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="teamS" hidden>
+                    <option value="" hidden>
                       Select Team
                     </option>
                     {teamOptions}
@@ -599,8 +610,9 @@ export default function T2Edit(props: any) {
                     id="playerS"
                     value={formData.t2Data.playerS}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="playerS" hidden>
+                    <option value="" hidden>
                       Select Player
                     </option>
                     {playerSelection("teamS")}
@@ -614,7 +626,7 @@ export default function T2Edit(props: any) {
                   step={100}
                   pattern="^0+$|^-?\d+00$"
                   value={formData.t2Data.pointsS}
-                  onChange={numInputHandler}
+                  onChange={inputHandler}
                 />
               </div>
               <div className="flex gap-1">
@@ -626,8 +638,9 @@ export default function T2Edit(props: any) {
                     id="teamW"
                     value={formData.t2Data.teamW}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="teamW" hidden>
+                    <option value="" hidden>
                       Select Team
                     </option>
                     {teamOptions}
@@ -638,8 +651,9 @@ export default function T2Edit(props: any) {
                     id="playerW"
                     value={formData.t2Data.playerW}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="playerW" hidden>
+                    <option value="" hidden>
                       Select Player
                     </option>
                     {playerSelection("teamW")}
@@ -653,7 +667,7 @@ export default function T2Edit(props: any) {
                   step={100}
                   pattern="^0+$|^-?\d+00$"
                   value={formData.t2Data.pointsW}
-                  onChange={numInputHandler}
+                  onChange={inputHandler}
                 />
               </div>
               <div className="flex gap-1">
@@ -665,8 +679,9 @@ export default function T2Edit(props: any) {
                     id="teamN"
                     value={formData.t2Data.teamN}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="teamN" hidden>
+                    <option value="" hidden>
                       Select Team
                     </option>
                     {teamOptions}
@@ -677,8 +692,9 @@ export default function T2Edit(props: any) {
                     id="playerN"
                     value={formData.t2Data.playerN}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="playerN" hidden>
+                    <option value="" hidden>
                       Select Player
                     </option>
                     {playerSelection("teamN")}
@@ -692,7 +708,7 @@ export default function T2Edit(props: any) {
                   step={100}
                   pattern="^0+$|^-?\d+00$"
                   value={formData.t2Data.pointsN}
-                  onChange={numInputHandler}
+                  onChange={inputHandler}
                 />
               </div>
             </div>
@@ -708,10 +724,10 @@ export default function T2Edit(props: any) {
           Total Points:
           <div>
             {(
-              formData.t2Data.pointsE +
-              formData.t2Data.pointsS +
-              formData.t2Data.pointsW +
-              formData.t2Data.pointsN
+              +formData.t2Data.pointsE +
+              +formData.t2Data.pointsS +
+              +formData.t2Data.pointsW +
+              +formData.t2Data.pointsN
             ).toLocaleString()}
           </div>
         </div>
@@ -733,16 +749,6 @@ export default function T2Edit(props: any) {
             ? "pointer-events-none"
             : ""
         }`}
-          onClick={(e) => {
-            e.preventDefault();
-            if (
-              confirm(
-                "Score and new ranks resulting from this match will be reflected."
-              )
-            ) {
-              updateTeamCurrent(ranks);
-            }
-          }}
           name="applyResults"
         >
           {formData.t2Data.applied ? "Results Saved" : "Save Results"}

@@ -55,6 +55,7 @@ export default function NewMatchForm(props: any) {
       pointsN: 30000,
       chombo: [0, 0, 0, 0],
       late: [0, 0, 0, 0],
+      applied: false,
     },
   });
 

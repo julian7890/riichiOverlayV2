@@ -5,9 +5,7 @@ import Button from "@/components/ui/Button";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Standings from "./Standings";
-import SideTab from "./SideTab";
 import Penalty from "./Penalty";
-import { dividerClasses } from "@mui/material";
 
 type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
 
@@ -1155,11 +1153,6 @@ export default function MatchEdit(props: any) {
 
   return (
     <form className="flex flex-col justify-around items-center relative overflow-x-hidden">
-      {/* <SideTab
-        termsData={props.termsData}
-        matchId={formData.id}
-        onTermHandler={termHandler}
-      /> */}
       <div className="text-2xl basis-full py-4 font-bold text-center">
         Match Details
       </div>
@@ -2301,6 +2294,7 @@ export default function MatchEdit(props: any) {
 
         <Standings
           teamsData={props.teamsData}
+          resultsData={props.resultsData}
           formData={formData}
           onToggleHandler={toggleHandler}
           onApplyResult={applyResult}

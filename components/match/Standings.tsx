@@ -4,8 +4,8 @@ import classes from "./Standings.module.css";
 
 export default function Standings(props: any) {
   const practiceGameId = "66fabe918e4cf902f96e8096";
-
   const [result, setResult] = useState(props.teamsData);
+
   const ranks = result.sort((a: { score: number }, b: { score: number }) => {
     return b.score - a.score;
   });
@@ -295,6 +295,7 @@ export default function Standings(props: any) {
       alert("Practice Game");
       return;
     }
+
     for await (let team of ranks) {
       if (
         [
@@ -304,7 +305,6 @@ export default function Standings(props: any) {
           props.formData.teamN,
         ].includes(team.team)
       ) {
-        team.game++;
         team.gain = 0;
         team.rank = team.newRank;
         team.score = team.post;
@@ -365,7 +365,7 @@ export default function Standings(props: any) {
         method: "POST",
         body: JSON.stringify(gameData),
       });
-      console.log(gameResult);
+      console.log(await gameResult.json());
     } catch (error) {
       console.log(error);
     }

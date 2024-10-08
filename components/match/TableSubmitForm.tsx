@@ -357,10 +357,10 @@ export default function TableSubmitForm(props: any) {
       playerN: formData.playerN,
       playerS: formData.playerS,
       playerW: formData.playerW,
-      pointsE: formData.pointsE,
-      pointsN: formData.pointsN,
-      pointsS: formData.pointsS,
-      pointsW: formData.pointsW,
+      pointsE: +formData.pointsE,
+      pointsN: +formData.pointsN,
+      pointsS: +formData.pointsS,
+      pointsW: +formData.pointsW,
       teamE: formData.teamE,
       teamN: formData.teamN,
       teamS: formData.teamS,
@@ -420,7 +420,18 @@ export default function TableSubmitForm(props: any) {
   };
 
   return (
-    <form className="w-full flex flex-col justify-around items-center pb-8">
+    <form
+      className="w-full flex flex-col justify-around items-center pb-8"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (
+          confirm(
+            "Score and new ranks resulting from this match will be reflected."
+          )
+        )
+          updateTeamCurrent(ranks);
+      }}
+    >
       <div className="flex flex-col justify-around" id="matchDetails">
         <div className="text-2xl basis-full py-4 font-bold text-center">
           Manual Match Submit
@@ -494,8 +505,9 @@ export default function TableSubmitForm(props: any) {
                     id="teamE"
                     value={formData.teamE}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="teamE" hidden>
+                    <option value="" hidden>
                       Select Team
                     </option>
                     {teamOptions}
@@ -506,8 +518,9 @@ export default function TableSubmitForm(props: any) {
                     id="playerE"
                     value={formData.playerE}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="playerE" hidden>
+                    <option value="" hidden>
                       Select Player
                     </option>
                     {playerSelection("teamE")}
@@ -522,7 +535,7 @@ export default function TableSubmitForm(props: any) {
                   step={100}
                   pattern="^0+$|^-?\d+00$"
                   value={formData.pointsE}
-                  onChange={numInputHandler}
+                  onChange={inputHandler}
                 />
               </div>
               <div className="flex gap-1">
@@ -534,8 +547,9 @@ export default function TableSubmitForm(props: any) {
                     id="teamS"
                     value={formData.teamS}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="teamS" hidden>
+                    <option value="" hidden>
                       Select Team
                     </option>
                     {teamOptions}
@@ -546,8 +560,9 @@ export default function TableSubmitForm(props: any) {
                     id="playerS"
                     value={formData.playerS}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="playerS" hidden>
+                    <option value="" hidden>
                       Select Player
                     </option>
                     {playerSelection("teamS")}
@@ -561,7 +576,7 @@ export default function TableSubmitForm(props: any) {
                   step={100}
                   pattern="^0+$|^-?\d+00$"
                   value={formData.pointsS}
-                  onChange={numInputHandler}
+                  onChange={inputHandler}
                 />
               </div>
               <div className="flex gap-1">
@@ -573,8 +588,9 @@ export default function TableSubmitForm(props: any) {
                     id="teamW"
                     value={formData.teamW}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="teamW" hidden>
+                    <option value="" hidden>
                       Select Team
                     </option>
                     {teamOptions}
@@ -585,8 +601,9 @@ export default function TableSubmitForm(props: any) {
                     id="playerW"
                     value={formData.playerW}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="playerW" hidden>
+                    <option value="" hidden>
                       Select Player
                     </option>
                     {playerSelection("teamW")}
@@ -600,7 +617,7 @@ export default function TableSubmitForm(props: any) {
                   step={100}
                   pattern="^0+$|^-?\d+00$"
                   value={formData.pointsW}
-                  onChange={numInputHandler}
+                  onChange={inputHandler}
                 />
               </div>
               <div className="flex gap-1">
@@ -612,8 +629,9 @@ export default function TableSubmitForm(props: any) {
                     id="teamN"
                     value={formData.teamN}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="teamN" hidden>
+                    <option value="" hidden>
                       Select Team
                     </option>
                     {teamOptions}
@@ -624,8 +642,9 @@ export default function TableSubmitForm(props: any) {
                     id="playerN"
                     value={formData.playerN}
                     onChange={inputHandler}
+                    required
                   >
-                    <option value="playerN" hidden>
+                    <option value="" hidden>
                       Select Player
                     </option>
                     {playerSelection("teamN")}
@@ -639,7 +658,7 @@ export default function TableSubmitForm(props: any) {
                   step={100}
                   pattern="^0+$|^-?\d+00$"
                   value={formData.pointsN}
-                  onChange={numInputHandler}
+                  onChange={inputHandler}
                 />
               </div>
             </div>
@@ -655,10 +674,10 @@ export default function TableSubmitForm(props: any) {
           Total Points:
           <div>
             {(
-              formData.pointsE +
-              formData.pointsS +
-              formData.pointsW +
-              formData.pointsN
+              +formData.pointsE +
+              +formData.pointsS +
+              +formData.pointsW +
+              +formData.pointsN
             ).toLocaleString()}
           </div>
         </div>
@@ -670,16 +689,6 @@ export default function TableSubmitForm(props: any) {
               : "bg-gray-700 text-gray-400 hover:bg-gray-600"
           }
          `}
-          onClick={(e) => {
-            e.preventDefault();
-            if (
-              confirm(
-                "Score and new ranks resulting from this match will be reflected."
-              )
-            ) {
-              updateTeamCurrent(ranks);
-            }
-          }}
           name="applyResults"
         >
           {formData.applied ? "Results Saved" : "Save Results"}

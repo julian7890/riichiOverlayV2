@@ -220,6 +220,7 @@ export default function Overlay(props: any) {
             term={overlayData.term?.term}
             definition={overlayData.term?.definition}
             t2Data={overlayData.t2Data}
+            t2Show={overlayData.t2Show}
           />
         </div>
         {/* bg-gradient-to-b from-[#A9575D]/80 to-[#4B0C13]/80 */}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import * as Realm from "realm-web";
 import Button from "@/components/ui/Button";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -15,6 +16,7 @@ export default function MatchEdit(props: any) {
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [showHelper, setShowHelper] = useState(false);
   const [showPenalty, setShowPenalty] = useState(false);
+  const [t2Alert, setT2Alert] = useState(false);
 
   const [selector, setSelector] = useState(0);
   const [formData, setFormData] = useState(props.matchData);
@@ -94,6 +96,50 @@ export default function MatchEdit(props: any) {
         [fieldName]: false,
       }));
     }
+  };
+
+  const t2ToggleHandler = async (e: any) => {
+    e.preventDefault();
+    const fieldName = e.target.name;
+
+    if (!formData[fieldName]) {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        [fieldName]: true,
+      }));
+      try {
+        await fetch("/api/match", {
+          method: "POST",
+          body: JSON.stringify({
+            id: formData.id,
+            updateData: {
+              t2Show: true,
+            },
+          }),
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    } else {
+      setFormData((prevState: any) => ({
+        ...prevState,
+        [fieldName]: false,
+      }));
+      try {
+        await fetch("/api/match", {
+          method: "POST",
+          body: JSON.stringify({
+            id: formData.id,
+            updateData: {
+              t2Show: false,
+            },
+          }),
+        });
+      } catch (error) {
+        console.log(error);
+      }
+    }
+    setT2Alert(false);
   };
 
   const chomboHandler = (e: any) => {
@@ -1065,6 +1111,9 @@ export default function MatchEdit(props: any) {
       setFormData((prevState: any) => ({
         ...prevState,
         ...resetData,
+        t2Data: {
+          ...formData.t2Data,
+        },
       }));
       setPointData({
         currentPE: formData.setting.startPoint,
@@ -1150,6 +1199,70 @@ export default function MatchEdit(props: any) {
       pointData.houju
     );
   }, [formData, pointData.han, pointData.fu, pointData.agari, pointData.houju]);
+
+  const {
+    BSON: { ObjectId },
+  } = Realm;
+
+  const app = new Realm.App({
+    id: process.env.NEXT_PUBLIC_REALM_APP_ID as string,
+  });
+
+  useEffect(() => {
+    const login = async () => {
+      await app.logIn(
+        Realm.Credentials.apiKey(process.env.NEXT_PUBLIC_MONGODB_API as string)
+      );
+
+      const mongodb = app?.currentUser?.mongoClient("Cluster0");
+      const collection: any = mongodb?.db("nLeagueV2").collection("matches");
+
+      const watch: any = await collection.watch({
+        ids: [new ObjectId(formData.id)],
+      });
+
+      try {
+        for await (const change of watch) {
+          switch (change.operationType) {
+            case "insert": {
+              const { documentKey, fullDocument } = change;
+              console.log(`new document: ${documentKey}`, fullDocument);
+              break;
+            }
+            case "update": {
+              const changeData = await change.updateDescription.updatedFields;
+              Object.keys(changeData).forEach((key) => {
+                if (key.includes("t2Data.points")) {
+                  setT2Alert(true);
+                }
+              });
+
+              console.log(changeData);
+              break;
+            }
+            case "replace": {
+              const { documentKey, fullDocument } = change;
+              console.log(`replaced document: ${documentKey}`, fullDocument);
+              break;
+            }
+            case "delete": {
+              const { documentKey } = change;
+              console.log(`deleted document: ${documentKey}`);
+              break;
+            }
+          }
+        }
+      } catch (error) {
+        console.log(error);
+      }
+    };
+
+    try {
+      login();
+    } catch (error) {
+      console.log(error);
+    }
+  }, []);
 
   return (
     <form className="flex flex-col justify-around items-center relative overflow-x-hidden">
@@ -1374,6 +1487,25 @@ export default function MatchEdit(props: any) {
               {formData.playerHidden
                 ? "Player Info Hidden"
                 : "Hide Player Info"}
+            </button>
+            <button
+              className={`${
+                formData.t2Show
+                  ? "bg-red-700 text-white hover:bg-red-600"
+                  : "bg-gray-700 text-gray-400 hover:bg-gray-600"
+              } relative flex justify-center`}
+              onClick={t2ToggleHandler}
+              name="t2Show"
+            >
+              <span
+                className={`absolute top-1 right-1 flex  justify-center items-center h-4 w-4 ${
+                  t2Alert ? "" : "hidden"
+                }`}
+              >
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-sky-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-3 w-3 bg-sky-500"></span>
+              </span>
+              {formData.t2Show ? "T2 Info Showing" : "Show T2 Info"}
             </button>
             <button
               className={`${

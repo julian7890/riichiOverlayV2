@@ -14,8 +14,6 @@ export default function T2Edit(props: any) {
     return b.score - a.score;
   });
 
-  console.log(formData);
-
   const penaltyHandler = (e: any) => {
     e.preventDefault();
     setShowPenalty(!showPenalty);
@@ -74,21 +72,49 @@ export default function T2Edit(props: any) {
     }));
   };
 
-  const toggleHandler = (e: any) => {
+  const toggleHandler = async (e: any) => {
     e.preventDefault();
     const fieldName = e.target.name;
-    if (!formData.t2Data[fieldName]) {
+
+    if (!formData[fieldName]) {
       setFormData((prevState: any) => ({
         ...prevState,
-        t2Data: { ...prevState.t2Data, [fieldName]: true },
+        [fieldName]: true,
       }));
+      try {
+        await fetch("/api/match", {
+          method: "POST",
+          body: JSON.stringify({
+            id: formData.id,
+            updateData: {
+              t2Show: true,
+            },
+          }),
+        });
+      } catch (error) {
+        console.log(error);
+      }
     } else {
       setFormData((prevState: any) => ({
         ...prevState,
-        t2Data: { ...prevState.t2Data, [fieldName]: false },
+        [fieldName]: false,
       }));
+      try {
+        await fetch("/api/match", {
+          method: "POST",
+          body: JSON.stringify({
+            id: formData.id,
+            updateData: {
+              t2Show: false,
+            },
+          }),
+        });
+      } catch (error) {
+        console.log(error);
+      }
     }
   };
+
 
   const updatePrisma = async (updateData: any) => {
     try {
@@ -510,14 +536,14 @@ export default function T2Edit(props: any) {
           </div>
           <button
             className={`${
-              formData.t2Data.showInfo
+              formData.t2Show
                 ? "bg-red-700 text-white hover:bg-red-600"
                 : "bg-gray-700 text-gray-400 hover:bg-gray-600"
             }`}
             onClick={toggleHandler}
-            name="showInfo"
+            name="t2Show"
           >
-            {formData.t2Data.showInfo ? "T2 Info Showing" : "Show T2 Info"}
+            {formData.t2Show ? "T2 Info Showing" : "Show T2 Info"}
           </button>
           <button
             className="bg-gray-700 text-gray-400 hover:bg-gray-600"

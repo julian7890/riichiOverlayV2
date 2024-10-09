@@ -2,13 +2,18 @@ import { dividerClasses } from "@mui/material";
 import classes from "./SubContainer.module.css";
 import Image from "next/image";
 
-export default function SubContainer({ term, definition, t2Data }: any) {
+export default function SubContainer({
+  term,
+  definition,
+  t2Data,
+  t2Show,
+}: any) {
   return (
     // bg-gradient-to-b from-[#A9575D] to-[#4B0C13]
     <div
       className={`w-auto h-fit absolute flex items-center p-5 mx-5 rounded-lg bg-black/50  transition duration-700 -translate-y-full ${
         term ? classes.showTable : ""
-      } ${t2Data.showInfo && !term ? classes.showT2Info : ""}`}
+      } ${t2Show && !term ? classes.showT2Info : ""}`}
     >
       <div className="flex flex-col gap-8 justify-center items-center">
         <div className="text-3xl tracking-wide">{term}</div>
@@ -22,9 +27,7 @@ export default function SubContainer({ term, definition, t2Data }: any) {
               <div className="flex justify-center">Table 2 Points</div>
               <div className="t2windRound flex justify-center p-4">
                 {t2Data.applied ? (
-                   <div>
-                   FINAL SCORE
-                 </div>
+                  <div>FINAL SCORE</div>
                 ) : (
                   <div className="flex justify-center gap-2">
                     <div id="t2wind" className="t2wind">

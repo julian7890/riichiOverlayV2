@@ -83,6 +83,7 @@ model matches {
   wind            String    @default("east")
   term            Json?
   t2Data          Json?     @default("{}")
+  t2Show          Boolean   @default(false)
 }
 
 model results {

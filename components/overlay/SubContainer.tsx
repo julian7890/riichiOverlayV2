@@ -55,7 +55,11 @@ export default function SubContainer({
               <div id="t2nameE" className="pt-4">
                 {t2Data.playerE}{" "}
               </div>
-              <div id="t2pointsE">{t2Data.pointsE.toLocaleString()}</div>
+              <div id="t2pointsE">
+                {parseFloat(t2Data.pointsE)
+                  ? parseFloat(t2Data.pointsE).toLocaleString()
+                  : ""}
+              </div>
             </div>
             <div className="flex flex-col justify-center items-center">
               <div className="w-24">
@@ -70,7 +74,12 @@ export default function SubContainer({
               <div id="t2nameS" className="pt-4">
                 {t2Data.playerS}{" "}
               </div>
-              <div id="t2pointsS">{t2Data.pointsS.toLocaleString()}</div>
+              <div id="t2pointsS">
+                {" "}
+                {parseFloat(t2Data.pointsS)
+                  ? parseFloat(t2Data.pointsS).toLocaleString()
+                  : ""}
+              </div>
             </div>
             <div className="flex flex-col justify-center items-center">
               <div className="w-24">
@@ -85,7 +94,12 @@ export default function SubContainer({
               <div id="t2nameW" className="pt-4">
                 {t2Data.playerW}{" "}
               </div>
-              <div id="t2pointsW">{t2Data.pointsW.toLocaleString()}</div>
+              <div id="t2pointsW">
+                {" "}
+                {parseFloat(t2Data.pointsW)
+                  ? parseFloat(t2Data.pointsW).toLocaleString()
+                  : ""}
+              </div>
             </div>
             <div className="flex flex-col justify-center items-center">
               <div className="w-24">
@@ -100,7 +114,12 @@ export default function SubContainer({
               <div id="t2nameN" className="pt-4">
                 {t2Data.playerN}{" "}
               </div>
-              <div id="t2pointsN">{t2Data.pointsN.toLocaleString()}</div>
+              <div id="t2pointsN">
+                {" "}
+                {parseFloat(t2Data.pointsN)
+                  ? parseFloat(t2Data.pointsN).toLocaleString()
+                  : ""}
+              </div>
             </div>
           </div>
         </div>

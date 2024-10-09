@@ -115,7 +115,6 @@ export default function T2Edit(props: any) {
     }
   };
 
-
   const updatePrisma = async (updateData: any) => {
     try {
       const res = await fetch("/api/match", {

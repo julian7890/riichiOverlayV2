@@ -48,7 +48,6 @@ export default function NewMatchForm(props: any) {
     t2Data: {
       wind: "east",
       round: 1,
-      showInfo: false,
       pointsE: 30000,
       pointsS: 30000,
       pointsW: 30000,

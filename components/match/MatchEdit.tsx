@@ -184,7 +184,6 @@ export default function MatchEdit(props: any) {
 
   const openRiichiHandler = (e: any) => {
     e.preventDefault();
-    riichiHandler(e);
     const fieldName = e.target.name;
     const position = fieldName.at(-1);
 
@@ -193,21 +192,22 @@ export default function MatchEdit(props: any) {
     const riichi = [...formData.riichi];
 
     const tenpai = "tenpai" + position;
+
     if (!formData[fieldName]) {
       riichi[index] = true;
       setFormData((prevState: any) => ({
         ...prevState,
         [fieldName]: true,
-        riichi: riichi,
       }));
     } else {
       riichi[index] = false;
       setFormData((prevState: any) => ({
         ...prevState,
         [fieldName]: false,
-        riichi: riichi,
       }));
     }
+    if (formData.riichi[index]) return;
+    riichiHandler(e);
   };
 
   const updatePrisma = async (updateData: any) => {

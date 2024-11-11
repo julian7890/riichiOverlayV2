@@ -50,10 +50,7 @@ model matches {
   playerN         String
   playerS         String
   playerW         String
-  openRiichiE     Boolean   @default(false)
-  openRiichiN     Boolean   @default(false)
-  openRiichiS     Boolean   @default(false)
-  openRiichiW     Boolean   @default(false)
+  openRiichi      Boolean[] @default([false, false, false, false])
   oya             String    @default("east")
   playerHidden    Boolean   @default(false)
   pointsE         Int
@@ -84,6 +81,7 @@ model matches {
   term            Json?
   t2Data          Json?     @default("{}")
   t2Show          Boolean   @default(false)
+  version         Int       @default(1)
 }
 
 model results {

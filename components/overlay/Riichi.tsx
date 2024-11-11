@@ -41,25 +41,25 @@ export default function Riichi({ overlayData, changeData }: any) {
     if (changeData?.[`riichi.0`]) {
       setRiichiTeam(overlayData.teamE);
       animate();
-      if (changeData?.openRiichiE) {
+      if (changeData?.[`openRiichi.0`]) {
         openRiichi.play();
       }
     } else if (changeData?.[`riichi.1`]) {
       setRiichiTeam(overlayData.teamS);
       animate();
-      if (changeData?.openRiichiS) {
+      if (changeData?.[`openRiichi.1`]) {
         openRiichi.play();
       }
     } else if (changeData?.[`riichi.2`]) {
       setRiichiTeam(overlayData.teamW);
       animate();
-      if (changeData?.openRiichiW) {
+      if (changeData?.[`openRiichi.2`]) {
         openRiichi.play();
       }
     } else if (changeData?.[`riichi.3`]) {
       setRiichiTeam(overlayData.teamN);
       animate();
-      if (changeData?.openRiichiN) {
+      if (changeData?.[`openRiichi.3`]) {
         openRiichi.play();
       }
     }

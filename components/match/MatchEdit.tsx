@@ -189,21 +189,19 @@ export default function MatchEdit(props: any) {
 
     const indexArr = ["E", "S", "W", "N"];
     const index = indexArr.indexOf(position);
-    const riichi = [...formData.riichi];
+    const openRiichi = [...formData.openRiichi];
 
-    const tenpai = "tenpai" + position;
-
-    if (!formData[fieldName]) {
-      riichi[index] = true;
+    if (!openRiichi[index]) {
+      openRiichi[index] = true;
       setFormData((prevState: any) => ({
         ...prevState,
-        [fieldName]: true,
+        openRiichi: openRiichi,
       }));
     } else {
-      riichi[index] = false;
+      openRiichi[index] = false;
       setFormData((prevState: any) => ({
         ...prevState,
-        [fieldName]: false,
+        openRiichi: openRiichi,
       }));
     }
     if (formData.riichi[index]) return;
@@ -232,8 +230,8 @@ export default function MatchEdit(props: any) {
     const indexArr = ["E", "S", "W", "N"];
     const index = indexArr.indexOf(position);
     const riichi = [...formData.riichi];
+    const openRiichi = [...formData.openRiichi];
 
-    const openRiichi = "openRiichi" + position;
     const tenpai = "tenpai" + position;
     const points = "points" + position;
     const cp = "currentP" + position;
@@ -258,12 +256,12 @@ export default function MatchEdit(props: any) {
         [cp]: currentPoints - 1000,
         [mp]: currentPoints - 1000,
       }));
-      // updatePrisma(updateData);
     } else {
       riichi[index] = false;
+      openRiichi[index] = false;
       const updateData = {
         riichi: riichi,
-        [openRiichi]: false,
+        openRiichi: openRiichi,
         [tenpai]: false,
         [points]: currentPoints + 1000,
         agari: "",
@@ -278,44 +276,14 @@ export default function MatchEdit(props: any) {
         [cp]: currentPoints + 1000,
         [mp]: currentPoints + 1000,
       }));
-      // updatePrisma(updateData);
     }
     document.getElementById("waits" + position)!.focus();
-  };
-
-  const formatWaits = (tileString: any) => {
-    let chars = tileString.split("");
-    let temp = [];
-    let tiles = [];
-    while (chars.length) {
-      let char = chars.shift();
-      if ("1235468790*".includes(char)) {
-        temp.unshift(char);
-      } else if ("mpsz".includes(char)) {
-        while (temp.length) {
-          let num = temp.pop();
-          if (num === "*") {
-            let lastTile: any = tiles[tiles.length - 1];
-            if (!lastTile.includes("(f)")) {
-              tiles[tiles.length - 1] = lastTile + "(f)";
-            }
-          } else {
-            tiles.push(num + char);
-          }
-        }
-      } else {
-        char = "";
-      }
-    }
-    return tiles;
   };
 
   const waitsHandler = (e: any) => {
     const fieldName = e.target.name;
     const position = fieldName.at(-1);
-    // const waitString = e.target.value;
     const waits = e.target.value;
-    // const waits = formatWaits(waitString);
     const tenpai = "tenpai" + position;
     if (waits.length > 0) {
       setFormData((prevState: any) => ({
@@ -1028,10 +996,7 @@ export default function MatchEdit(props: any) {
   const nextRound = () => {
     const resetData = {
       dora: ["1d", "1d", "1d", "1d", "1d"],
-      openRiichiE: false,
-      openRiichiS: false,
-      openRiichiW: false,
-      openRiichiN: false,
+      openRiichi: [false, false, false, false],
       tenpaiE: false,
       tenpaiS: false,
       tenpaiW: false,
@@ -1091,10 +1056,7 @@ export default function MatchEdit(props: any) {
         pointsS: formData.setting.startPoint,
         pointsW: formData.setting.startPoint,
         pointsN: formData.setting.startPoint,
-        openRiichiE: false,
-        openRiichiS: false,
-        openRiichiW: false,
-        openRiichiN: false,
+        openRiichi: [false, false, false, false],
         tenpaiE: false,
         tenpaiS: false,
         tenpaiW: false,
@@ -1148,38 +1110,11 @@ export default function MatchEdit(props: any) {
   };
 
   const applyResult = async () => {
-    // try {
-    //   const res = await fetch("/api/match", {
-    //     method: "POST",
-    //     body: JSON.stringify({
-    //       id: formData.id,
-    //       updateData: { applied: true },
-    //     }),
-    //   });
-    //   const updatedData = await res.json();
-    //   // console.log({ "Prisma database updated": updatedData });
-    // } catch (error) {
-    //   console.log(error);
-    // }
     setFormData((prevState: any) => ({
       ...prevState,
       applied: true,
     }));
   };
-
-  // const termHandler = (term: any) => {
-  //   // console.log(term);
-  //   setFormData((prevState: any) => ({
-  //     ...prevState,
-  //     term,
-  //   }));
-  //   setTimeout(() => {
-  //     setFormData((prevState: any) => ({
-  //       ...prevState,
-  //       term: { term: "", definition: "" },
-  //     }));
-  //   }, 10700);
-  // };
 
   const toggleCollapse = (e: any) => {
     e.preventDefault();
@@ -1590,8 +1525,8 @@ export default function MatchEdit(props: any) {
           <div className="flex flex-wrap md:flex-col justify-center gap-1">
             <div className="hidden md:flex flex-col md:flex-row justify-around text-center">
               <div className="w-14 mr-12">Oya</div>
-              <div className="w-[190px]">Team</div>
-              <div className="w-[135px]">Player</div>
+              <div className="w-[180px]">Team</div>
+              <div className="w-[120px]">Player</div>
               <div className="w-[112px]">Current Points</div>
               <div className="w-[112px]">P/L</div>
               <div className="w-[112px]">Points to Set</div>
@@ -1699,7 +1634,7 @@ export default function MatchEdit(props: any) {
                       id="openRiichiE"
                       onClick={openRiichiHandler}
                     >
-                      {formData.openRiichiE ? (
+                      {formData.openRiichi[0] ? (
                         <span className="pointer-events-none">&#10003;</span>
                       ) : (
                         ""
@@ -1838,7 +1773,7 @@ export default function MatchEdit(props: any) {
                       id="openRiichiS"
                       onClick={openRiichiHandler}
                     >
-                      {formData.openRiichiS ? (
+                      {formData.openRiichi[1] ? (
                         <span className="pointer-events-none">&#10003;</span>
                       ) : (
                         ""
@@ -1976,7 +1911,7 @@ export default function MatchEdit(props: any) {
                       id="openRiichiW"
                       onClick={openRiichiHandler}
                     >
-                      {formData.openRiichiW ? (
+                      {formData.openRiichi[2] ? (
                         <span className="pointer-events-none">&#10003;</span>
                       ) : (
                         ""
@@ -2116,7 +2051,7 @@ export default function MatchEdit(props: any) {
                       id="openRiichiN"
                       onClick={openRiichiHandler}
                     >
-                      {formData.openRiichiN ? (
+                      {formData.openRiichi[3] ? (
                         <span className="pointer-events-none">&#10003;</span>
                       ) : (
                         ""

@@ -40,7 +40,10 @@ export default function MatchList(props: any) {
           {page + 1}
           <button
             className="bg-red-500 px-2 rounded-md text-red-200"
-            onClick={() => setPage(page + 1)}
+            onClick={(e) => {
+              e.preventDefault();
+              setPage(page + 1);
+            }}
             disabled={page + 1 == pageMax}
           >
             &#10095;

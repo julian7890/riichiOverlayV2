@@ -9,13 +9,16 @@ export async function GET(request: any) {
 
 export async function POST(request: any) {
   const res = await request.json();
-  // console.log(res)
+  res.updateData.version = { increment: 1 };
   if (!res.id) {
     const result = await prisma.matches.create({ data: res });
     return NextResponse.json(result);
   } else {
-    const updatedMatch = await prisma.matches.update({
+    const currentVersion = await prisma.matches.findUnique({
       where: { id: res.id },
+    });
+    const updatedMatch = await prisma.matches.update({
+      where: { id: res.id, version: currentVersion?.version },
       data: res.updateData,
     });
     revalidatePath("/edit/[id]", "page");

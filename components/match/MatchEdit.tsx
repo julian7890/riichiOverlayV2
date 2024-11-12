@@ -1099,7 +1099,7 @@ export default function MatchEdit(props: any) {
       setSelector(0);
       setErrorMessage("");
       setPointMessage("");
-      updatePrisma(resetData);
+      // updatePrisma(resetData);
       const waits = document.querySelectorAll(
         "#waitsE, #waitsS, #waitsW, #waitsN"
       );

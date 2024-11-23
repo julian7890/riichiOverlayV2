@@ -50,6 +50,7 @@ export default function SubContainer({
                   height={100}
                   alt="t2teamElogo"
                   className="w-auto h-auto"
+                  loading='eager'
                 />
               </div>
               <div id="t2nameE" className="pt-4">
@@ -69,6 +70,7 @@ export default function SubContainer({
                   height={100}
                   alt="t2teamSlogo"
                   className="w-auto h-auto"
+                  loading='eager'
                 />
               </div>
               <div id="t2nameS" className="pt-4">
@@ -89,6 +91,7 @@ export default function SubContainer({
                   height={100}
                   alt="t2teamWlogo"
                   className="w-auto h-auto"
+                  loading='eager'
                 />
               </div>
               <div id="t2nameW" className="pt-4">
@@ -109,6 +112,7 @@ export default function SubContainer({
                   height={100}
                   alt="t2teamNlogo"
                   className="w-auto h-auto"
+                  loading='eager'
                 />
               </div>
               <div id="t2nameN" className="pt-4">

@@ -13,15 +13,28 @@ export async function POST(request: any) {
     const result = await prisma.matches.create({ data: res });
     return NextResponse.json(result);
   } else {
-res.updateData.version = { increment: 1 };
-    const currentVersion = await prisma.matches.findUnique({
-      where: { id: res.id },
-    });
-    const updatedMatch = await prisma.matches.update({
-      where: { id: res.id, version: currentVersion?.version },
-      data: res.updateData,
-    });
-    revalidatePath("/edit/[id]", "page");
-    return NextResponse.json(updatedMatch);
+    try {
+      res.updateData.version = { increment: 1 };
+      const currentVersion = await prisma.matches.findUnique({
+        where: { id: res.id },
+      });
+      const updatedMatch = await prisma.matches.update({
+        where: { id: res.id, version: currentVersion?.version },
+        data: res.updateData,
+      });
+
+      return NextResponse.json(updatedMatch);
+    } catch (error) {
+      res.updateData.version = { increment: 1 };
+      const currentVersion = await prisma.matches.findUnique({
+        where: { id: res.id },
+      });
+      const updatedMatch = await prisma.matches.update({
+        where: { id: res.id, version: currentVersion?.version },
+        data: res.updateData,
+      });
+
+      return NextResponse.json(updatedMatch);
+    }
   }
 }

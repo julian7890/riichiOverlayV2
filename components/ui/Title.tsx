@@ -6,6 +6,7 @@ import Link from "next/link";
 const anton = Anton({
   weight: "400",
   subsets: ["latin"],
+  display: 'swap'
 });
 
 export default function Title() {

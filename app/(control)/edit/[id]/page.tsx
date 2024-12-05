@@ -15,6 +15,8 @@ export default async function editPage({ params }: params) {
   const teamsData = await prisma.teams.findMany({});
   teamsData.sort((a, b) => a.team.localeCompare(b.team));
   const termsData = await prisma.terms.findMany({});
+  termsData.sort((a, b) => a.term.localeCompare(b.term));
+
   const resultsData = await prisma.results.findMany({});
 
   for (let team of teamsData) {

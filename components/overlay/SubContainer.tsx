@@ -23,7 +23,7 @@ export default function SubContainer({
       <div className={`${term ? "hidden" : ""}`}>
         <div className={`t2PointsContainer`}>
           <div className="t2matchInfo flex flex-col justify-center text-3xl">
-            <div className="flex justify-around items-center">
+            <div className="flex justify-center gap-8 items-center">
               <div className="flex justify-center">Table 2 Points</div>
               <div className="t2windRound flex justify-center p-4">
                 {t2Data.applied ? (
@@ -41,7 +41,7 @@ export default function SubContainer({
               </div>
             </div>
           </div>
-          <div className="t2Points flex justify-between gap-8 text-3xl text-center text-nowrap">
+          <div className="t2Points grid grid-cols-4 gap-8 text-3xl text-center text-nowrap">
             <div className="flex flex-col justify-center items-center">
               <div className="w-24">
                 <Image
@@ -50,7 +50,7 @@ export default function SubContainer({
                   height={100}
                   alt="t2teamElogo"
                   className="w-auto h-auto"
-                  loading='eager'
+                  loading="eager"
                 />
               </div>
               <div id="t2nameE" className="pt-4">
@@ -59,7 +59,7 @@ export default function SubContainer({
               <div id="t2pointsE">
                 {parseFloat(t2Data.pointsE)
                   ? parseFloat(t2Data.pointsE).toLocaleString()
-                  : ""}
+                  : 0}
               </div>
             </div>
             <div className="flex flex-col justify-center items-center">
@@ -70,7 +70,7 @@ export default function SubContainer({
                   height={100}
                   alt="t2teamSlogo"
                   className="w-auto h-auto"
-                  loading='eager'
+                  loading="eager"
                 />
               </div>
               <div id="t2nameS" className="pt-4">
@@ -80,7 +80,7 @@ export default function SubContainer({
                 {" "}
                 {parseFloat(t2Data.pointsS)
                   ? parseFloat(t2Data.pointsS).toLocaleString()
-                  : ""}
+                  : 0}
               </div>
             </div>
             <div className="flex flex-col justify-center items-center">
@@ -91,7 +91,7 @@ export default function SubContainer({
                   height={100}
                   alt="t2teamWlogo"
                   className="w-auto h-auto"
-                  loading='eager'
+                  loading="eager"
                 />
               </div>
               <div id="t2nameW" className="pt-4">
@@ -101,7 +101,7 @@ export default function SubContainer({
                 {" "}
                 {parseFloat(t2Data.pointsW)
                   ? parseFloat(t2Data.pointsW).toLocaleString()
-                  : ""}
+                  : 0}
               </div>
             </div>
             <div className="flex flex-col justify-center items-center">
@@ -112,7 +112,7 @@ export default function SubContainer({
                   height={100}
                   alt="t2teamNlogo"
                   className="w-auto h-auto"
-                  loading='eager'
+                  loading="eager"
                 />
               </div>
               <div id="t2nameN" className="pt-4">
@@ -122,7 +122,7 @@ export default function SubContainer({
                 {" "}
                 {parseFloat(t2Data.pointsN)
                   ? parseFloat(t2Data.pointsN).toLocaleString()
-                  : ""}
+                  : 0}
               </div>
             </div>
           </div>

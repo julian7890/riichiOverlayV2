@@ -18,7 +18,9 @@ export default function MatchEdit(props: any) {
   const [showPenalty, setShowPenalty] = useState(false);
   const [t2Alert, setT2Alert] = useState(false);
 
-  const [selector, setSelector] = useState(0);
+  const [selector, setSelector] = useState(
+    props.matchData.dora.findIndex((tile: string) => tile == "1d")
+  );
   const [formData, setFormData] = useState(props.matchData);
   const [pointData, setPointData]: any = useState({
     currentPE: props.matchData.pointsE,
@@ -45,7 +47,7 @@ export default function MatchEdit(props: any) {
   let plN = pointData.manualPN - pointData.currentPN;
 
   const [doraData, setDoraData] = useState(props.matchData.dora);
-  
+
   const total =
     +pointData.currentPE +
     +pointData.currentPS +
@@ -1274,7 +1276,7 @@ export default function MatchEdit(props: any) {
 
         <div
           className={`flex flex-col md:flex-row gap-6 overflow-hidden md:overflow-visible transition-all duration-200 md:max-h-fit ${
-            isCollapsed ? "max-h-0" : "max-h-[36rem] pt-4"
+            isCollapsed ? "max-h-0" : "max-h-[38rem] pt-4"
           }`}
         >
           <div className="flex flex-col">

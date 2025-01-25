@@ -17,8 +17,8 @@ export default function Riichi({ overlayData, changeData }: any) {
   const [riichiTeam, setRiichiTeam] = useState(null);
   const riichiRef = useRef<Player>(null);
 
-  const sound = new Howl({ src: ["/resources/se/riichiSE4.mp3"], volume: 0.8 });
-  const openRiichi = new Howl({ src: ["/resources/se/openRiichiSE.wav"], volume: 0.8 });
+  const sound = new Howl({ src: ["/resources/se/riichiSE4.mp3"], volume: 0.9 });
+  const openRiichi = new Howl({ src: ["/resources/se/openRiichiSE.wav"], volume: 0.9 });
 
   const animate = () => {
     setRiichiAnimation(true);

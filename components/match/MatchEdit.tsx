@@ -44,8 +44,8 @@ export default function MatchEdit(props: any) {
   let plW = pointData.manualPW - pointData.currentPW;
   let plN = pointData.manualPN - pointData.currentPN;
 
-  const [doraData, setDoraData] = useState(["1d", "1d", "1d", "1d", "1d"]);
-
+  const [doraData, setDoraData] = useState(props.matchData.dora);
+  
   const total =
     +pointData.currentPE +
     +pointData.currentPS +
@@ -683,7 +683,7 @@ export default function MatchEdit(props: any) {
 
   const tileHandler = (e: any) => {
     e.preventDefault();
-    const newDoraArr = doraData.map((current, index) => {
+    const newDoraArr = doraData.map((current: any, index: number) => {
       if (index == selector) {
         return e.target.name;
       } else {

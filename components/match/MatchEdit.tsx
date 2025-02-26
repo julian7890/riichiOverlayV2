@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import Image from "next/image";
 import Standings from "./Standings";
 import Penalty from "./Penalty";
+import FinalsStandings from "./FinalsStandings";
 
 type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
 
@@ -1338,20 +1339,27 @@ export default function MatchEdit(props: any) {
                 <option value="false">Off</option>
               </select>
             </div>
-            <div className="flex space-x-6 py-1">
-              <label htmlFor="week" className="w-28">
-                Week
-              </label>
-              <input
-                className="text-black px-2"
-                type="number"
-                id="week"
-                name="week"
-                min="1"
-                value={formData.week}
-                onChange={numInputHandler}
-              />
-            </div>
+            {formData.isFinals ? (
+              <div className="flex space-x-6 py-1 pt-6">
+                <div className="w-28 font-bold">Finals</div>
+              </div>
+            ) : (
+              <div className="flex space-x-6 py-1">
+                <label htmlFor="week" className="w-28">
+                  Week
+                </label>
+                <input
+                  className="text-black px-2"
+                  type="number"
+                  id="week"
+                  name="week"
+                  min="1"
+                  value={formData.week}
+                  onChange={numInputHandler}
+                />
+              </div>
+            )}
+
             <div className="flex space-x-6 py-1">
               <label htmlFor="game" className="w-28">
                 Game
@@ -2360,14 +2368,25 @@ export default function MatchEdit(props: any) {
             </div>
           </div>
         </div>
+        {formData.isFinals ? (
+          <FinalsStandings
+            teamsData={props.teamsData}
+            resultsData={props.resultsData}
+            finalsTeamData={props.finalsTeamData}
+            formData={formData}
+            onToggleHandler={toggleHandler}
+            onApplyResult={applyResult}
+          />
+        ) : (
+          <Standings
+            teamsData={props.teamsData}
+            resultsData={props.resultsData}
+            formData={formData}
+            onToggleHandler={toggleHandler}
+            onApplyResult={applyResult}
+          />
+        )}
 
-        <Standings
-          teamsData={props.teamsData}
-          resultsData={props.resultsData}
-          formData={formData}
-          onToggleHandler={toggleHandler}
-          onApplyResult={applyResult}
-        />
         <div className={`${showPenalty ? "" : "hidden"}`}>
           <Penalty
             formData={formData}

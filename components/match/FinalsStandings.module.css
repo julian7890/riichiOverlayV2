@@ -1,0 +1,9 @@
+.standings th {
+  padding: 0.5rem;
+  border: 1px solid white;
+}
+
+.standings td {
+  padding: 0.2rem;
+  border: 1px solid silver;
+}

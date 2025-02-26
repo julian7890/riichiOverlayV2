@@ -13,5 +13,6 @@ export default async function OverlayPage({ params }: params) {
   });
   const teamsData = await prisma.teams.findMany({});
   teamsData.sort((a, b) => a.team.localeCompare(b.team));
-  return <Overlay matchData={matchData} teamsData={teamsData} />;
+  const finalsTeamsData = await prisma.finals.findMany({})
+  return <Overlay matchData={matchData} teamsData={teamsData} finalsTeamsData={finalsTeamsData}/>;
 }

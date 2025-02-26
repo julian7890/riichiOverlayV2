@@ -23,7 +23,9 @@ export default function Overlay(props: any) {
 
   const [overlayData, setOverlayData] = useState(props.matchData);
   const [changeData, setChangeData] = useState(null);
-  const [result, setResult] = useState(props.teamsData);
+  const [result, setResult] = useState(
+    props.matchData.isFinals ? props.finalsTeamsData : props.teamsData
+  );
   const [logo, setLogo] = useState(1);
 
   const app = new Realm.App({
@@ -268,7 +270,22 @@ export default function Overlay(props: any) {
                   <div className="text-3xl text-center text-nowrap px-2">
                     N LEAGUE S3
                   </div>
-                  {overlayData.week ? (
+                  {overlayData.isFinals ? (
+                    <div className="flex text-lg lg:text-3xl gap-4">
+                      <div className="flex items-center">
+                        <div>Finals</div>
+                      </div>
+                      <div className="flex items-center">
+                        <div>Game</div>
+                        <div
+                          id="game"
+                          className="text-lg lg:text-3xl text-center px-2"
+                        >
+                          {overlayData.game}
+                        </div>
+                      </div>
+                    </div>
+                  ) : overlayData.week ? (
                     <div className="flex text-lg lg:text-3xl gap-2">
                       <div className="flex items-center">
                         <div>Week</div>
@@ -292,6 +309,7 @@ export default function Overlay(props: any) {
                   ) : (
                     ""
                   )}
+
                   <div className="text-2xl lg:text-5xl tracking-wide text-center">
                     {overlayData.date}
                   </div>

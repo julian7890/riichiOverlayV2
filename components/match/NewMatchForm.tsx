@@ -45,6 +45,7 @@ export default function NewMatchForm(props: any) {
     pointsN: 30000,
     chombo: [0, 0, 0, 0],
     late: [0, 0, 0, 0],
+    dora: ["1d", "1d", "1d", "1d", "1d"],
     t2Data: {
       wind: "east",
       round: 1,
@@ -56,6 +57,7 @@ export default function NewMatchForm(props: any) {
       late: [0, 0, 0, 0],
       applied: false,
     },
+    isFinals: false,
   });
 
   const total =
@@ -78,6 +80,13 @@ export default function NewMatchForm(props: any) {
         [fieldName]: fieldValue,
       }));
     }
+  };
+
+  const finalsHandler = (e: any) => {
+    setFormData((prevState) => ({
+      ...prevState,
+      isFinals: !formData.isFinals,
+    }));
   };
 
   const numInputHandler = (e: any) => {
@@ -261,6 +270,17 @@ export default function NewMatchForm(props: any) {
               name="commentator"
               value={formData.commentator}
               onChange={inputHandler}
+            />
+          </div>
+          <div className="flex items-center">
+            <label htmlFor="isFinals">Finals</label>
+            <input
+              className="text-black pl-4 m-4"
+              type="checkbox"
+              id="isFinals"
+              name="isFinals"
+              checked={formData.isFinals}
+              onChange={finalsHandler}
             />
           </div>
         </div>

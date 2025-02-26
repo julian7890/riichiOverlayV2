@@ -18,18 +18,18 @@ model archive {
 }
 
 model finals {
-  id      String @id @default(auto()) @map("_id") @db.ObjectId
-  v       Int    @map("__v")
-  date    String
-  t1e     String
-  t1eTeam String
-  t1n     String
-  t1nTeam String
-  t1s     String
-  t1sTeam String
-  t1w     String
-  t1wTeam String
-  week    String
+  id      String   @id @default(auto()) @map("_id") @db.ObjectId
+  v       Int      @map("__v")
+  game    Int?
+  logo    String
+  members String[]
+  initial Float?
+  score   Float?
+  post    Float?
+  rank    Int?
+  newRank Int?
+  team    String
+  gain    Float?
 }
 
 model matches {
@@ -81,6 +81,7 @@ model matches {
   term            Json?
   t2Data          Json?     @default("{}")
   t2Show          Boolean   @default(false)
+  isFinals        Boolean?
   version         Int       @default(1)
 }
 
@@ -108,6 +109,34 @@ model results {
   teamW     String
   chombo    Int[]
   late      Int[]
+  finals    Boolean?
+}
+
+model finalsResults {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  date      String
+  timestamp DateTime
+  table     Int
+  game      Int
+  playerE   String
+  playerN   String
+  playerS   String
+  playerW   String
+  pointsE   Int
+  pointsN   Int
+  pointsS   Int
+  pointsW   Int
+  scoreE    Float?
+  scoreN    Float?
+  scoreS    Float?
+  scoreW    Float?
+  teamE     String
+  teamN     String
+  teamS     String
+  teamW     String
+  chombo    Int[]
+  late      Int[]
+  finals    Boolean?
 }
 
 model members {

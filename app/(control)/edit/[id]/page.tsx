@@ -1,6 +1,7 @@
 import prisma from "@/lib/prisma";
 import MatchEdit from "@/components/match/MatchEdit";
 import SideTab from "@/components/match/SideTab";
+import { getPlayerList } from "@/actions/getPlayerList";
 
 type params = {
   params: {
@@ -12,6 +13,8 @@ export default async function editPage({ params }: params) {
   const matchData = await prisma.matches.findUnique({
     where: { id: params.id },
   });
+
+  const playerData = await getPlayerList();
 
   const teamsData = await prisma.teams.findMany({});
   teamsData.sort((a, b) => a.team.localeCompare(b.team));
@@ -170,6 +173,7 @@ export default async function editPage({ params }: params) {
         termsData={termsData}
         resultsData={resultsData}
         finalsTeamData={finalsTeamData}
+        playerData={playerData}
       />
     </div>
   );

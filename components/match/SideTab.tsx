@@ -67,12 +67,12 @@ export default function SideTab({ termsData, matchId }: any) {
 
   return (
     <div
-      className={`flex flex-wrap gap-2 absolute right-0 top-0 md:top-30 w-2/3 md:w-1/5 z-20 bg-[#a9575d] rounded-l-xl transition ease-in-out duration-300 ${
+      className={`flex flex-wrap gap-2 absolute right-0 top-0 md:top-30 w-2/3 md:w-1/5 z-20 bg-[#605dfa] rounded-l-xl transition ease-in-out duration-300 ${
         showTab ? "" : "translate-x-full"
       }`}
     >
       <button
-        className="absolute w-fit bg-[#a9575d] -translate-x-full rounded-l-xl p-4 pr-5 top-1 md:top-10 left-1"
+        className="absolute w-fit bg-[#605dfa] -translate-x-full rounded-l-xl p-4 pr-5 top-1 md:top-10 left-1"
         onClick={toggleTab}
       >
         Side Tab
@@ -80,7 +80,7 @@ export default function SideTab({ termsData, matchId }: any) {
       <div className="p-4 pb-8">
         <div className="flex justify-center text-2xl p-4">Terms</div>
         <div className="flex flex-wrap gap-2">{terms}</div>
-        <div className="flex justify-center text-2xl p-4 text-center">
+        {/* <div className="flex justify-center text-2xl p-4 text-center">
           Table 2 Scores Control
         </div>
         <button
@@ -107,7 +107,7 @@ export default function SideTab({ termsData, matchId }: any) {
           >
             Open Commentator Page
           </button>
-        </div>
+        </div> */}
       </div>
     </div>
   );

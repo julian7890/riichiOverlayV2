@@ -144,7 +144,8 @@ model members {
 }
 
 model players {
-  id String @id @default(auto()) @map("_id") @db.ObjectId
+  id   String @id @default(auto()) @map("_id") @db.ObjectId
+  name String
 }
 
 model schedules {

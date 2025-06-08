@@ -20,7 +20,7 @@ export default function SubContainer({
         <div className="text-2xl tracking-wider">{definition}</div>
       </div>
 
-      <div className={`${term ? "hidden" : ""}`}>
+      {/* <div className={`${term ? "hidden" : ""}`}>
         <div className={`t2PointsContainer`}>
           <div className="t2matchInfo flex flex-col justify-center text-3xl">
             <div className="flex justify-center gap-8 items-center">
@@ -127,7 +127,7 @@ export default function SubContainer({
             </div>
           </div>
         </div>
-      </div>
+      </div> */}
     </div>
   );
 }

@@ -28,7 +28,7 @@ export default function MatchList(props: any) {
         </div>
         <div className="w-full flex justify-around pb-4">
           <button
-            className="bg-red-400 px-2 rounded-md text-red-100"
+            className="bg-blue-400 px-2 rounded-md text-blue-100"
             onClick={(e) => {
               e.preventDefault();
               setPage(page - 1);
@@ -39,7 +39,7 @@ export default function MatchList(props: any) {
           </button>
           {page + 1}
           <button
-            className="bg-red-400 px-2 rounded-md text-red-100"
+            className="bg-blue-400 px-2 rounded-md text-blue-100"
             onClick={(e) => {
               e.preventDefault();
               setPage(page + 1);

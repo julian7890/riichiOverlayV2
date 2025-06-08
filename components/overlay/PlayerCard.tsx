@@ -156,29 +156,9 @@ export default function PlayerCard(props: any) {
 
   return (
     <div className="card flex flex-col items-center p-1 lg:p-2">
-      <div
-        className={`riichiMarker w-28 lg:w-80 ${
-          props.riichi ? "" : "riichi"
-        } transition-all duration-200`}
-      >
-        <Image
-          src="/resources/img/577959-1k.png"
-          width={300}
-          height={200}
-          alt="riichi"
-          className="w-40 lg:w-80 h-auto"
-          priority
-        />
-      </div>
-      <div
-        className={`w-fit flex justify-start items-end oyaBorder py-1 ${
-          props.oya
-            ? "outline outline-1 lg:outline-4 outline-red-600 rounded-lg"
-            : ""
-        }`}
-      >
+      <div className={`w-fit flex justify-start items-end oyaBorder py-1`}>
         {/* rounded-xl translate-x-3 bg-white */}
-        <div className="pic z-10 overflow-hidden flex relative justify-center items-center w-15 lg:w-36 h-20 lg:h-52">
+        {/* <div className="pic z-10 overflow-hidden flex relative justify-center items-center w-15 lg:w-36 h-20 lg:h-52">
           <Image
             width={208}
             height={208}
@@ -208,7 +188,7 @@ export default function PlayerCard(props: any) {
             }`}
             alt={props.team + "logo"}
           />
-        </div>
+        </div> */}
         <div className="infoContainer">
           <div className={`info relative flex flex-col w-36 lg:w-[19rem]`}>
             <div className="absolute flex gap-2 top-10 left-2 text-3xl text-red-500">
@@ -232,9 +212,13 @@ export default function PlayerCard(props: any) {
               </div>
             </div>
             <div className={`waitsPL relative`}>
-              <div className="absolute -bottom-16 lg:-bottom-32 w-full h-36 lg:h-72 ml-4 overflow-hidden">
+              <div
+                className={`flex flex-col absolute -bottom-16 ${
+                  props.riichi ? "lg:-bottom-20" : "lg:-bottom-32"
+                } w-full h-36 lg:h-72 ml-4 overflow-hidden`}
+              >
                 <div
-                  className={`w-full h-10 lg:h-20 flex justify-end items-center text-xl lg:text-[3.5rem] pr-8 lg:pr-16 tracking-wider transition duration-300 fadeleft ${
+                  className={`w-full h-10 lg:h-20 flex justify-end items-center text-xl lg:text-[3.5rem] pr-16 tracking-wider transition duration-300 fadeleft ${
                     bonus.current > 0 ? "text-green-500" : "text-red-700"
                   } ${bonus.current == 0 ? "opacity-0" : ""}`}
                   ref={bonusRef}
@@ -292,11 +276,32 @@ export default function PlayerCard(props: any) {
                   </div>
                 </div>
               </div>
+              <div
+                className={`riichiMarker w-28 lg:w-80 ${
+                  props.riichi ? "" : "riichi"
+                } transition-all duration-200`}
+              >
+                <Image
+                  src="/resources/img/577959-1k.png"
+                  width={300}
+                  height={200}
+                  alt="riichi"
+                  className="w-40 lg:w-80 h-auto"
+                  priority
+                />
+              </div>
             </div>
+
             <div
               className={`namePointContainer overflow-hidden rounded-md ${
                 props.team.replaceAll(" ", "").toLowerCase() + "bg"
-              }`}
+              }
+              ${
+                props.oya
+                  ? "outline outline-1 lg:outline-4 outline-red-600 rounded-lg"
+                  : ""
+              }
+              `}
             >
               <div
                 className={`transition duration-300 ${

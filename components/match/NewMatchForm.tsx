@@ -5,8 +5,6 @@ import Button from "@/components/ui/SetAllButton";
 import LinkButton from "../ui/LinkButton";
 import { useRouter } from "next/navigation";
 
-type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
-
 export default function NewMatchForm(props: any) {
   const router = useRouter();
 
@@ -152,21 +150,16 @@ export default function NewMatchForm(props: any) {
     }
   }
 
-  const playerSelection = (teamPosition: teamPosition) => {
-    if (formData[teamPosition]) {
-      const playerOptions = [];
-      const teamSelected = props.teamsData.find(
-        (team: any) => team.team == formData[teamPosition]
+  const playerSelection = () => {
+    const playerOptions = [];
+    for (let m of props.playerData) {
+      playerOptions.push(
+        <option value={m.name} key={m.name}>
+          {m.name}
+        </option>
       );
-      for (let m of teamSelected.members) {
-        playerOptions.push(
-          <option value={m} key={m}>
-            {m}
-          </option>
-        );
-      }
-      return playerOptions;
     }
+    return playerOptions;
   };
 
   return (
@@ -291,18 +284,6 @@ export default function NewMatchForm(props: any) {
             <div>East</div>
             <select
               className="text-black p-4 m-4"
-              name="teamE"
-              id="teamE"
-              value={formData.teamE}
-              onChange={inputHandler}
-            >
-              <option value="teamE" hidden>
-                Select Team
-              </option>
-              {teamOptions}
-            </select>
-            <select
-              className="text-black p-4 m-4"
               name="playerE"
               id="playerE"
               value={formData.playerE}
@@ -311,7 +292,7 @@ export default function NewMatchForm(props: any) {
               <option value="playerE" hidden>
                 Select Player
               </option>
-              {playerSelection("teamE")}
+              {playerSelection()}
             </select>
             <input
               type="number"
@@ -328,18 +309,6 @@ export default function NewMatchForm(props: any) {
             <div>South</div>
             <select
               className="text-black p-4 m-4"
-              name="teamS"
-              id="teamS"
-              value={formData.teamS}
-              onChange={inputHandler}
-            >
-              <option value="teamS" hidden>
-                Select Team
-              </option>
-              {teamOptions}
-            </select>
-            <select
-              className="text-black p-4 m-4"
               name="playerS"
               id="playerS"
               value={formData.playerS}
@@ -348,7 +317,7 @@ export default function NewMatchForm(props: any) {
               <option value="playerS" hidden>
                 Select Player
               </option>
-              {playerSelection("teamS")}
+              {playerSelection()}
             </select>
             <input
               type="number"
@@ -365,18 +334,6 @@ export default function NewMatchForm(props: any) {
             <div>West</div>
             <select
               className="text-black p-4 m-4"
-              name="teamW"
-              id="teamW"
-              value={formData.teamW}
-              onChange={inputHandler}
-            >
-              <option value="teamW" hidden>
-                Select Team
-              </option>
-              {teamOptions}
-            </select>
-            <select
-              className="text-black p-4 m-4"
               name="playerW"
               id="playerW"
               value={formData.playerW}
@@ -385,7 +342,7 @@ export default function NewMatchForm(props: any) {
               <option value="playerW" hidden>
                 Select Player
               </option>
-              {playerSelection("teamW")}
+              {playerSelection()}
             </select>
             <input
               type="number"
@@ -402,18 +359,6 @@ export default function NewMatchForm(props: any) {
             <div>North</div>
             <select
               className="text-black p-4 m-4"
-              name="teamN"
-              id="teamN"
-              value={formData.teamN}
-              onChange={inputHandler}
-            >
-              <option value="teamN" hidden>
-                Select Team
-              </option>
-              {teamOptions}
-            </select>
-            <select
-              className="text-black p-4 m-4"
               name="playerN"
               id="playerN"
               value={formData.playerN}
@@ -422,7 +367,7 @@ export default function NewMatchForm(props: any) {
               <option value="playerN" hidden>
                 Select Player
               </option>
-              {playerSelection("teamN")}
+              {playerSelection()}
             </select>
             <input
               type="number"

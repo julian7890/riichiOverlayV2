@@ -5,9 +5,7 @@ import * as Realm from "realm-web";
 import Button from "@/components/ui/Button";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import Standings from "./Standings";
 import Penalty from "./Penalty";
-import FinalsStandings from "./FinalsStandings";
 
 type teamPosition = "teamE" | "teamS" | "teamW" | "teamN";
 
@@ -662,21 +660,17 @@ export default function MatchEdit(props: any) {
     }
   }
 
-  const playerSelection = (teamPosition: teamPosition) => {
-    if (formData[teamPosition]) {
-      const playerOptions = [];
-      const teamSelected = props.teamsData.find(
-        (team: any) => team.team == formData[teamPosition]
+  const playerSelection = () => {
+    const playerOptions = [];
+    const teamSelected = props.playerData;
+    for (let m of teamSelected) {
+      playerOptions.push(
+        <option value={m.name} key={m.name}>
+          {m.name}
+        </option>
       );
-      for (let m of teamSelected.members) {
-        playerOptions.push(
-          <option value={m} key={m}>
-            {m}
-          </option>
-        );
-      }
-      return playerOptions;
     }
+    return playerOptions;
   };
 
   const selectorHandler = (e: any) => {
@@ -1147,6 +1141,15 @@ export default function MatchEdit(props: any) {
   });
 
   useEffect(() => {
+    const fetchData = async () => {
+      const res = await fetch("/api/pusher", {
+        method: "POST",
+        body: JSON.stringify(props.matchData.id),
+      });
+    };
+
+    fetchData();
+
     const login = async () => {
       await app.logIn(
         Realm.Credentials.apiKey(process.env.NEXT_PUBLIC_MONGODB_API as string)
@@ -1433,7 +1436,7 @@ export default function MatchEdit(props: any) {
                 ? "Player Info Hidden"
                 : "Hide Player Info"}
             </button>
-            <button
+            {/* <button
               className={`${
                 formData.t2Show
                   ? "bg-red-700 text-white hover:bg-red-600"
@@ -1451,7 +1454,7 @@ export default function MatchEdit(props: any) {
                 <span className="relative inline-flex rounded-full h-3 w-3 bg-sky-500"></span>
               </span>
               {formData.t2Show ? "T2 Info Showing" : "Show T2 Info"}
-            </button>
+            </button> */}
             <button
               className={`${
                 formData.mute
@@ -1534,8 +1537,7 @@ export default function MatchEdit(props: any) {
         <div className="flex flex-col md:flex-row">
           <div className="flex flex-wrap md:flex-col justify-center gap-1">
             <div className="hidden md:flex flex-col md:flex-row justify-around text-center">
-              <div className="w-14 mr-12">Oya</div>
-              <div className="w-[190px]">Team</div>
+              <div className="w-14 mr-10">Oya</div>
               <div className="w-[135px]">Player</div>
               <div className="w-[112px]">Current Points</div>
               <div className="w-[112px]">P/L</div>
@@ -1585,18 +1587,6 @@ export default function MatchEdit(props: any) {
                   <div className="flex gap-2 md:gap-1">
                     <select
                       className="text-black"
-                      name="teamE"
-                      id="teamE"
-                      value={formData.teamE}
-                      onChange={inputHandler}
-                    >
-                      <option value="teamE" hidden>
-                        Select Team
-                      </option>
-                      {teamOptions}
-                    </select>
-                    <select
-                      className="text-black"
                       name="playerE"
                       id="playerE"
                       value={formData.playerE}
@@ -1605,7 +1595,7 @@ export default function MatchEdit(props: any) {
                       <option value="playerE" hidden>
                         Select Player
                       </option>
-                      {playerSelection("teamE")}
+                      {playerSelection()}
                     </select>
                   </div>
                 </div>
@@ -1724,18 +1714,6 @@ export default function MatchEdit(props: any) {
                   <div className="flex gap-2 md:gap-1">
                     <select
                       className="text-black"
-                      name="teamS"
-                      id="teamS"
-                      value={formData.teamS}
-                      onChange={inputHandler}
-                    >
-                      <option value="teamS" hidden>
-                        Select Team
-                      </option>
-                      {teamOptions}
-                    </select>
-                    <select
-                      className="text-black"
                       name="playerS"
                       id="playerS"
                       value={formData.playerS}
@@ -1744,7 +1722,7 @@ export default function MatchEdit(props: any) {
                       <option value="playerS" hidden>
                         Select Player
                       </option>
-                      {playerSelection("teamS")}
+                      {playerSelection()}
                     </select>
                   </div>
                 </div>
@@ -1862,18 +1840,6 @@ export default function MatchEdit(props: any) {
                   <div className="flex gap-2 md:gap-1">
                     <select
                       className="text-black"
-                      name="teamW"
-                      id="teamW"
-                      value={formData.teamW}
-                      onChange={inputHandler}
-                    >
-                      <option value="teamW" hidden>
-                        Select Team
-                      </option>
-                      {teamOptions}
-                    </select>
-                    <select
-                      className="text-black"
                       name="playerW"
                       id="playerW"
                       value={formData.playerW}
@@ -1882,7 +1848,7 @@ export default function MatchEdit(props: any) {
                       <option value="playerW" hidden>
                         Select Player
                       </option>
-                      {playerSelection("teamW")}
+                      {playerSelection()}
                     </select>
                   </div>
                 </div>
@@ -2002,18 +1968,6 @@ export default function MatchEdit(props: any) {
                   <div className="flex gap-2 md:gap-1">
                     <select
                       className="text-black"
-                      name="teamN"
-                      id="teamN"
-                      value={formData.teamN}
-                      onChange={inputHandler}
-                    >
-                      <option value="teamN" hidden>
-                        Select Team
-                      </option>
-                      {teamOptions}
-                    </select>
-                    <select
-                      className="text-black"
                       name="playerN"
                       id="playerN"
                       value={formData.playerN}
@@ -2022,7 +1976,7 @@ export default function MatchEdit(props: any) {
                       <option value="playerN" hidden>
                         Select Player
                       </option>
-                      {playerSelection("teamN")}
+                      {playerSelection()}
                     </select>
                   </div>
                 </div>
@@ -2368,24 +2322,6 @@ export default function MatchEdit(props: any) {
             </div>
           </div>
         </div>
-        {formData.isFinals ? (
-          <FinalsStandings
-            teamsData={props.teamsData}
-            resultsData={props.resultsData}
-            finalsTeamData={props.finalsTeamData}
-            formData={formData}
-            onToggleHandler={toggleHandler}
-            onApplyResult={applyResult}
-          />
-        ) : (
-          <Standings
-            teamsData={props.teamsData}
-            resultsData={props.resultsData}
-            formData={formData}
-            onToggleHandler={toggleHandler}
-            onApplyResult={applyResult}
-          />
-        )}
 
         <div className={`${showPenalty ? "" : "hidden"}`}>
           <Penalty

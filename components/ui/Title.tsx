@@ -1,5 +1,5 @@
 import Image from "next/image";
-import logoImg from "@/public/resources/img/N-league.png";
+import logoImg from "@/public/resources/img/RATCHINOMI_AV_med.webp";
 import { Anton } from "next/font/google";
 import Link from "next/link";
 
@@ -17,13 +17,13 @@ export default function Title() {
           <div className="h-auto w-28 flex justify-center relative">
             <Image
               src={logoImg}
-              className="w-auto h-auto"
+              className="w-auto h-auto p-4"
               alt="nLeague Logo"
               priority
             />
           </div>
           <div className={`${anton.className} text-4xl`}>
-            NLeague Overlay v2.0
+            Riichi Overlay v2.0
           </div>
         </div>
       </Link>

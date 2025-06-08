@@ -8,19 +8,15 @@ import honba from "@/public/resources/img/577959-100.png";
 import PlayerCard from "./PlayerCard";
 import Riichi from "./Riichi";
 
-import referenceImg from "@/public/resources/img/reference2.png";
 import SubContainer from "./SubContainer";
+import Pusher from "pusher-js";
+import { pusherClient } from "@/lib/pusher";
 
 const {
   BSON: { ObjectId },
 } = Realm;
 
 export default function Overlay(props: any) {
-  // const channel = pusherClient.subscribe("nLeague");
-  // channel.bind("matchUpdate", function (matchData: any) {
-  //   console.log(matchData);
-  // });
-
   const [overlayData, setOverlayData] = useState(props.matchData);
   const [changeData, setChangeData] = useState(null);
   const [result, setResult] = useState(
@@ -61,85 +57,68 @@ export default function Overlay(props: any) {
     }
   }
 
-  useEffect(() => {
-    const logospin = setInterval(() => {
-      if (logo == 1) {
-        setLogo(2);
-      } else {
-        setLogo(1);
-      }
-    }, 30000);
-    return () => clearInterval(logospin);
-  }, [logo]);
+  // useEffect(() => {
+  //   const logospin = setInterval(() => {
+  //     if (logo == 1) {
+  //       setLogo(2);
+  //     } else {
+  //       setLogo(1);
+  //     }
+  //   }, 30000);
+  //   return () => clearInterval(logospin);
+  // }, [logo]);
 
   useEffect(() => {
-    const login = async () => {
-      await app.logIn(
-        Realm.Credentials.apiKey(process.env.NEXT_PUBLIC_MONGODB_API as string)
-      );
+    var pusher = new Pusher("8b755683fc0adc881f6a", {
+      cluster: "us2",
+    });
 
-      const mongodb = app?.currentUser?.mongoClient("Cluster0");
-      const collection: any = mongodb?.db("nLeagueV2").collection("matches");
+    var channel = pusher.subscribe("riichiOverlayV2");
+    channel.bind("matchUpdate", async function (data: any) {
+      const change = data.data;
 
-      const watch: any = await collection.watch({
-        ids: [new ObjectId(props.matchData.id)],
-      });
-
-      try {
-        for await (const change of watch) {
-          switch (change.operationType) {
-            case "insert": {
-              const { documentKey, fullDocument } = change;
-              console.log(`new document: ${documentKey}`, fullDocument);
-              break;
-            }
-            case "update": {
-              const changeData = change.updateDescription.updatedFields;
-
-              console.log(changeData);
-
-              setChangeData(changeData);
-              setOverlayData(change.fullDocument);
-
-              setTimeout(async () => {
-                if (changeData.final == true || changeData.applied == true) {
-                  try {
-                    const res = await fetch("/api/team", {
-                      method: "GET",
-                    });
-                    const updatedData = await res.json();
-                    // console.log(updatedData);
-
-                    setResult(updatedData);
-                  } catch (error) {
-                    console.log(error);
-                  }
-                }
-              }, 2000);
-              break;
-            }
-            case "replace": {
-              const { documentKey, fullDocument } = change;
-              console.log(`replaced document: ${documentKey}`, fullDocument);
-              break;
-            }
-            case "delete": {
-              const { documentKey } = change;
-              console.log(`deleted document: ${documentKey}`);
-              break;
-            }
-          }
+      console.log(change);
+      switch (change.operationType) {
+        case "insert": {
+          const { documentKey, fullDocument } = change;
+          console.log(`new document: ${documentKey}`, fullDocument);
+          break;
         }
-      } catch (error) {
-        console.log(error);
-      }
-    };
+        case "update": {
+          const changeData = change.updateDescription.updatedFields;
 
-    try {
-      login();
-    } catch (error) {
-      console.log(error);
-    }
+          setChangeData(changeData);
+          setOverlayData(change.fullDocument);
+
+          setTimeout(async () => {
+            if (changeData.final == true || changeData.applied == true) {
+              try {
+                const res = await fetch("/api/team", {
+                  method: "GET",
+                });
+                const updatedData = await res.json();
+                // console.log(updatedData);
+
+                setResult(updatedData);
+              } catch (error) {
+                console.log(error);
+              }
+            }
+          }, 2000);
+          break;
+        }
+        case "replace": {
+          const { documentKey, fullDocument } = change;
+          console.log(`replaced document: ${documentKey}`, fullDocument);
+          break;
+        }
+        case "delete": {
+          const { documentKey } = change;
+          console.log(`deleted document: ${documentKey}`);
+          break;
+        }
+      }
+    });
   }, []);
 
   return (
@@ -226,11 +205,15 @@ export default function Overlay(props: any) {
           />
         </div>
         {/* bg-gradient-to-b from-[#A9575D]/80 to-[#4B0C13]/80 */}
-        <div className="dateinfo h-fit flex flex-col items-center pr-2 py-3 pt-4 m-4 rounded-lg bg-black/50">
+        <div
+          className={`dateinfo h-fit flex flex-col items-center p-4 pr-2 py-3 pt-4 m-4 rounded-lg bg-black/50 ${
+            !overlayData.week && !overlayData.date ? "hidden" : ""
+          }`}
+        >
           <div className="session flex">
             <div className="flex flex-col">
               <div id="date" className="flex justify-center items-center">
-                <div className="flex items-center w-60 perspective-600">
+                {/* <div className="flex items-center w-40 perspective-600">
                   <div className="relative transition transform-style-3d">
                     <div
                       className={`absolute p-4 px-10 top-0 backface-hidden transition duration-1000 ${
@@ -240,7 +223,7 @@ export default function Overlay(props: any) {
                       }`}
                     >
                       <Image
-                        src="/resources/img/nLeagueVertical.png"
+                        src="/resources/img/RATCHINOMI_AV_med.webp"
                         width={400}
                         height={400}
                         alt="nLeague logo"
@@ -256,7 +239,7 @@ export default function Overlay(props: any) {
                       }`}
                     >
                       <Image
-                        src="/resources/img/riichiCityLogoEN.png"
+                        src="/resources/img/RATCHINOMI_AV_med.webp"
                         width={400}
                         height={400}
                         alt="Riichi City logo"
@@ -265,11 +248,11 @@ export default function Overlay(props: any) {
                       />
                     </div>
                   </div>
-                </div>
+                </div> */}
                 <div>
-                  <div className="text-3xl text-center text-nowrap px-2">
+                  {/* <div className="text-3xl text-center text-nowrap px-2">
                     N LEAGUE S3
-                  </div>
+                  </div> */}
                   {overlayData.isFinals ? (
                     <div className="flex text-lg lg:text-3xl gap-4">
                       <div className="flex items-center">
@@ -351,9 +334,7 @@ export default function Overlay(props: any) {
             bonus={overlayData.bonus[0]}
             oya={overlayData.oya == "east" ? true : false}
             agari={overlayData.agari ? true : false}
-            rankData={ranks.find(
-              (team: { team: any }) => team.team == overlayData.teamE
-            )}
+            rankData={{ rank: 0, score: 0 }}
             chombo={overlayData.chombo[0]}
             late={overlayData.late[0]}
           />
@@ -367,9 +348,7 @@ export default function Overlay(props: any) {
             bonus={overlayData.bonus[1]}
             oya={overlayData.oya == "south" ? true : false}
             agari={overlayData.agari ? true : false}
-            rankData={ranks.find(
-              (team: { team: any }) => team.team == overlayData.teamS
-            )}
+            rankData={{ rank: 0, score: 0 }}
             chombo={overlayData.chombo[1]}
             late={overlayData.late[1]}
           />
@@ -383,9 +362,7 @@ export default function Overlay(props: any) {
             bonus={overlayData.bonus[2]}
             oya={overlayData.oya == "west" ? true : false}
             agari={overlayData.agari ? true : false}
-            rankData={ranks.find(
-              (team: { team: any }) => team.team == overlayData.teamW
-            )}
+            rankData={{ rank: 0, score: 0 }}
             chombo={overlayData.chombo[2]}
             late={overlayData.late[2]}
           />
@@ -399,9 +376,7 @@ export default function Overlay(props: any) {
             bonus={overlayData.bonus[3]}
             oya={overlayData.oya == "north" ? true : false}
             agari={overlayData.agari ? true : false}
-            rankData={ranks.find(
-              (team: { team: any }) => team.team == overlayData.teamN
-            )}
+            rankData={{ rank: 0, score: 0 }}
             chombo={overlayData.chombo[3]}
             late={overlayData.late[3]}
           />

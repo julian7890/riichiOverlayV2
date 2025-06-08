@@ -3,7 +3,7 @@
   overflow: hidden;
   transition: background 200ms;
   color: #fff;
-  background-color: #4B0C13;
+  background-color: #110c4b;
   padding: 1rem 1rem;
   font-family: "Roboto", sans-serif;
   outline: 0;
@@ -14,7 +14,7 @@
 }
 
 .button:hover {
-  background-color: #63121B;
+  background-color: #605dfa;
 }
 
 .ripple {

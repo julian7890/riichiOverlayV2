@@ -1,5 +1,5 @@
 import MatchList from "@/components/match/MatchList";
-import Schedule from "@/components/ui/Schedule";
+import PlayerList from "@/components/match/PlayerList";
 import prisma from "@/lib/prisma";
 import Link from "next/link";
 
@@ -26,11 +26,14 @@ export default async function HomePage() {
   );
   matchList.reverse();
 
+  const playerData = await prisma.players.findMany({});
+  playerData.sort((a, b) => a.name.localeCompare(b.name));
+
   return (
     <div>
       <div className="flex justify-around sm:justify-center sm:gap-12 w-full p-4">
         <MatchList matchList={matchList} />
-        <Schedule />
+        <PlayerList playerData={playerData} />
       </div>
     </div>
   );
